@@ -194,6 +194,9 @@ export namespace MdStorageMsgRowOpaqueData {
 
         /** MsgOpaqueData sharableEventInviteLastUpdatedTsUsec */
         sharableEventInviteLastUpdatedTsUsec?: (number|Long|null);
+
+        /** MsgOpaqueData reportingTokenContentInfo */
+        reportingTokenContentInfo?: (MdStorageMsgRowOpaqueData.MsgOpaqueData.IReportingTokenContentInfo|null);
     }
 
     /** Represents a MsgOpaqueData. */
@@ -393,6 +396,9 @@ export namespace MdStorageMsgRowOpaqueData {
 
         /** MsgOpaqueData sharableEventInviteLastUpdatedTsUsec. */
         public sharableEventInviteLastUpdatedTsUsec?: (number|Long|null);
+
+        /** MsgOpaqueData reportingTokenContentInfo. */
+        public reportingTokenContentInfo?: (MdStorageMsgRowOpaqueData.MsgOpaqueData.IReportingTokenContentInfo|null);
 
         /**
          * Creates a new MsgOpaqueData instance using the specified properties.
@@ -1376,6 +1382,109 @@ export namespace MdStorageMsgRowOpaqueData {
 
             /**
              * Gets the default type url for PollVotesSnapshot
+             * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+             * @returns The default type url
+             */
+            public static getTypeUrl(typeUrlPrefix?: string): string;
+        }
+
+        /** Properties of a ReportingTokenContentInfo. */
+        interface IReportingTokenContentInfo {
+
+            /** ReportingTokenContentInfo content */
+            content?: (Uint8Array|null);
+
+            /** ReportingTokenContentInfo version */
+            version?: (number|null);
+        }
+
+        /** Represents a ReportingTokenContentInfo. */
+        class ReportingTokenContentInfo implements IReportingTokenContentInfo {
+
+            /**
+             * Constructs a new ReportingTokenContentInfo.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: MdStorageMsgRowOpaqueData.MsgOpaqueData.IReportingTokenContentInfo);
+
+            /** ReportingTokenContentInfo content. */
+            public content?: (Uint8Array|null);
+
+            /** ReportingTokenContentInfo version. */
+            public version?: (number|null);
+
+            /**
+             * Creates a new ReportingTokenContentInfo instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns ReportingTokenContentInfo instance
+             */
+            public static create(properties?: MdStorageMsgRowOpaqueData.MsgOpaqueData.IReportingTokenContentInfo): MdStorageMsgRowOpaqueData.MsgOpaqueData.ReportingTokenContentInfo;
+
+            /**
+             * Encodes the specified ReportingTokenContentInfo message. Does not implicitly {@link MdStorageMsgRowOpaqueData.MsgOpaqueData.ReportingTokenContentInfo.verify|verify} messages.
+             * @param message ReportingTokenContentInfo message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encode(message: MdStorageMsgRowOpaqueData.MsgOpaqueData.IReportingTokenContentInfo, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified ReportingTokenContentInfo message, length delimited. Does not implicitly {@link MdStorageMsgRowOpaqueData.MsgOpaqueData.ReportingTokenContentInfo.verify|verify} messages.
+             * @param message ReportingTokenContentInfo message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encodeDelimited(message: MdStorageMsgRowOpaqueData.MsgOpaqueData.IReportingTokenContentInfo, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a ReportingTokenContentInfo message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns ReportingTokenContentInfo
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): MdStorageMsgRowOpaqueData.MsgOpaqueData.ReportingTokenContentInfo;
+
+            /**
+             * Decodes a ReportingTokenContentInfo message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns ReportingTokenContentInfo
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): MdStorageMsgRowOpaqueData.MsgOpaqueData.ReportingTokenContentInfo;
+
+            /**
+             * Verifies a ReportingTokenContentInfo message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            public static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a ReportingTokenContentInfo message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns ReportingTokenContentInfo
+             */
+            public static fromObject(object: { [k: string]: any }): MdStorageMsgRowOpaqueData.MsgOpaqueData.ReportingTokenContentInfo;
+
+            /**
+             * Creates a plain object from a ReportingTokenContentInfo message. Also converts values to other types if specified.
+             * @param message ReportingTokenContentInfo
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            public static toObject(message: MdStorageMsgRowOpaqueData.MsgOpaqueData.ReportingTokenContentInfo, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this ReportingTokenContentInfo to JSON.
+             * @returns JSON object
+             */
+            public toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the default type url for ReportingTokenContentInfo
              * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
              * @returns The default type url
              */
@@ -3030,6 +3139,152 @@ export namespace E2E {
         public static getTypeUrl(typeUrlPrefix?: string): string;
     }
 
+    /** Properties of a DraftMessageSync. */
+    interface IDraftMessageSync {
+
+        /** DraftMessageSync chatJid */
+        chatJid?: (string|null);
+
+        /** DraftMessageSync altChatJid */
+        altChatJid?: (string|null);
+
+        /** DraftMessageSync action */
+        action?: (E2E.DraftMessageSync.Action|null);
+
+        /** DraftMessageSync editTimestampMs */
+        editTimestampMs?: (number|Long|null);
+
+        /** DraftMessageSync draft */
+        draft?: (E2E.IMessage|null);
+
+        /** DraftMessageSync clearReason */
+        clearReason?: (E2E.DraftMessageSync.ClearReason|null);
+    }
+
+    /** Represents a DraftMessageSync. */
+    class DraftMessageSync implements IDraftMessageSync {
+
+        /**
+         * Constructs a new DraftMessageSync.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: E2E.IDraftMessageSync);
+
+        /** DraftMessageSync chatJid. */
+        public chatJid?: (string|null);
+
+        /** DraftMessageSync altChatJid. */
+        public altChatJid?: (string|null);
+
+        /** DraftMessageSync action. */
+        public action?: (E2E.DraftMessageSync.Action|null);
+
+        /** DraftMessageSync editTimestampMs. */
+        public editTimestampMs?: (number|Long|null);
+
+        /** DraftMessageSync draft. */
+        public draft?: (E2E.IMessage|null);
+
+        /** DraftMessageSync clearReason. */
+        public clearReason?: (E2E.DraftMessageSync.ClearReason|null);
+
+        /**
+         * Creates a new DraftMessageSync instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns DraftMessageSync instance
+         */
+        public static create(properties?: E2E.IDraftMessageSync): E2E.DraftMessageSync;
+
+        /**
+         * Encodes the specified DraftMessageSync message. Does not implicitly {@link E2E.DraftMessageSync.verify|verify} messages.
+         * @param message DraftMessageSync message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: E2E.IDraftMessageSync, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified DraftMessageSync message, length delimited. Does not implicitly {@link E2E.DraftMessageSync.verify|verify} messages.
+         * @param message DraftMessageSync message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: E2E.IDraftMessageSync, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a DraftMessageSync message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns DraftMessageSync
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): E2E.DraftMessageSync;
+
+        /**
+         * Decodes a DraftMessageSync message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns DraftMessageSync
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): E2E.DraftMessageSync;
+
+        /**
+         * Verifies a DraftMessageSync message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a DraftMessageSync message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns DraftMessageSync
+         */
+        public static fromObject(object: { [k: string]: any }): E2E.DraftMessageSync;
+
+        /**
+         * Creates a plain object from a DraftMessageSync message. Also converts values to other types if specified.
+         * @param message DraftMessageSync
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: E2E.DraftMessageSync, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this DraftMessageSync to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for DraftMessageSync
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    namespace DraftMessageSync {
+
+        /** Action enum. */
+        enum Action {
+            ACTION_UNKNOWN = 0,
+            SET = 1,
+            CLEAR = 2
+        }
+
+        /** ClearReason enum. */
+        enum ClearReason {
+            CLEAR_REASON_UNKNOWN = 0,
+            USER_CLEARED = 1,
+            SENT = 2,
+            CHAT_LOCKED = 3,
+            REPLACED_BY_NON_TEXT = 4
+        }
+    }
+
     /** Properties of a GroupMention. */
     interface IGroupMention {
 
@@ -4644,6 +4899,128 @@ export namespace E2E {
         }
     }
 
+    /** Properties of a StatusPixKey. */
+    interface IStatusPixKey {
+
+        /** StatusPixKey key */
+        key?: (string|null);
+
+        /** StatusPixKey keyType */
+        keyType?: (E2E.StatusPixKey.KeyType|null);
+
+        /** StatusPixKey displayName */
+        displayName?: (string|null);
+    }
+
+    /** Represents a StatusPixKey. */
+    class StatusPixKey implements IStatusPixKey {
+
+        /**
+         * Constructs a new StatusPixKey.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: E2E.IStatusPixKey);
+
+        /** StatusPixKey key. */
+        public key?: (string|null);
+
+        /** StatusPixKey keyType. */
+        public keyType?: (E2E.StatusPixKey.KeyType|null);
+
+        /** StatusPixKey displayName. */
+        public displayName?: (string|null);
+
+        /**
+         * Creates a new StatusPixKey instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns StatusPixKey instance
+         */
+        public static create(properties?: E2E.IStatusPixKey): E2E.StatusPixKey;
+
+        /**
+         * Encodes the specified StatusPixKey message. Does not implicitly {@link E2E.StatusPixKey.verify|verify} messages.
+         * @param message StatusPixKey message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: E2E.IStatusPixKey, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified StatusPixKey message, length delimited. Does not implicitly {@link E2E.StatusPixKey.verify|verify} messages.
+         * @param message StatusPixKey message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: E2E.IStatusPixKey, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a StatusPixKey message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns StatusPixKey
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): E2E.StatusPixKey;
+
+        /**
+         * Decodes a StatusPixKey message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns StatusPixKey
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): E2E.StatusPixKey;
+
+        /**
+         * Verifies a StatusPixKey message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a StatusPixKey message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns StatusPixKey
+         */
+        public static fromObject(object: { [k: string]: any }): E2E.StatusPixKey;
+
+        /**
+         * Creates a plain object from a StatusPixKey message. Also converts values to other types if specified.
+         * @param message StatusPixKey
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: E2E.StatusPixKey, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this StatusPixKey to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for StatusPixKey
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    namespace StatusPixKey {
+
+        /** KeyType enum. */
+        enum KeyType {
+            UNKNOWN = 0,
+            CPF = 1,
+            CNPJ = 2,
+            PHONE = 3,
+            EMAIL = 4,
+            EVP = 5
+        }
+    }
+
     /** Properties of a Location. */
     interface ILocation {
 
@@ -4894,6 +5271,9 @@ export namespace E2E {
 
         /** InteractiveAnnotation tapAction */
         tapAction?: (E2E.ITapLinkAction|null);
+
+        /** InteractiveAnnotation pixKey */
+        pixKey?: (E2E.IStatusPixKey|null);
     }
 
     /** Represents an InteractiveAnnotation. */
@@ -4929,8 +5309,11 @@ export namespace E2E {
         /** InteractiveAnnotation tapAction. */
         public tapAction?: (E2E.ITapLinkAction|null);
 
+        /** InteractiveAnnotation pixKey. */
+        public pixKey?: (E2E.IStatusPixKey|null);
+
         /** InteractiveAnnotation action. */
-        public action?: ("location"|"newsletter"|"embeddedAction"|"tapAction");
+        public action?: ("location"|"newsletter"|"embeddedAction"|"tapAction"|"pixKey");
 
         /**
          * Creates a new InteractiveAnnotation instance using the specified properties.
@@ -5711,9 +6094,6 @@ export namespace E2E {
 
         /** MessageContextInfo acp2Setting */
         acp2Setting?: (Protocol.IACP2Setting|null);
-
-        /** MessageContextInfo lightE2Ee */
-        lightE2Ee?: (boolean|null);
     }
 
     /** Represents a MessageContextInfo. */
@@ -5787,9 +6167,6 @@ export namespace E2E {
 
         /** MessageContextInfo acp2Setting. */
         public acp2Setting?: (Protocol.IACP2Setting|null);
-
-        /** MessageContextInfo lightE2Ee. */
-        public lightE2Ee?: (boolean|null);
 
         /**
          * Creates a new MessageContextInfo instance using the specified properties.
@@ -17075,6 +17452,9 @@ export namespace E2E {
 
             /** InitialSecurityNotificationSettingSync securityNotificationEnabled */
             securityNotificationEnabled?: (boolean|null);
+
+            /** InitialSecurityNotificationSettingSync initialAppTheme */
+            initialAppTheme?: (number|null);
         }
 
         /** Represents an InitialSecurityNotificationSettingSync. */
@@ -17088,6 +17468,9 @@ export namespace E2E {
 
             /** InitialSecurityNotificationSettingSync securityNotificationEnabled. */
             public securityNotificationEnabled?: (boolean|null);
+
+            /** InitialSecurityNotificationSettingSync initialAppTheme. */
+            public initialAppTheme?: (number|null);
 
             /**
              * Creates a new InitialSecurityNotificationSettingSync instance using the specified properties.
@@ -26884,6 +27267,9 @@ export namespace E2E {
 
                 /** Option optionHash */
                 optionHash?: (string|null);
+
+                /** Option optionDatetime */
+                optionDatetime?: (number|Long|null);
             }
 
             /** Represents an Option. */
@@ -26900,6 +27286,9 @@ export namespace E2E {
 
                 /** Option optionHash. */
                 public optionHash?: (string|null);
+
+                /** Option optionDatetime. */
+                public optionDatetime?: (number|Long|null);
 
                 /**
                  * Creates a new Option instance using the specified properties.
@@ -28140,6 +28529,12 @@ export namespace E2E {
 
             /** ProtocolMessage groupRootKeyShare */
             groupRootKeyShare?: (E2E.IGroupRootKeyShare|null);
+
+            /** ProtocolMessage messageEditDisplayType */
+            messageEditDisplayType?: (E2E.Message.ProtocolMessage.MessageEditDisplayType|null);
+
+            /** ProtocolMessage draftMessageSync */
+            draftMessageSync?: (E2E.IDraftMessageSync|null);
         }
 
         /** Represents a ProtocolMessage. */
@@ -28262,6 +28657,12 @@ export namespace E2E {
             /** ProtocolMessage groupRootKeyShare. */
             public groupRootKeyShare?: (E2E.IGroupRootKeyShare|null);
 
+            /** ProtocolMessage messageEditDisplayType. */
+            public messageEditDisplayType?: (E2E.Message.ProtocolMessage.MessageEditDisplayType|null);
+
+            /** ProtocolMessage draftMessageSync. */
+            public draftMessageSync?: (E2E.IDraftMessageSync|null);
+
             /**
              * Creates a new ProtocolMessage instance using the specified properties.
              * @param [properties] Properties to set
@@ -28342,6 +28743,12 @@ export namespace E2E {
 
         namespace ProtocolMessage {
 
+            /** MessageEditDisplayType enum. */
+            enum MessageEditDisplayType {
+                DEFAULT = 0,
+                LINK_PREVIEW_ONLY = 1
+            }
+
             /** Type enum. */
             enum Type {
                 REVOKE = 0,
@@ -28381,7 +28788,8 @@ export namespace E2E {
                 SHARED_DEVICE_CONTACT_HASH_KEY_REQUEST = 41,
                 GROUP_ROOT_KEY_REQUEST = 42,
                 MEMBERSHIP_FORM_KEY_FINGERPRINT_VERIFICATION = 43,
-                GROUP_ROOT_KEY_SHARE = 44
+                GROUP_ROOT_KEY_SHARE = 44,
+                DRAFT_MESSAGE_SYNC = 45
             }
         }
 
@@ -31572,6 +31980,9 @@ export namespace E2E {
 
                 /** Sticker premium */
                 premium?: (number|null);
+
+                /** Sticker audio */
+                audio?: (E2E.Message.StickerPackMessage.Sticker.IAudio|null);
             }
 
             /** Represents a Sticker. */
@@ -31603,6 +32014,9 @@ export namespace E2E {
 
                 /** Sticker premium. */
                 public premium?: (number|null);
+
+                /** Sticker audio. */
+                public audio?: (E2E.Message.StickerPackMessage.Sticker.IAudio|null);
 
                 /**
                  * Creates a new Sticker instance using the specified properties.
@@ -31680,6 +32094,124 @@ export namespace E2E {
                  * @returns The default type url
                  */
                 public static getTypeUrl(typeUrlPrefix?: string): string;
+            }
+
+            namespace Sticker {
+
+                /** Properties of an Audio. */
+                interface IAudio {
+
+                    /** Audio fileName */
+                    fileName?: (string|null);
+
+                    /** Audio fileSha256 */
+                    fileSha256?: (Uint8Array|null);
+
+                    /** Audio mimetype */
+                    mimetype?: (string|null);
+
+                    /** Audio waveform */
+                    waveform?: (Uint8Array|null);
+                }
+
+                /** Represents an Audio. */
+                class Audio implements IAudio {
+
+                    /**
+                     * Constructs a new Audio.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: E2E.Message.StickerPackMessage.Sticker.IAudio);
+
+                    /** Audio fileName. */
+                    public fileName?: (string|null);
+
+                    /** Audio fileSha256. */
+                    public fileSha256?: (Uint8Array|null);
+
+                    /** Audio mimetype. */
+                    public mimetype?: (string|null);
+
+                    /** Audio waveform. */
+                    public waveform?: (Uint8Array|null);
+
+                    /**
+                     * Creates a new Audio instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns Audio instance
+                     */
+                    public static create(properties?: E2E.Message.StickerPackMessage.Sticker.IAudio): E2E.Message.StickerPackMessage.Sticker.Audio;
+
+                    /**
+                     * Encodes the specified Audio message. Does not implicitly {@link E2E.Message.StickerPackMessage.Sticker.Audio.verify|verify} messages.
+                     * @param message Audio message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: E2E.Message.StickerPackMessage.Sticker.IAudio, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified Audio message, length delimited. Does not implicitly {@link E2E.Message.StickerPackMessage.Sticker.Audio.verify|verify} messages.
+                     * @param message Audio message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: E2E.Message.StickerPackMessage.Sticker.IAudio, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes an Audio message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns Audio
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): E2E.Message.StickerPackMessage.Sticker.Audio;
+
+                    /**
+                     * Decodes an Audio message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns Audio
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): E2E.Message.StickerPackMessage.Sticker.Audio;
+
+                    /**
+                     * Verifies an Audio message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates an Audio message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns Audio
+                     */
+                    public static fromObject(object: { [k: string]: any }): E2E.Message.StickerPackMessage.Sticker.Audio;
+
+                    /**
+                     * Creates a plain object from an Audio message. Also converts values to other types if specified.
+                     * @param message Audio
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: E2E.Message.StickerPackMessage.Sticker.Audio, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this Audio to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+
+                    /**
+                     * Gets the default type url for Audio
+                     * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+                     * @returns The default type url
+                     */
+                    public static getTypeUrl(typeUrlPrefix?: string): string;
+                }
             }
 
             /** StickerPackOrigin enum. */
@@ -32867,11 +33399,11 @@ export namespace E2E {
             /** VpcRequestMessage payloadSchemaVersion */
             payloadSchemaVersion?: (number|null);
 
-            /** VpcRequestMessage requestId */
-            requestId?: (string|null);
-
             /** VpcRequestMessage scopeHint */
             scopeHint?: (E2E.Message.VpcRequestMessage.ScopeHint|null);
+
+            /** VpcRequestMessage token */
+            token?: (Uint8Array|null);
         }
 
         /** Represents a VpcRequestMessage. */
@@ -32886,11 +33418,11 @@ export namespace E2E {
             /** VpcRequestMessage payloadSchemaVersion. */
             public payloadSchemaVersion?: (number|null);
 
-            /** VpcRequestMessage requestId. */
-            public requestId?: (string|null);
-
             /** VpcRequestMessage scopeHint. */
             public scopeHint?: (E2E.Message.VpcRequestMessage.ScopeHint|null);
+
+            /** VpcRequestMessage token. */
+            public token?: (Uint8Array|null);
 
             /**
              * Creates a new VpcRequestMessage instance using the specified properties.
@@ -36691,6 +37223,9 @@ export namespace AICommon {
 
         /** AIRichResponseUnifiedResponse data */
         data?: (Uint8Array|null);
+
+        /** AIRichResponseUnifiedResponse gzipData */
+        gzipData?: (Uint8Array|null);
     }
 
     /** Represents a AIRichResponseUnifiedResponse. */
@@ -36704,6 +37239,9 @@ export namespace AICommon {
 
         /** AIRichResponseUnifiedResponse data. */
         public data?: (Uint8Array|null);
+
+        /** AIRichResponseUnifiedResponse gzipData. */
+        public gzipData?: (Uint8Array|null);
 
         /**
          * Creates a new AIRichResponseUnifiedResponse instance using the specified properties.
@@ -42124,7 +42662,14 @@ export namespace AICommon {
             AI_INTERJECTIONS_ENABLED = 86,
             AI_RICH_RESPONSE_READ_ALOUD_ENABLED = 87,
             AI_RICH_RESPONSE_ITEM_LISTS_ENABLED = 88,
-            RICH_RESPONSE_SIDE_BY_SIDE_BUFFER_BOTH = 89
+            RICH_RESPONSE_SIDE_BY_SIDE_BUFFER_BOTH = 89,
+            AI_MUSE_JARVIS_ENVELOPE_GZIP_ENABLED = 90,
+            AI_RICH_RESPONSE_INLINE_MEDIA_LIGHTBOX_ENABLED = 91,
+            HATCH_DEVICE_NODE_HOST = 92,
+            AI_MUSE_JARVIS_PAYLOAD_GZIP_ENABLED = 93,
+            AI_RICH_RESPONSE_A2UI_CARDS_ENABLED = 94,
+            AI_RICH_RESPONSE_READ_ALOUD_LENGTH_APPROXIMATION_ENABLED = 95,
+            AI_RICH_RESPONSE_READ_ALOUD_ACTION_TRAY_ENABLED = 96
         }
     }
 
@@ -48449,6 +48994,9 @@ export namespace CompanionReg {
 
         /** ClientPairingProps isCompanionRegistrationFgsEnabled */
         isCompanionRegistrationFgsEnabled?: (boolean|null);
+
+        /** ClientPairingProps isCompanionPairingProgressUiEnabled */
+        isCompanionPairingProgressUiEnabled?: (boolean|null);
     }
 
     /** Represents a ClientPairingProps. */
@@ -48483,6 +49031,9 @@ export namespace CompanionReg {
 
         /** ClientPairingProps isCompanionRegistrationFgsEnabled. */
         public isCompanionRegistrationFgsEnabled?: (boolean|null);
+
+        /** ClientPairingProps isCompanionPairingProgressUiEnabled. */
+        public isCompanionPairingProgressUiEnabled?: (boolean|null);
 
         /**
          * Creates a new ClientPairingProps instance using the specified properties.
@@ -49519,6 +50070,9 @@ export namespace CompanionReg {
 
             /** HistorySyncConfig supportOmittedConversationMetadata */
             supportOmittedConversationMetadata?: (boolean|null);
+
+            /** HistorySyncConfig supportDraftSync */
+            supportDraftSync?: (boolean|null);
         }
 
         /** Represents a HistorySyncConfig. */
@@ -49610,6 +50164,9 @@ export namespace CompanionReg {
 
             /** HistorySyncConfig supportOmittedConversationMetadata. */
             public supportOmittedConversationMetadata?: (boolean|null);
+
+            /** HistorySyncConfig supportDraftSync. */
+            public supportDraftSync?: (boolean|null);
 
             /**
              * Creates a new HistorySyncConfig instance using the specified properties.
@@ -49734,6 +50291,9 @@ export namespace MmsRetry {
 
         /** ServerErrorReceipt stanzaId */
         stanzaId?: (string|null);
+
+        /** ServerErrorReceipt keepMediaKey */
+        keepMediaKey?: (boolean|null);
     }
 
     /** Represents a ServerErrorReceipt. */
@@ -49747,6 +50307,9 @@ export namespace MmsRetry {
 
         /** ServerErrorReceipt stanzaId. */
         public stanzaId?: (string|null);
+
+        /** ServerErrorReceipt keepMediaKey. */
+        public keepMediaKey?: (boolean|null);
 
         /**
          * Creates a new ServerErrorReceipt instance using the specified properties.

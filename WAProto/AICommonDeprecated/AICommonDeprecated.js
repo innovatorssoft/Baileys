@@ -9127,6 +9127,7 @@ $root.AICommon = (function() {
          * @memberof AICommon
          * @interface IAIRichResponseUnifiedResponse
          * @property {Uint8Array|null} [data] AIRichResponseUnifiedResponse data
+         * @property {Uint8Array|null} [gzipData] AIRichResponseUnifiedResponse gzipData
          */
 
         /**
@@ -9152,12 +9153,26 @@ $root.AICommon = (function() {
          */
         AIRichResponseUnifiedResponse.prototype.data = null;
 
+        /**
+         * AIRichResponseUnifiedResponse gzipData.
+         * @member {Uint8Array|null|undefined} gzipData
+         * @memberof AICommon.AIRichResponseUnifiedResponse
+         * @instance
+         */
+        AIRichResponseUnifiedResponse.prototype.gzipData = null;
+
         // OneOf field names bound to virtual getters and setters
         var $oneOfFields;
 
         // Virtual OneOf for proto3 optional field
         Object.defineProperty(AIRichResponseUnifiedResponse.prototype, "_data", {
             get: $util.oneOfGetter($oneOfFields = ["data"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(AIRichResponseUnifiedResponse.prototype, "_gzipData", {
+            get: $util.oneOfGetter($oneOfFields = ["gzipData"]),
             set: $util.oneOfSetter($oneOfFields)
         });
 
@@ -9187,6 +9202,8 @@ $root.AICommon = (function() {
                 writer = $Writer.create();
             if (message.data != null && Object.hasOwnProperty.call(message, "data"))
                 writer.uint32(/* id 1, wireType 2 =*/10).bytes(message.data);
+            if (message.gzipData != null && Object.hasOwnProperty.call(message, "gzipData"))
+                writer.uint32(/* id 2, wireType 2 =*/18).bytes(message.gzipData);
             return writer;
         };
 
@@ -9225,6 +9242,10 @@ $root.AICommon = (function() {
                 switch (tag >>> 3) {
                 case 1: {
                         message.data = reader.bytes();
+                        break;
+                    }
+                case 2: {
+                        message.gzipData = reader.bytes();
                         break;
                     }
                 default:
@@ -9268,6 +9289,11 @@ $root.AICommon = (function() {
                 if (!(message.data && typeof message.data.length === "number" || $util.isString(message.data)))
                     return "data: buffer expected";
             }
+            if (message.gzipData != null && message.hasOwnProperty("gzipData")) {
+                properties._gzipData = 1;
+                if (!(message.gzipData && typeof message.gzipData.length === "number" || $util.isString(message.gzipData)))
+                    return "gzipData: buffer expected";
+            }
             return null;
         };
 
@@ -9288,6 +9314,11 @@ $root.AICommon = (function() {
                     $util.base64.decode(object.data, message.data = $util.newBuffer($util.base64.length(object.data)), 0);
                 else if (object.data.length >= 0)
                     message.data = object.data;
+            if (object.gzipData != null)
+                if (typeof object.gzipData === "string")
+                    $util.base64.decode(object.gzipData, message.gzipData = $util.newBuffer($util.base64.length(object.gzipData)), 0);
+                else if (object.gzipData.length >= 0)
+                    message.gzipData = object.gzipData;
             return message;
         };
 
@@ -9308,6 +9339,11 @@ $root.AICommon = (function() {
                 object.data = options.bytes === String ? $util.base64.encode(message.data, 0, message.data.length) : options.bytes === Array ? Array.prototype.slice.call(message.data) : message.data;
                 if (options.oneofs)
                     object._data = "data";
+            }
+            if (message.gzipData != null && message.hasOwnProperty("gzipData")) {
+                object.gzipData = options.bytes === String ? $util.base64.encode(message.gzipData, 0, message.gzipData.length) : options.bytes === Array ? Array.prototype.slice.call(message.gzipData) : message.gzipData;
+                if (options.oneofs)
+                    object._gzipData = "gzipData";
             }
             return object;
         };
@@ -24530,6 +24566,13 @@ $root.AICommon = (function() {
                     case 87:
                     case 88:
                     case 89:
+                    case 90:
+                    case 91:
+                    case 92:
+                    case 93:
+                    case 94:
+                    case 95:
+                    case 96:
                         break;
                     }
             }
@@ -24919,6 +24962,34 @@ $root.AICommon = (function() {
                     case 89:
                         message.capabilities[i] = 89;
                         break;
+                    case "AI_MUSE_JARVIS_ENVELOPE_GZIP_ENABLED":
+                    case 90:
+                        message.capabilities[i] = 90;
+                        break;
+                    case "AI_RICH_RESPONSE_INLINE_MEDIA_LIGHTBOX_ENABLED":
+                    case 91:
+                        message.capabilities[i] = 91;
+                        break;
+                    case "HATCH_DEVICE_NODE_HOST":
+                    case 92:
+                        message.capabilities[i] = 92;
+                        break;
+                    case "AI_MUSE_JARVIS_PAYLOAD_GZIP_ENABLED":
+                    case 93:
+                        message.capabilities[i] = 93;
+                        break;
+                    case "AI_RICH_RESPONSE_A2UI_CARDS_ENABLED":
+                    case 94:
+                        message.capabilities[i] = 94;
+                        break;
+                    case "AI_RICH_RESPONSE_READ_ALOUD_LENGTH_APPROXIMATION_ENABLED":
+                    case 95:
+                        message.capabilities[i] = 95;
+                        break;
+                    case "AI_RICH_RESPONSE_READ_ALOUD_ACTION_TRAY_ENABLED":
+                    case 96:
+                        message.capabilities[i] = 96;
+                        break;
                     }
             }
             return message;
@@ -25067,6 +25138,13 @@ $root.AICommon = (function() {
          * @property {number} AI_RICH_RESPONSE_READ_ALOUD_ENABLED=87 AI_RICH_RESPONSE_READ_ALOUD_ENABLED value
          * @property {number} AI_RICH_RESPONSE_ITEM_LISTS_ENABLED=88 AI_RICH_RESPONSE_ITEM_LISTS_ENABLED value
          * @property {number} RICH_RESPONSE_SIDE_BY_SIDE_BUFFER_BOTH=89 RICH_RESPONSE_SIDE_BY_SIDE_BUFFER_BOTH value
+         * @property {number} AI_MUSE_JARVIS_ENVELOPE_GZIP_ENABLED=90 AI_MUSE_JARVIS_ENVELOPE_GZIP_ENABLED value
+         * @property {number} AI_RICH_RESPONSE_INLINE_MEDIA_LIGHTBOX_ENABLED=91 AI_RICH_RESPONSE_INLINE_MEDIA_LIGHTBOX_ENABLED value
+         * @property {number} HATCH_DEVICE_NODE_HOST=92 HATCH_DEVICE_NODE_HOST value
+         * @property {number} AI_MUSE_JARVIS_PAYLOAD_GZIP_ENABLED=93 AI_MUSE_JARVIS_PAYLOAD_GZIP_ENABLED value
+         * @property {number} AI_RICH_RESPONSE_A2UI_CARDS_ENABLED=94 AI_RICH_RESPONSE_A2UI_CARDS_ENABLED value
+         * @property {number} AI_RICH_RESPONSE_READ_ALOUD_LENGTH_APPROXIMATION_ENABLED=95 AI_RICH_RESPONSE_READ_ALOUD_LENGTH_APPROXIMATION_ENABLED value
+         * @property {number} AI_RICH_RESPONSE_READ_ALOUD_ACTION_TRAY_ENABLED=96 AI_RICH_RESPONSE_READ_ALOUD_ACTION_TRAY_ENABLED value
          */
         BotCapabilityMetadata.BotCapabilityType = (function() {
             var valuesById = {}, values = Object.create(valuesById);
@@ -25160,6 +25238,13 @@ $root.AICommon = (function() {
             values[valuesById[87] = "AI_RICH_RESPONSE_READ_ALOUD_ENABLED"] = 87;
             values[valuesById[88] = "AI_RICH_RESPONSE_ITEM_LISTS_ENABLED"] = 88;
             values[valuesById[89] = "RICH_RESPONSE_SIDE_BY_SIDE_BUFFER_BOTH"] = 89;
+            values[valuesById[90] = "AI_MUSE_JARVIS_ENVELOPE_GZIP_ENABLED"] = 90;
+            values[valuesById[91] = "AI_RICH_RESPONSE_INLINE_MEDIA_LIGHTBOX_ENABLED"] = 91;
+            values[valuesById[92] = "HATCH_DEVICE_NODE_HOST"] = 92;
+            values[valuesById[93] = "AI_MUSE_JARVIS_PAYLOAD_GZIP_ENABLED"] = 93;
+            values[valuesById[94] = "AI_RICH_RESPONSE_A2UI_CARDS_ENABLED"] = 94;
+            values[valuesById[95] = "AI_RICH_RESPONSE_READ_ALOUD_LENGTH_APPROXIMATION_ENABLED"] = 95;
+            values[valuesById[96] = "AI_RICH_RESPONSE_READ_ALOUD_ACTION_TRAY_ENABLED"] = 96;
             return values;
         })();
 

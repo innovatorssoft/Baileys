@@ -95,6 +95,27 @@ message MessageSecretMessage {
     optional bytes encPayload = 3;
 }
 
+message DraftMessageSync {
+    optional string chatJid = 1;
+    optional string altChatJid = 2;
+    optional Action action = 3;
+    optional int64 editTimestampMs = 4;
+    optional Message draft = 5;
+    optional ClearReason clearReason = 6;
+    enum Action {
+        ACTION_UNKNOWN = 0;
+        SET = 1;
+        CLEAR = 2;
+    }
+    enum ClearReason {
+        CLEAR_REASON_UNKNOWN = 0;
+        USER_CLEARED = 1;
+        SENT = 2;
+        CHAT_LOCKED = 3;
+        REPLACED_BY_NON_TEXT = 4;
+    }
+}
+
 message GroupMention {
     optional string groupJid = 1;
     optional string groupSubject = 2;
@@ -205,6 +226,20 @@ message TemplateButton {
     }
 }
 
+message StatusPixKey {
+    optional string key = 1;
+    optional KeyType keyType = 2;
+    optional string displayName = 3;
+    enum KeyType {
+        UNKNOWN = 0;
+        CPF = 1;
+        CNPJ = 2;
+        PHONE = 3;
+        EMAIL = 4;
+        EVP = 5;
+    }
+}
+
 message Location {
     optional double degreesLatitude = 1;
     optional double degreesLongitude = 2;
@@ -228,6 +263,7 @@ message InteractiveAnnotation {
         ContextInfo.ForwardedNewsletterMessageInfo newsletter = 3;
         bool embeddedAction = 6;
         TapLinkAction tapAction = 7;
+        StatusPixKey pixKey = 9;
     }
     enum StatusLinkType {
         RASTERIZED_LINK_PREVIEW = 1;
@@ -303,7 +339,6 @@ message MessageContextInfo {
     optional bytes associatedPrimaryIdentityKey = 19;
     optional string teeContextAnchorMessageId = 20;
     optional Protocol.ACP2Setting acp2Setting = 21;
-    optional bool lightE2Ee = 22;
     enum MessageAddonExpiryType {
         STATIC = 1;
         DEPENDENT_ON_PARENT = 2;
@@ -1336,6 +1371,7 @@ message Message {
     }
     message InitialSecurityNotificationSettingSync {
         optional bool securityNotificationEnabled = 1;
+        optional int32 initialAppTheme = 2;
     }
     enum InsightDeliveryState {
         SENT = 0;
@@ -2014,6 +2050,7 @@ message Message {
         message Option {
             optional string optionName = 1;
             optional string optionHash = 2;
+            optional int64 optionDatetime = 3;
         }
     }
     message PollEncValue {
@@ -2112,6 +2149,12 @@ message Message {
         optional GroupRootKeyRequest groupRootKeyRequest = 39;
         optional MembershipFormKeyFingerprintVerification membershipFormKeyFingerprintVerification = 40;
         optional GroupRootKeyShare groupRootKeyShare = 41;
+        optional MessageEditDisplayType messageEditDisplayType = 42;
+        optional DraftMessageSync draftMessageSync = 43;
+        enum MessageEditDisplayType {
+            DEFAULT = 0;
+            LINK_PREVIEW_ONLY = 1;
+        }
         enum Type {
             REVOKE = 0;
             EPHEMERAL_SETTING = 3;
@@ -2151,6 +2194,7 @@ message Message {
             GROUP_ROOT_KEY_REQUEST = 42;
             MEMBERSHIP_FORM_KEY_FINGERPRINT_VERIFICATION = 43;
             GROUP_ROOT_KEY_SHARE = 44;
+            DRAFT_MESSAGE_SYNC = 45;
         }
     }
     message QuestionResponseMessage {
@@ -2385,6 +2429,13 @@ message Message {
             optional bool isLottie = 5;
             optional string mimetype = 6;
             optional int32 premium = 7;
+            optional Audio audio = 8;
+            message Audio {
+                optional string fileName = 1;
+                optional bytes fileSha256 = 2;
+                optional string mimetype = 3;
+                optional bytes waveform = 4;
+            }
         }
         enum StickerPackOrigin {
             FIRST_PARTY = 0;
@@ -2495,8 +2546,8 @@ message Message {
     }
     message VpcRequestMessage {
         optional uint32 payloadSchemaVersion = 1;
-        optional string requestId = 2;
         optional ScopeHint scopeHint = 3;
+        optional bytes token = 4;
         enum ScopeHint {
             UNKNOWN = 0;
             WA_ONLY = 1;

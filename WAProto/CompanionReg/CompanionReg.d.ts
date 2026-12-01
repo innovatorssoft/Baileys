@@ -29,6 +29,9 @@ export namespace CompanionReg {
 
         /** ClientPairingProps isCompanionRegistrationFgsEnabled */
         isCompanionRegistrationFgsEnabled?: (boolean|null);
+
+        /** ClientPairingProps isCompanionPairingProgressUiEnabled */
+        isCompanionPairingProgressUiEnabled?: (boolean|null);
     }
 
     /** Represents a ClientPairingProps. */
@@ -63,6 +66,9 @@ export namespace CompanionReg {
 
         /** ClientPairingProps isCompanionRegistrationFgsEnabled. */
         public isCompanionRegistrationFgsEnabled?: (boolean|null);
+
+        /** ClientPairingProps isCompanionPairingProgressUiEnabled. */
+        public isCompanionPairingProgressUiEnabled?: (boolean|null);
 
         /**
          * Creates a new ClientPairingProps instance using the specified properties.
@@ -1099,6 +1105,9 @@ export namespace CompanionReg {
 
             /** HistorySyncConfig supportOmittedConversationMetadata */
             supportOmittedConversationMetadata?: (boolean|null);
+
+            /** HistorySyncConfig supportDraftSync */
+            supportDraftSync?: (boolean|null);
         }
 
         /** Represents a HistorySyncConfig. */
@@ -1190,6 +1199,9 @@ export namespace CompanionReg {
 
             /** HistorySyncConfig supportOmittedConversationMetadata. */
             public supportOmittedConversationMetadata?: (boolean|null);
+
+            /** HistorySyncConfig supportDraftSync. */
+            public supportDraftSync?: (boolean|null);
 
             /**
              * Creates a new HistorySyncConfig instance using the specified properties.

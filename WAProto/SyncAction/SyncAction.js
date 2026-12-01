@@ -1114,6 +1114,7 @@ $root.SyncAction = (function() {
          * @property {SyncAction.SyncActionValue.ICommunityNestingStateAction|null} [communityNestingStateAction] SyncActionValue communityNestingStateAction
          * @property {SyncAction.SyncActionValue.ISharedDeviceSecretAction|null} [sharedDeviceSecretAction] SyncActionValue sharedDeviceSecretAction
          * @property {SyncAction.SyncActionValue.IHatchCVMSecretAction|null} [hatchCvmSecretAction] SyncActionValue hatchCvmSecretAction
+         * @property {SyncAction.SyncActionValue.IBusinessFolderChatPreferenceAction|null} [businessFolderChatPreferenceAction] SyncActionValue businessFolderChatPreferenceAction
          */
 
         /**
@@ -1867,6 +1868,14 @@ $root.SyncAction = (function() {
          */
         SyncActionValue.prototype.hatchCvmSecretAction = null;
 
+        /**
+         * SyncActionValue businessFolderChatPreferenceAction.
+         * @member {SyncAction.SyncActionValue.IBusinessFolderChatPreferenceAction|null|undefined} businessFolderChatPreferenceAction
+         * @memberof SyncAction.SyncActionValue
+         * @instance
+         */
+        SyncActionValue.prototype.businessFolderChatPreferenceAction = null;
+
         // OneOf field names bound to virtual getters and setters
         var $oneOfFields;
 
@@ -2422,6 +2431,12 @@ $root.SyncAction = (function() {
             set: $util.oneOfSetter($oneOfFields)
         });
 
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(SyncActionValue.prototype, "_businessFolderChatPreferenceAction", {
+            get: $util.oneOfGetter($oneOfFields = ["businessFolderChatPreferenceAction"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
         /**
          * Creates a new SyncActionValue instance using the specified properties.
          * @function create
@@ -2630,6 +2645,8 @@ $root.SyncAction = (function() {
                 $root.SyncAction.SyncActionValue.SharedDeviceSecretAction.encode(message.sharedDeviceSecretAction, writer.uint32(/* id 100, wireType 2 =*/802).fork()).ldelim();
             if (message.hatchCvmSecretAction != null && Object.hasOwnProperty.call(message, "hatchCvmSecretAction"))
                 $root.SyncAction.SyncActionValue.HatchCVMSecretAction.encode(message.hatchCvmSecretAction, writer.uint32(/* id 101, wireType 2 =*/810).fork()).ldelim();
+            if (message.businessFolderChatPreferenceAction != null && Object.hasOwnProperty.call(message, "businessFolderChatPreferenceAction"))
+                $root.SyncAction.SyncActionValue.BusinessFolderChatPreferenceAction.encode(message.businessFolderChatPreferenceAction, writer.uint32(/* id 102, wireType 2 =*/818).fork()).ldelim();
             return writer;
         };
 
@@ -3032,6 +3049,10 @@ $root.SyncAction = (function() {
                     }
                 case 101: {
                         message.hatchCvmSecretAction = $root.SyncAction.SyncActionValue.HatchCVMSecretAction.decode(reader, reader.uint32());
+                        break;
+                    }
+                case 102: {
+                        message.businessFolderChatPreferenceAction = $root.SyncAction.SyncActionValue.BusinessFolderChatPreferenceAction.decode(reader, reader.uint32());
                         break;
                     }
                 default:
@@ -3803,6 +3824,14 @@ $root.SyncAction = (function() {
                         return "hatchCvmSecretAction." + error;
                 }
             }
+            if (message.businessFolderChatPreferenceAction != null && message.hasOwnProperty("businessFolderChatPreferenceAction")) {
+                properties._businessFolderChatPreferenceAction = 1;
+                {
+                    var error = $root.SyncAction.SyncActionValue.BusinessFolderChatPreferenceAction.verify(message.businessFolderChatPreferenceAction);
+                    if (error)
+                        return "businessFolderChatPreferenceAction." + error;
+                }
+            }
             return null;
         };
 
@@ -4282,6 +4311,11 @@ $root.SyncAction = (function() {
                     throw TypeError(".SyncAction.SyncActionValue.hatchCvmSecretAction: object expected");
                 message.hatchCvmSecretAction = $root.SyncAction.SyncActionValue.HatchCVMSecretAction.fromObject(object.hatchCvmSecretAction);
             }
+            if (object.businessFolderChatPreferenceAction != null) {
+                if (typeof object.businessFolderChatPreferenceAction !== "object")
+                    throw TypeError(".SyncAction.SyncActionValue.businessFolderChatPreferenceAction: object expected");
+                message.businessFolderChatPreferenceAction = $root.SyncAction.SyncActionValue.BusinessFolderChatPreferenceAction.fromObject(object.businessFolderChatPreferenceAction);
+            }
             return message;
         };
 
@@ -4760,6 +4794,11 @@ $root.SyncAction = (function() {
                 object.hatchCvmSecretAction = $root.SyncAction.SyncActionValue.HatchCVMSecretAction.toObject(message.hatchCvmSecretAction, options);
                 if (options.oneofs)
                     object._hatchCvmSecretAction = "hatchCvmSecretAction";
+            }
+            if (message.businessFolderChatPreferenceAction != null && message.hasOwnProperty("businessFolderChatPreferenceAction")) {
+                object.businessFolderChatPreferenceAction = $root.SyncAction.SyncActionValue.BusinessFolderChatPreferenceAction.toObject(message.businessFolderChatPreferenceAction, options);
+                if (options.oneofs)
+                    object._businessFolderChatPreferenceAction = "businessFolderChatPreferenceAction";
             }
             return object;
         };
@@ -9464,6 +9503,271 @@ $root.SyncAction = (function() {
             return BusinessFolderActivationAction;
         })();
 
+        SyncActionValue.BusinessFolderChatPreferenceAction = (function() {
+
+            /**
+             * Properties of a BusinessFolderChatPreferenceAction.
+             * @memberof SyncAction.SyncActionValue
+             * @interface IBusinessFolderChatPreferenceAction
+             * @property {SyncAction.SyncActionValue.BusinessFolderChatPreferenceAction.BusinessFolderChatPreference|null} [preference] BusinessFolderChatPreferenceAction preference
+             */
+
+            /**
+             * Constructs a new BusinessFolderChatPreferenceAction.
+             * @memberof SyncAction.SyncActionValue
+             * @classdesc Represents a BusinessFolderChatPreferenceAction.
+             * @implements IBusinessFolderChatPreferenceAction
+             * @constructor
+             * @param {SyncAction.SyncActionValue.IBusinessFolderChatPreferenceAction=} [properties] Properties to set
+             */
+            function BusinessFolderChatPreferenceAction(properties) {
+                if (properties)
+                    for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                        if (properties[keys[i]] != null)
+                            this[keys[i]] = properties[keys[i]];
+            }
+
+            /**
+             * BusinessFolderChatPreferenceAction preference.
+             * @member {SyncAction.SyncActionValue.BusinessFolderChatPreferenceAction.BusinessFolderChatPreference|null|undefined} preference
+             * @memberof SyncAction.SyncActionValue.BusinessFolderChatPreferenceAction
+             * @instance
+             */
+            BusinessFolderChatPreferenceAction.prototype.preference = null;
+
+            // OneOf field names bound to virtual getters and setters
+            var $oneOfFields;
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(BusinessFolderChatPreferenceAction.prototype, "_preference", {
+                get: $util.oneOfGetter($oneOfFields = ["preference"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            /**
+             * Creates a new BusinessFolderChatPreferenceAction instance using the specified properties.
+             * @function create
+             * @memberof SyncAction.SyncActionValue.BusinessFolderChatPreferenceAction
+             * @static
+             * @param {SyncAction.SyncActionValue.IBusinessFolderChatPreferenceAction=} [properties] Properties to set
+             * @returns {SyncAction.SyncActionValue.BusinessFolderChatPreferenceAction} BusinessFolderChatPreferenceAction instance
+             */
+            BusinessFolderChatPreferenceAction.create = function create(properties) {
+                return new BusinessFolderChatPreferenceAction(properties);
+            };
+
+            /**
+             * Encodes the specified BusinessFolderChatPreferenceAction message. Does not implicitly {@link SyncAction.SyncActionValue.BusinessFolderChatPreferenceAction.verify|verify} messages.
+             * @function encode
+             * @memberof SyncAction.SyncActionValue.BusinessFolderChatPreferenceAction
+             * @static
+             * @param {SyncAction.SyncActionValue.IBusinessFolderChatPreferenceAction} message BusinessFolderChatPreferenceAction message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            BusinessFolderChatPreferenceAction.encode = function encode(message, writer) {
+                if (!writer)
+                    writer = $Writer.create();
+                if (message.preference != null && Object.hasOwnProperty.call(message, "preference"))
+                    writer.uint32(/* id 1, wireType 0 =*/8).int32(message.preference);
+                return writer;
+            };
+
+            /**
+             * Encodes the specified BusinessFolderChatPreferenceAction message, length delimited. Does not implicitly {@link SyncAction.SyncActionValue.BusinessFolderChatPreferenceAction.verify|verify} messages.
+             * @function encodeDelimited
+             * @memberof SyncAction.SyncActionValue.BusinessFolderChatPreferenceAction
+             * @static
+             * @param {SyncAction.SyncActionValue.IBusinessFolderChatPreferenceAction} message BusinessFolderChatPreferenceAction message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            BusinessFolderChatPreferenceAction.encodeDelimited = function encodeDelimited(message, writer) {
+                return this.encode(message, writer).ldelim();
+            };
+
+            /**
+             * Decodes a BusinessFolderChatPreferenceAction message from the specified reader or buffer.
+             * @function decode
+             * @memberof SyncAction.SyncActionValue.BusinessFolderChatPreferenceAction
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @param {number} [length] Message length if known beforehand
+             * @returns {SyncAction.SyncActionValue.BusinessFolderChatPreferenceAction} BusinessFolderChatPreferenceAction
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            BusinessFolderChatPreferenceAction.decode = function decode(reader, length, error) {
+                if (!(reader instanceof $Reader))
+                    reader = $Reader.create(reader);
+                var end = length === undefined ? reader.len : reader.pos + length, message = new $root.SyncAction.SyncActionValue.BusinessFolderChatPreferenceAction();
+                while (reader.pos < end) {
+                    var tag = reader.uint32();
+                    if (tag === error)
+                        break;
+                    switch (tag >>> 3) {
+                    case 1: {
+                            message.preference = reader.int32();
+                            break;
+                        }
+                    default:
+                        reader.skipType(tag & 7);
+                        break;
+                    }
+                }
+                return message;
+            };
+
+            /**
+             * Decodes a BusinessFolderChatPreferenceAction message from the specified reader or buffer, length delimited.
+             * @function decodeDelimited
+             * @memberof SyncAction.SyncActionValue.BusinessFolderChatPreferenceAction
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @returns {SyncAction.SyncActionValue.BusinessFolderChatPreferenceAction} BusinessFolderChatPreferenceAction
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            BusinessFolderChatPreferenceAction.decodeDelimited = function decodeDelimited(reader) {
+                if (!(reader instanceof $Reader))
+                    reader = new $Reader(reader);
+                return this.decode(reader, reader.uint32());
+            };
+
+            /**
+             * Verifies a BusinessFolderChatPreferenceAction message.
+             * @function verify
+             * @memberof SyncAction.SyncActionValue.BusinessFolderChatPreferenceAction
+             * @static
+             * @param {Object.<string,*>} message Plain object to verify
+             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+             */
+            BusinessFolderChatPreferenceAction.verify = function verify(message) {
+                if (typeof message !== "object" || message === null)
+                    return "object expected";
+                var properties = {};
+                if (message.preference != null && message.hasOwnProperty("preference")) {
+                    properties._preference = 1;
+                    switch (message.preference) {
+                    default:
+                        return "preference: enum value expected";
+                    case 0:
+                    case 1:
+                    case 2:
+                    case 3:
+                        break;
+                    }
+                }
+                return null;
+            };
+
+            /**
+             * Creates a BusinessFolderChatPreferenceAction message from a plain object. Also converts values to their respective internal types.
+             * @function fromObject
+             * @memberof SyncAction.SyncActionValue.BusinessFolderChatPreferenceAction
+             * @static
+             * @param {Object.<string,*>} object Plain object
+             * @returns {SyncAction.SyncActionValue.BusinessFolderChatPreferenceAction} BusinessFolderChatPreferenceAction
+             */
+            BusinessFolderChatPreferenceAction.fromObject = function fromObject(object) {
+                if (object instanceof $root.SyncAction.SyncActionValue.BusinessFolderChatPreferenceAction)
+                    return object;
+                var message = new $root.SyncAction.SyncActionValue.BusinessFolderChatPreferenceAction();
+                switch (object.preference) {
+                default:
+                    if (typeof object.preference === "number") {
+                        message.preference = object.preference;
+                        break;
+                    }
+                    break;
+                case "BUSINESS_FOLDER_CHAT_PREFERENCE_UNKNOWN":
+                case 0:
+                    message.preference = 0;
+                    break;
+                case "BUSINESS_FOLDER_CHAT_PREFERENCE_AUTOMATIC":
+                case 1:
+                    message.preference = 1;
+                    break;
+                case "BUSINESS_FOLDER_CHAT_PREFERENCE_INBOX":
+                case 2:
+                    message.preference = 2;
+                    break;
+                case "BUSINESS_FOLDER_CHAT_PREFERENCE_BUSINESS":
+                case 3:
+                    message.preference = 3;
+                    break;
+                }
+                return message;
+            };
+
+            /**
+             * Creates a plain object from a BusinessFolderChatPreferenceAction message. Also converts values to other types if specified.
+             * @function toObject
+             * @memberof SyncAction.SyncActionValue.BusinessFolderChatPreferenceAction
+             * @static
+             * @param {SyncAction.SyncActionValue.BusinessFolderChatPreferenceAction} message BusinessFolderChatPreferenceAction
+             * @param {$protobuf.IConversionOptions} [options] Conversion options
+             * @returns {Object.<string,*>} Plain object
+             */
+            BusinessFolderChatPreferenceAction.toObject = function toObject(message, options) {
+                if (!options)
+                    options = {};
+                var object = {};
+                if (message.preference != null && message.hasOwnProperty("preference")) {
+                    object.preference = options.enums === String ? $root.SyncAction.SyncActionValue.BusinessFolderChatPreferenceAction.BusinessFolderChatPreference[message.preference] === undefined ? message.preference : $root.SyncAction.SyncActionValue.BusinessFolderChatPreferenceAction.BusinessFolderChatPreference[message.preference] : message.preference;
+                    if (options.oneofs)
+                        object._preference = "preference";
+                }
+                return object;
+            };
+
+            /**
+             * Converts this BusinessFolderChatPreferenceAction to JSON.
+             * @function toJSON
+             * @memberof SyncAction.SyncActionValue.BusinessFolderChatPreferenceAction
+             * @instance
+             * @returns {Object.<string,*>} JSON object
+             */
+            BusinessFolderChatPreferenceAction.prototype.toJSON = function toJSON() {
+                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            /**
+             * Gets the default type url for BusinessFolderChatPreferenceAction
+             * @function getTypeUrl
+             * @memberof SyncAction.SyncActionValue.BusinessFolderChatPreferenceAction
+             * @static
+             * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+             * @returns {string} The default type url
+             */
+            BusinessFolderChatPreferenceAction.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                if (typeUrlPrefix === undefined) {
+                    typeUrlPrefix = "type.googleapis.com";
+                }
+                return typeUrlPrefix + "/SyncAction.SyncActionValue.BusinessFolderChatPreferenceAction";
+            };
+
+            /**
+             * BusinessFolderChatPreference enum.
+             * @name SyncAction.SyncActionValue.BusinessFolderChatPreferenceAction.BusinessFolderChatPreference
+             * @enum {number}
+             * @property {number} BUSINESS_FOLDER_CHAT_PREFERENCE_UNKNOWN=0 BUSINESS_FOLDER_CHAT_PREFERENCE_UNKNOWN value
+             * @property {number} BUSINESS_FOLDER_CHAT_PREFERENCE_AUTOMATIC=1 BUSINESS_FOLDER_CHAT_PREFERENCE_AUTOMATIC value
+             * @property {number} BUSINESS_FOLDER_CHAT_PREFERENCE_INBOX=2 BUSINESS_FOLDER_CHAT_PREFERENCE_INBOX value
+             * @property {number} BUSINESS_FOLDER_CHAT_PREFERENCE_BUSINESS=3 BUSINESS_FOLDER_CHAT_PREFERENCE_BUSINESS value
+             */
+            BusinessFolderChatPreferenceAction.BusinessFolderChatPreference = (function() {
+                var valuesById = {}, values = Object.create(valuesById);
+                values[valuesById[0] = "BUSINESS_FOLDER_CHAT_PREFERENCE_UNKNOWN"] = 0;
+                values[valuesById[1] = "BUSINESS_FOLDER_CHAT_PREFERENCE_AUTOMATIC"] = 1;
+                values[valuesById[2] = "BUSINESS_FOLDER_CHAT_PREFERENCE_INBOX"] = 2;
+                values[valuesById[3] = "BUSINESS_FOLDER_CHAT_PREFERENCE_BUSINESS"] = 3;
+                return values;
+            })();
+
+            return BusinessFolderChatPreferenceAction;
+        })();
+
         SyncActionValue.CallLogAction = (function() {
 
             /**
@@ -10847,6 +11151,7 @@ $root.SyncAction = (function() {
              * @property {string|null} [pnJid] ContactAction pnJid
              * @property {string|null} [username] ContactAction username
              * @property {string|null} [birthday] ContactAction birthday
+             * @property {number|null} [nonE2EeType] ContactAction nonE2EeType
              */
 
             /**
@@ -10920,6 +11225,14 @@ $root.SyncAction = (function() {
              */
             ContactAction.prototype.birthday = null;
 
+            /**
+             * ContactAction nonE2EeType.
+             * @member {number|null|undefined} nonE2EeType
+             * @memberof SyncAction.SyncActionValue.ContactAction
+             * @instance
+             */
+            ContactAction.prototype.nonE2EeType = null;
+
             // OneOf field names bound to virtual getters and setters
             var $oneOfFields;
 
@@ -10965,6 +11278,12 @@ $root.SyncAction = (function() {
                 set: $util.oneOfSetter($oneOfFields)
             });
 
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(ContactAction.prototype, "_nonE2EeType", {
+                get: $util.oneOfGetter($oneOfFields = ["nonE2EeType"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
             /**
              * Creates a new ContactAction instance using the specified properties.
              * @function create
@@ -11003,6 +11322,8 @@ $root.SyncAction = (function() {
                     writer.uint32(/* id 6, wireType 2 =*/50).string(message.username);
                 if (message.birthday != null && Object.hasOwnProperty.call(message, "birthday"))
                     writer.uint32(/* id 7, wireType 2 =*/58).string(message.birthday);
+                if (message.nonE2EeType != null && Object.hasOwnProperty.call(message, "nonE2EeType"))
+                    writer.uint32(/* id 8, wireType 0 =*/64).int32(message.nonE2EeType);
                 return writer;
             };
 
@@ -11065,6 +11386,10 @@ $root.SyncAction = (function() {
                         }
                     case 7: {
                             message.birthday = reader.string();
+                            break;
+                        }
+                    case 8: {
+                            message.nonE2EeType = reader.int32();
                             break;
                         }
                     default:
@@ -11138,6 +11463,11 @@ $root.SyncAction = (function() {
                     if (!$util.isString(message.birthday))
                         return "birthday: string expected";
                 }
+                if (message.nonE2EeType != null && message.hasOwnProperty("nonE2EeType")) {
+                    properties._nonE2EeType = 1;
+                    if (!$util.isInteger(message.nonE2EeType))
+                        return "nonE2EeType: integer expected";
+                }
                 return null;
             };
 
@@ -11167,6 +11497,8 @@ $root.SyncAction = (function() {
                     message.username = String(object.username);
                 if (object.birthday != null)
                     message.birthday = String(object.birthday);
+                if (object.nonE2EeType != null)
+                    message.nonE2EeType = object.nonE2EeType | 0;
                 return message;
             };
 
@@ -11217,6 +11549,11 @@ $root.SyncAction = (function() {
                     object.birthday = message.birthday;
                     if (options.oneofs)
                         object._birthday = "birthday";
+                }
+                if (message.nonE2EeType != null && message.hasOwnProperty("nonE2EeType")) {
+                    object.nonE2EeType = message.nonE2EeType;
+                    if (options.oneofs)
+                        object._nonE2EeType = "nonE2EeType";
                 }
                 return object;
             };
@@ -17297,6 +17634,7 @@ $root.SyncAction = (function() {
              * @property {string|null} [firstName] LidContactAction firstName
              * @property {string|null} [username] LidContactAction username
              * @property {string|null} [birthday] LidContactAction birthday
+             * @property {number|null} [nonE2EeType] LidContactAction nonE2EeType
              */
 
             /**
@@ -17346,6 +17684,14 @@ $root.SyncAction = (function() {
              */
             LidContactAction.prototype.birthday = null;
 
+            /**
+             * LidContactAction nonE2EeType.
+             * @member {number|null|undefined} nonE2EeType
+             * @memberof SyncAction.SyncActionValue.LidContactAction
+             * @instance
+             */
+            LidContactAction.prototype.nonE2EeType = null;
+
             // OneOf field names bound to virtual getters and setters
             var $oneOfFields;
 
@@ -17370,6 +17716,12 @@ $root.SyncAction = (function() {
             // Virtual OneOf for proto3 optional field
             Object.defineProperty(LidContactAction.prototype, "_birthday", {
                 get: $util.oneOfGetter($oneOfFields = ["birthday"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(LidContactAction.prototype, "_nonE2EeType", {
+                get: $util.oneOfGetter($oneOfFields = ["nonE2EeType"]),
                 set: $util.oneOfSetter($oneOfFields)
             });
 
@@ -17405,6 +17757,8 @@ $root.SyncAction = (function() {
                     writer.uint32(/* id 3, wireType 2 =*/26).string(message.username);
                 if (message.birthday != null && Object.hasOwnProperty.call(message, "birthday"))
                     writer.uint32(/* id 4, wireType 2 =*/34).string(message.birthday);
+                if (message.nonE2EeType != null && Object.hasOwnProperty.call(message, "nonE2EeType"))
+                    writer.uint32(/* id 5, wireType 0 =*/40).int32(message.nonE2EeType);
                 return writer;
             };
 
@@ -17455,6 +17809,10 @@ $root.SyncAction = (function() {
                         }
                     case 4: {
                             message.birthday = reader.string();
+                            break;
+                        }
+                    case 5: {
+                            message.nonE2EeType = reader.int32();
                             break;
                         }
                     default:
@@ -17513,6 +17871,11 @@ $root.SyncAction = (function() {
                     if (!$util.isString(message.birthday))
                         return "birthday: string expected";
                 }
+                if (message.nonE2EeType != null && message.hasOwnProperty("nonE2EeType")) {
+                    properties._nonE2EeType = 1;
+                    if (!$util.isInteger(message.nonE2EeType))
+                        return "nonE2EeType: integer expected";
+                }
                 return null;
             };
 
@@ -17536,6 +17899,8 @@ $root.SyncAction = (function() {
                     message.username = String(object.username);
                 if (object.birthday != null)
                     message.birthday = String(object.birthday);
+                if (object.nonE2EeType != null)
+                    message.nonE2EeType = object.nonE2EeType | 0;
                 return message;
             };
 
@@ -17571,6 +17936,11 @@ $root.SyncAction = (function() {
                     object.birthday = message.birthday;
                     if (options.oneofs)
                         object._birthday = "birthday";
+                }
+                if (message.nonE2EeType != null && message.hasOwnProperty("nonE2EeType")) {
+                    object.nonE2EeType = message.nonE2EeType;
+                    if (options.oneofs)
+                        object._nonE2EeType = "nonE2EeType";
                 }
                 return object;
             };
@@ -31821,6 +32191,7 @@ $root.SyncAction = (function() {
              * @memberof SyncAction.SyncActionValue
              * @interface IUnarchiveChatsSetting
              * @property {boolean|null} [unarchiveChats] UnarchiveChatsSetting unarchiveChats
+             * @property {boolean|null} [unarchiveChannels] UnarchiveChatsSetting unarchiveChannels
              */
 
             /**
@@ -31846,12 +32217,26 @@ $root.SyncAction = (function() {
              */
             UnarchiveChatsSetting.prototype.unarchiveChats = null;
 
+            /**
+             * UnarchiveChatsSetting unarchiveChannels.
+             * @member {boolean|null|undefined} unarchiveChannels
+             * @memberof SyncAction.SyncActionValue.UnarchiveChatsSetting
+             * @instance
+             */
+            UnarchiveChatsSetting.prototype.unarchiveChannels = null;
+
             // OneOf field names bound to virtual getters and setters
             var $oneOfFields;
 
             // Virtual OneOf for proto3 optional field
             Object.defineProperty(UnarchiveChatsSetting.prototype, "_unarchiveChats", {
                 get: $util.oneOfGetter($oneOfFields = ["unarchiveChats"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(UnarchiveChatsSetting.prototype, "_unarchiveChannels", {
+                get: $util.oneOfGetter($oneOfFields = ["unarchiveChannels"]),
                 set: $util.oneOfSetter($oneOfFields)
             });
 
@@ -31881,6 +32266,8 @@ $root.SyncAction = (function() {
                     writer = $Writer.create();
                 if (message.unarchiveChats != null && Object.hasOwnProperty.call(message, "unarchiveChats"))
                     writer.uint32(/* id 1, wireType 0 =*/8).bool(message.unarchiveChats);
+                if (message.unarchiveChannels != null && Object.hasOwnProperty.call(message, "unarchiveChannels"))
+                    writer.uint32(/* id 2, wireType 0 =*/16).bool(message.unarchiveChannels);
                 return writer;
             };
 
@@ -31919,6 +32306,10 @@ $root.SyncAction = (function() {
                     switch (tag >>> 3) {
                     case 1: {
                             message.unarchiveChats = reader.bool();
+                            break;
+                        }
+                    case 2: {
+                            message.unarchiveChannels = reader.bool();
                             break;
                         }
                     default:
@@ -31962,6 +32353,11 @@ $root.SyncAction = (function() {
                     if (typeof message.unarchiveChats !== "boolean")
                         return "unarchiveChats: boolean expected";
                 }
+                if (message.unarchiveChannels != null && message.hasOwnProperty("unarchiveChannels")) {
+                    properties._unarchiveChannels = 1;
+                    if (typeof message.unarchiveChannels !== "boolean")
+                        return "unarchiveChannels: boolean expected";
+                }
                 return null;
             };
 
@@ -31979,6 +32375,8 @@ $root.SyncAction = (function() {
                 var message = new $root.SyncAction.SyncActionValue.UnarchiveChatsSetting();
                 if (object.unarchiveChats != null)
                     message.unarchiveChats = Boolean(object.unarchiveChats);
+                if (object.unarchiveChannels != null)
+                    message.unarchiveChannels = Boolean(object.unarchiveChannels);
                 return message;
             };
 
@@ -31999,6 +32397,11 @@ $root.SyncAction = (function() {
                     object.unarchiveChats = message.unarchiveChats;
                     if (options.oneofs)
                         object._unarchiveChats = "unarchiveChats";
+                }
+                if (message.unarchiveChannels != null && message.hasOwnProperty("unarchiveChannels")) {
+                    object.unarchiveChannels = message.unarchiveChannels;
+                    if (options.oneofs)
+                        object._unarchiveChannels = "unarchiveChannels";
                 }
                 return object;
             };
@@ -35386,6 +35789,7 @@ $root.SyncAction = (function() {
      * @property {number} COMMUNITY_NESTING_STATE_ACTION=99 COMMUNITY_NESTING_STATE_ACTION value
      * @property {number} SHARED_DEVICE_SECRET_ACTION=100 SHARED_DEVICE_SECRET_ACTION value
      * @property {number} HATCH_CVM_SECRET_ACTION=101 HATCH_CVM_SECRET_ACTION value
+     * @property {number} BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION=102 BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION value
      * @property {number} SHARE_OWN_PN=10001 SHARE_OWN_PN value
      * @property {number} BUSINESS_BROADCAST_ACTION=10002 BUSINESS_BROADCAST_ACTION value
      * @property {number} AI_THREAD_DELETE_ACTION=10003 AI_THREAD_DELETE_ACTION value
@@ -35487,6 +35891,7 @@ $root.SyncAction = (function() {
         values[valuesById[99] = "COMMUNITY_NESTING_STATE_ACTION"] = 99;
         values[valuesById[100] = "SHARED_DEVICE_SECRET_ACTION"] = 100;
         values[valuesById[101] = "HATCH_CVM_SECRET_ACTION"] = 101;
+        values[valuesById[102] = "BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION"] = 102;
         values[valuesById[10001] = "SHARE_OWN_PN"] = 10001;
         values[valuesById[10002] = "BUSINESS_BROADCAST_ACTION"] = 10002;
         values[valuesById[10003] = "AI_THREAD_DELETE_ACTION"] = 10003;
@@ -37804,6 +38209,9 @@ $root.DeviceCapabilities = (function() {
          * @property {DeviceCapabilities.DeviceCapabilities.IHostWriteMutationSupport|null} [hostWriteMutationSupport] DeviceCapabilities hostWriteMutationSupport
          * @property {DeviceCapabilities.DeviceCapabilities.IBizAiWebOnboarding|null} [bizAiWebOnboarding] DeviceCapabilities bizAiWebOnboarding
          * @property {DeviceCapabilities.DeviceCapabilities.IPhoneNumberSharing|null} [phoneNumberSharing] DeviceCapabilities phoneNumberSharing
+         * @property {DeviceCapabilities.DeviceCapabilities.IRecentConversationsOnDemand|null} [recentConversationsOnDemand] DeviceCapabilities recentConversationsOnDemand
+         * @property {DeviceCapabilities.DeviceCapabilities.IAiMuseJarvisGzip|null} [aiMuseJarvisGzip] DeviceCapabilities aiMuseJarvisGzip
+         * @property {DeviceCapabilities.DeviceCapabilities.IDraftSync|null} [draftSync] DeviceCapabilities draftSync
          */
 
         /**
@@ -37933,6 +38341,30 @@ $root.DeviceCapabilities = (function() {
          */
         DeviceCapabilities.prototype.phoneNumberSharing = null;
 
+        /**
+         * DeviceCapabilities recentConversationsOnDemand.
+         * @member {DeviceCapabilities.DeviceCapabilities.IRecentConversationsOnDemand|null|undefined} recentConversationsOnDemand
+         * @memberof DeviceCapabilities.DeviceCapabilities
+         * @instance
+         */
+        DeviceCapabilities.prototype.recentConversationsOnDemand = null;
+
+        /**
+         * DeviceCapabilities aiMuseJarvisGzip.
+         * @member {DeviceCapabilities.DeviceCapabilities.IAiMuseJarvisGzip|null|undefined} aiMuseJarvisGzip
+         * @memberof DeviceCapabilities.DeviceCapabilities
+         * @instance
+         */
+        DeviceCapabilities.prototype.aiMuseJarvisGzip = null;
+
+        /**
+         * DeviceCapabilities draftSync.
+         * @member {DeviceCapabilities.DeviceCapabilities.IDraftSync|null|undefined} draftSync
+         * @memberof DeviceCapabilities.DeviceCapabilities
+         * @instance
+         */
+        DeviceCapabilities.prototype.draftSync = null;
+
         // OneOf field names bound to virtual getters and setters
         var $oneOfFields;
 
@@ -38020,6 +38452,24 @@ $root.DeviceCapabilities = (function() {
             set: $util.oneOfSetter($oneOfFields)
         });
 
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(DeviceCapabilities.prototype, "_recentConversationsOnDemand", {
+            get: $util.oneOfGetter($oneOfFields = ["recentConversationsOnDemand"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(DeviceCapabilities.prototype, "_aiMuseJarvisGzip", {
+            get: $util.oneOfGetter($oneOfFields = ["aiMuseJarvisGzip"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(DeviceCapabilities.prototype, "_draftSync", {
+            get: $util.oneOfGetter($oneOfFields = ["draftSync"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
         /**
          * Creates a new DeviceCapabilities instance using the specified properties.
          * @function create
@@ -38072,6 +38522,12 @@ $root.DeviceCapabilities = (function() {
                 $root.DeviceCapabilities.DeviceCapabilities.BizAiWebOnboarding.encode(message.bizAiWebOnboarding, writer.uint32(/* id 13, wireType 2 =*/106).fork()).ldelim();
             if (message.phoneNumberSharing != null && Object.hasOwnProperty.call(message, "phoneNumberSharing"))
                 $root.DeviceCapabilities.DeviceCapabilities.PhoneNumberSharing.encode(message.phoneNumberSharing, writer.uint32(/* id 14, wireType 2 =*/114).fork()).ldelim();
+            if (message.recentConversationsOnDemand != null && Object.hasOwnProperty.call(message, "recentConversationsOnDemand"))
+                $root.DeviceCapabilities.DeviceCapabilities.RecentConversationsOnDemand.encode(message.recentConversationsOnDemand, writer.uint32(/* id 15, wireType 2 =*/122).fork()).ldelim();
+            if (message.aiMuseJarvisGzip != null && Object.hasOwnProperty.call(message, "aiMuseJarvisGzip"))
+                $root.DeviceCapabilities.DeviceCapabilities.AiMuseJarvisGzip.encode(message.aiMuseJarvisGzip, writer.uint32(/* id 16, wireType 2 =*/130).fork()).ldelim();
+            if (message.draftSync != null && Object.hasOwnProperty.call(message, "draftSync"))
+                $root.DeviceCapabilities.DeviceCapabilities.DraftSync.encode(message.draftSync, writer.uint32(/* id 17, wireType 2 =*/138).fork()).ldelim();
             return writer;
         };
 
@@ -38162,6 +38618,18 @@ $root.DeviceCapabilities = (function() {
                     }
                 case 14: {
                         message.phoneNumberSharing = $root.DeviceCapabilities.DeviceCapabilities.PhoneNumberSharing.decode(reader, reader.uint32());
+                        break;
+                    }
+                case 15: {
+                        message.recentConversationsOnDemand = $root.DeviceCapabilities.DeviceCapabilities.RecentConversationsOnDemand.decode(reader, reader.uint32());
+                        break;
+                    }
+                case 16: {
+                        message.aiMuseJarvisGzip = $root.DeviceCapabilities.DeviceCapabilities.AiMuseJarvisGzip.decode(reader, reader.uint32());
+                        break;
+                    }
+                case 17: {
+                        message.draftSync = $root.DeviceCapabilities.DeviceCapabilities.DraftSync.decode(reader, reader.uint32());
                         break;
                     }
                 default:
@@ -38318,6 +38786,30 @@ $root.DeviceCapabilities = (function() {
                         return "phoneNumberSharing." + error;
                 }
             }
+            if (message.recentConversationsOnDemand != null && message.hasOwnProperty("recentConversationsOnDemand")) {
+                properties._recentConversationsOnDemand = 1;
+                {
+                    var error = $root.DeviceCapabilities.DeviceCapabilities.RecentConversationsOnDemand.verify(message.recentConversationsOnDemand);
+                    if (error)
+                        return "recentConversationsOnDemand." + error;
+                }
+            }
+            if (message.aiMuseJarvisGzip != null && message.hasOwnProperty("aiMuseJarvisGzip")) {
+                properties._aiMuseJarvisGzip = 1;
+                {
+                    var error = $root.DeviceCapabilities.DeviceCapabilities.AiMuseJarvisGzip.verify(message.aiMuseJarvisGzip);
+                    if (error)
+                        return "aiMuseJarvisGzip." + error;
+                }
+            }
+            if (message.draftSync != null && message.hasOwnProperty("draftSync")) {
+                properties._draftSync = 1;
+                {
+                    var error = $root.DeviceCapabilities.DeviceCapabilities.DraftSync.verify(message.draftSync);
+                    if (error)
+                        return "draftSync." + error;
+                }
+            }
             return null;
         };
 
@@ -38433,6 +38925,21 @@ $root.DeviceCapabilities = (function() {
                     throw TypeError(".DeviceCapabilities.DeviceCapabilities.phoneNumberSharing: object expected");
                 message.phoneNumberSharing = $root.DeviceCapabilities.DeviceCapabilities.PhoneNumberSharing.fromObject(object.phoneNumberSharing);
             }
+            if (object.recentConversationsOnDemand != null) {
+                if (typeof object.recentConversationsOnDemand !== "object")
+                    throw TypeError(".DeviceCapabilities.DeviceCapabilities.recentConversationsOnDemand: object expected");
+                message.recentConversationsOnDemand = $root.DeviceCapabilities.DeviceCapabilities.RecentConversationsOnDemand.fromObject(object.recentConversationsOnDemand);
+            }
+            if (object.aiMuseJarvisGzip != null) {
+                if (typeof object.aiMuseJarvisGzip !== "object")
+                    throw TypeError(".DeviceCapabilities.DeviceCapabilities.aiMuseJarvisGzip: object expected");
+                message.aiMuseJarvisGzip = $root.DeviceCapabilities.DeviceCapabilities.AiMuseJarvisGzip.fromObject(object.aiMuseJarvisGzip);
+            }
+            if (object.draftSync != null) {
+                if (typeof object.draftSync !== "object")
+                    throw TypeError(".DeviceCapabilities.DeviceCapabilities.draftSync: object expected");
+                message.draftSync = $root.DeviceCapabilities.DeviceCapabilities.DraftSync.fromObject(object.draftSync);
+            }
             return message;
         };
 
@@ -38518,6 +39025,21 @@ $root.DeviceCapabilities = (function() {
                 object.phoneNumberSharing = $root.DeviceCapabilities.DeviceCapabilities.PhoneNumberSharing.toObject(message.phoneNumberSharing, options);
                 if (options.oneofs)
                     object._phoneNumberSharing = "phoneNumberSharing";
+            }
+            if (message.recentConversationsOnDemand != null && message.hasOwnProperty("recentConversationsOnDemand")) {
+                object.recentConversationsOnDemand = $root.DeviceCapabilities.DeviceCapabilities.RecentConversationsOnDemand.toObject(message.recentConversationsOnDemand, options);
+                if (options.oneofs)
+                    object._recentConversationsOnDemand = "recentConversationsOnDemand";
+            }
+            if (message.aiMuseJarvisGzip != null && message.hasOwnProperty("aiMuseJarvisGzip")) {
+                object.aiMuseJarvisGzip = $root.DeviceCapabilities.DeviceCapabilities.AiMuseJarvisGzip.toObject(message.aiMuseJarvisGzip, options);
+                if (options.oneofs)
+                    object._aiMuseJarvisGzip = "aiMuseJarvisGzip";
+            }
+            if (message.draftSync != null && message.hasOwnProperty("draftSync")) {
+                object.draftSync = $root.DeviceCapabilities.DeviceCapabilities.DraftSync.toObject(message.draftSync, options);
+                if (options.oneofs)
+                    object._draftSync = "draftSync";
             }
             return object;
         };
@@ -38807,6 +39329,224 @@ $root.DeviceCapabilities = (function() {
             };
 
             return AiFbidMigration;
+        })();
+
+        DeviceCapabilities.AiMuseJarvisGzip = (function() {
+
+            /**
+             * Properties of an AiMuseJarvisGzip.
+             * @memberof DeviceCapabilities.DeviceCapabilities
+             * @interface IAiMuseJarvisGzip
+             * @property {number|null} [supportVersion] AiMuseJarvisGzip supportVersion
+             */
+
+            /**
+             * Constructs a new AiMuseJarvisGzip.
+             * @memberof DeviceCapabilities.DeviceCapabilities
+             * @classdesc Represents an AiMuseJarvisGzip.
+             * @implements IAiMuseJarvisGzip
+             * @constructor
+             * @param {DeviceCapabilities.DeviceCapabilities.IAiMuseJarvisGzip=} [properties] Properties to set
+             */
+            function AiMuseJarvisGzip(properties) {
+                if (properties)
+                    for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                        if (properties[keys[i]] != null)
+                            this[keys[i]] = properties[keys[i]];
+            }
+
+            /**
+             * AiMuseJarvisGzip supportVersion.
+             * @member {number|null|undefined} supportVersion
+             * @memberof DeviceCapabilities.DeviceCapabilities.AiMuseJarvisGzip
+             * @instance
+             */
+            AiMuseJarvisGzip.prototype.supportVersion = null;
+
+            // OneOf field names bound to virtual getters and setters
+            var $oneOfFields;
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(AiMuseJarvisGzip.prototype, "_supportVersion", {
+                get: $util.oneOfGetter($oneOfFields = ["supportVersion"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            /**
+             * Creates a new AiMuseJarvisGzip instance using the specified properties.
+             * @function create
+             * @memberof DeviceCapabilities.DeviceCapabilities.AiMuseJarvisGzip
+             * @static
+             * @param {DeviceCapabilities.DeviceCapabilities.IAiMuseJarvisGzip=} [properties] Properties to set
+             * @returns {DeviceCapabilities.DeviceCapabilities.AiMuseJarvisGzip} AiMuseJarvisGzip instance
+             */
+            AiMuseJarvisGzip.create = function create(properties) {
+                return new AiMuseJarvisGzip(properties);
+            };
+
+            /**
+             * Encodes the specified AiMuseJarvisGzip message. Does not implicitly {@link DeviceCapabilities.DeviceCapabilities.AiMuseJarvisGzip.verify|verify} messages.
+             * @function encode
+             * @memberof DeviceCapabilities.DeviceCapabilities.AiMuseJarvisGzip
+             * @static
+             * @param {DeviceCapabilities.DeviceCapabilities.IAiMuseJarvisGzip} message AiMuseJarvisGzip message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            AiMuseJarvisGzip.encode = function encode(message, writer) {
+                if (!writer)
+                    writer = $Writer.create();
+                if (message.supportVersion != null && Object.hasOwnProperty.call(message, "supportVersion"))
+                    writer.uint32(/* id 1, wireType 0 =*/8).uint32(message.supportVersion);
+                return writer;
+            };
+
+            /**
+             * Encodes the specified AiMuseJarvisGzip message, length delimited. Does not implicitly {@link DeviceCapabilities.DeviceCapabilities.AiMuseJarvisGzip.verify|verify} messages.
+             * @function encodeDelimited
+             * @memberof DeviceCapabilities.DeviceCapabilities.AiMuseJarvisGzip
+             * @static
+             * @param {DeviceCapabilities.DeviceCapabilities.IAiMuseJarvisGzip} message AiMuseJarvisGzip message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            AiMuseJarvisGzip.encodeDelimited = function encodeDelimited(message, writer) {
+                return this.encode(message, writer).ldelim();
+            };
+
+            /**
+             * Decodes an AiMuseJarvisGzip message from the specified reader or buffer.
+             * @function decode
+             * @memberof DeviceCapabilities.DeviceCapabilities.AiMuseJarvisGzip
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @param {number} [length] Message length if known beforehand
+             * @returns {DeviceCapabilities.DeviceCapabilities.AiMuseJarvisGzip} AiMuseJarvisGzip
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            AiMuseJarvisGzip.decode = function decode(reader, length, error) {
+                if (!(reader instanceof $Reader))
+                    reader = $Reader.create(reader);
+                var end = length === undefined ? reader.len : reader.pos + length, message = new $root.DeviceCapabilities.DeviceCapabilities.AiMuseJarvisGzip();
+                while (reader.pos < end) {
+                    var tag = reader.uint32();
+                    if (tag === error)
+                        break;
+                    switch (tag >>> 3) {
+                    case 1: {
+                            message.supportVersion = reader.uint32();
+                            break;
+                        }
+                    default:
+                        reader.skipType(tag & 7);
+                        break;
+                    }
+                }
+                return message;
+            };
+
+            /**
+             * Decodes an AiMuseJarvisGzip message from the specified reader or buffer, length delimited.
+             * @function decodeDelimited
+             * @memberof DeviceCapabilities.DeviceCapabilities.AiMuseJarvisGzip
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @returns {DeviceCapabilities.DeviceCapabilities.AiMuseJarvisGzip} AiMuseJarvisGzip
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            AiMuseJarvisGzip.decodeDelimited = function decodeDelimited(reader) {
+                if (!(reader instanceof $Reader))
+                    reader = new $Reader(reader);
+                return this.decode(reader, reader.uint32());
+            };
+
+            /**
+             * Verifies an AiMuseJarvisGzip message.
+             * @function verify
+             * @memberof DeviceCapabilities.DeviceCapabilities.AiMuseJarvisGzip
+             * @static
+             * @param {Object.<string,*>} message Plain object to verify
+             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+             */
+            AiMuseJarvisGzip.verify = function verify(message) {
+                if (typeof message !== "object" || message === null)
+                    return "object expected";
+                var properties = {};
+                if (message.supportVersion != null && message.hasOwnProperty("supportVersion")) {
+                    properties._supportVersion = 1;
+                    if (!$util.isInteger(message.supportVersion))
+                        return "supportVersion: integer expected";
+                }
+                return null;
+            };
+
+            /**
+             * Creates an AiMuseJarvisGzip message from a plain object. Also converts values to their respective internal types.
+             * @function fromObject
+             * @memberof DeviceCapabilities.DeviceCapabilities.AiMuseJarvisGzip
+             * @static
+             * @param {Object.<string,*>} object Plain object
+             * @returns {DeviceCapabilities.DeviceCapabilities.AiMuseJarvisGzip} AiMuseJarvisGzip
+             */
+            AiMuseJarvisGzip.fromObject = function fromObject(object) {
+                if (object instanceof $root.DeviceCapabilities.DeviceCapabilities.AiMuseJarvisGzip)
+                    return object;
+                var message = new $root.DeviceCapabilities.DeviceCapabilities.AiMuseJarvisGzip();
+                if (object.supportVersion != null)
+                    message.supportVersion = object.supportVersion >>> 0;
+                return message;
+            };
+
+            /**
+             * Creates a plain object from an AiMuseJarvisGzip message. Also converts values to other types if specified.
+             * @function toObject
+             * @memberof DeviceCapabilities.DeviceCapabilities.AiMuseJarvisGzip
+             * @static
+             * @param {DeviceCapabilities.DeviceCapabilities.AiMuseJarvisGzip} message AiMuseJarvisGzip
+             * @param {$protobuf.IConversionOptions} [options] Conversion options
+             * @returns {Object.<string,*>} Plain object
+             */
+            AiMuseJarvisGzip.toObject = function toObject(message, options) {
+                if (!options)
+                    options = {};
+                var object = {};
+                if (message.supportVersion != null && message.hasOwnProperty("supportVersion")) {
+                    object.supportVersion = message.supportVersion;
+                    if (options.oneofs)
+                        object._supportVersion = "supportVersion";
+                }
+                return object;
+            };
+
+            /**
+             * Converts this AiMuseJarvisGzip to JSON.
+             * @function toJSON
+             * @memberof DeviceCapabilities.DeviceCapabilities.AiMuseJarvisGzip
+             * @instance
+             * @returns {Object.<string,*>} JSON object
+             */
+            AiMuseJarvisGzip.prototype.toJSON = function toJSON() {
+                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            /**
+             * Gets the default type url for AiMuseJarvisGzip
+             * @function getTypeUrl
+             * @memberof DeviceCapabilities.DeviceCapabilities.AiMuseJarvisGzip
+             * @static
+             * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+             * @returns {string} The default type url
+             */
+            AiMuseJarvisGzip.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                if (typeUrlPrefix === undefined) {
+                    typeUrlPrefix = "type.googleapis.com";
+                }
+                return typeUrlPrefix + "/DeviceCapabilities.DeviceCapabilities.AiMuseJarvisGzip";
+            };
+
+            return AiMuseJarvisGzip;
         })();
 
         DeviceCapabilities.AiThread = (function() {
@@ -40120,6 +40860,224 @@ $root.DeviceCapabilities = (function() {
             return ContactRefresh;
         })();
 
+        DeviceCapabilities.DraftSync = (function() {
+
+            /**
+             * Properties of a DraftSync.
+             * @memberof DeviceCapabilities.DeviceCapabilities
+             * @interface IDraftSync
+             * @property {number|null} [version] DraftSync version
+             */
+
+            /**
+             * Constructs a new DraftSync.
+             * @memberof DeviceCapabilities.DeviceCapabilities
+             * @classdesc Represents a DraftSync.
+             * @implements IDraftSync
+             * @constructor
+             * @param {DeviceCapabilities.DeviceCapabilities.IDraftSync=} [properties] Properties to set
+             */
+            function DraftSync(properties) {
+                if (properties)
+                    for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                        if (properties[keys[i]] != null)
+                            this[keys[i]] = properties[keys[i]];
+            }
+
+            /**
+             * DraftSync version.
+             * @member {number|null|undefined} version
+             * @memberof DeviceCapabilities.DeviceCapabilities.DraftSync
+             * @instance
+             */
+            DraftSync.prototype.version = null;
+
+            // OneOf field names bound to virtual getters and setters
+            var $oneOfFields;
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(DraftSync.prototype, "_version", {
+                get: $util.oneOfGetter($oneOfFields = ["version"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            /**
+             * Creates a new DraftSync instance using the specified properties.
+             * @function create
+             * @memberof DeviceCapabilities.DeviceCapabilities.DraftSync
+             * @static
+             * @param {DeviceCapabilities.DeviceCapabilities.IDraftSync=} [properties] Properties to set
+             * @returns {DeviceCapabilities.DeviceCapabilities.DraftSync} DraftSync instance
+             */
+            DraftSync.create = function create(properties) {
+                return new DraftSync(properties);
+            };
+
+            /**
+             * Encodes the specified DraftSync message. Does not implicitly {@link DeviceCapabilities.DeviceCapabilities.DraftSync.verify|verify} messages.
+             * @function encode
+             * @memberof DeviceCapabilities.DeviceCapabilities.DraftSync
+             * @static
+             * @param {DeviceCapabilities.DeviceCapabilities.IDraftSync} message DraftSync message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            DraftSync.encode = function encode(message, writer) {
+                if (!writer)
+                    writer = $Writer.create();
+                if (message.version != null && Object.hasOwnProperty.call(message, "version"))
+                    writer.uint32(/* id 1, wireType 0 =*/8).uint32(message.version);
+                return writer;
+            };
+
+            /**
+             * Encodes the specified DraftSync message, length delimited. Does not implicitly {@link DeviceCapabilities.DeviceCapabilities.DraftSync.verify|verify} messages.
+             * @function encodeDelimited
+             * @memberof DeviceCapabilities.DeviceCapabilities.DraftSync
+             * @static
+             * @param {DeviceCapabilities.DeviceCapabilities.IDraftSync} message DraftSync message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            DraftSync.encodeDelimited = function encodeDelimited(message, writer) {
+                return this.encode(message, writer).ldelim();
+            };
+
+            /**
+             * Decodes a DraftSync message from the specified reader or buffer.
+             * @function decode
+             * @memberof DeviceCapabilities.DeviceCapabilities.DraftSync
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @param {number} [length] Message length if known beforehand
+             * @returns {DeviceCapabilities.DeviceCapabilities.DraftSync} DraftSync
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            DraftSync.decode = function decode(reader, length, error) {
+                if (!(reader instanceof $Reader))
+                    reader = $Reader.create(reader);
+                var end = length === undefined ? reader.len : reader.pos + length, message = new $root.DeviceCapabilities.DeviceCapabilities.DraftSync();
+                while (reader.pos < end) {
+                    var tag = reader.uint32();
+                    if (tag === error)
+                        break;
+                    switch (tag >>> 3) {
+                    case 1: {
+                            message.version = reader.uint32();
+                            break;
+                        }
+                    default:
+                        reader.skipType(tag & 7);
+                        break;
+                    }
+                }
+                return message;
+            };
+
+            /**
+             * Decodes a DraftSync message from the specified reader or buffer, length delimited.
+             * @function decodeDelimited
+             * @memberof DeviceCapabilities.DeviceCapabilities.DraftSync
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @returns {DeviceCapabilities.DeviceCapabilities.DraftSync} DraftSync
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            DraftSync.decodeDelimited = function decodeDelimited(reader) {
+                if (!(reader instanceof $Reader))
+                    reader = new $Reader(reader);
+                return this.decode(reader, reader.uint32());
+            };
+
+            /**
+             * Verifies a DraftSync message.
+             * @function verify
+             * @memberof DeviceCapabilities.DeviceCapabilities.DraftSync
+             * @static
+             * @param {Object.<string,*>} message Plain object to verify
+             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+             */
+            DraftSync.verify = function verify(message) {
+                if (typeof message !== "object" || message === null)
+                    return "object expected";
+                var properties = {};
+                if (message.version != null && message.hasOwnProperty("version")) {
+                    properties._version = 1;
+                    if (!$util.isInteger(message.version))
+                        return "version: integer expected";
+                }
+                return null;
+            };
+
+            /**
+             * Creates a DraftSync message from a plain object. Also converts values to their respective internal types.
+             * @function fromObject
+             * @memberof DeviceCapabilities.DeviceCapabilities.DraftSync
+             * @static
+             * @param {Object.<string,*>} object Plain object
+             * @returns {DeviceCapabilities.DeviceCapabilities.DraftSync} DraftSync
+             */
+            DraftSync.fromObject = function fromObject(object) {
+                if (object instanceof $root.DeviceCapabilities.DeviceCapabilities.DraftSync)
+                    return object;
+                var message = new $root.DeviceCapabilities.DeviceCapabilities.DraftSync();
+                if (object.version != null)
+                    message.version = object.version >>> 0;
+                return message;
+            };
+
+            /**
+             * Creates a plain object from a DraftSync message. Also converts values to other types if specified.
+             * @function toObject
+             * @memberof DeviceCapabilities.DeviceCapabilities.DraftSync
+             * @static
+             * @param {DeviceCapabilities.DeviceCapabilities.DraftSync} message DraftSync
+             * @param {$protobuf.IConversionOptions} [options] Conversion options
+             * @returns {Object.<string,*>} Plain object
+             */
+            DraftSync.toObject = function toObject(message, options) {
+                if (!options)
+                    options = {};
+                var object = {};
+                if (message.version != null && message.hasOwnProperty("version")) {
+                    object.version = message.version;
+                    if (options.oneofs)
+                        object._version = "version";
+                }
+                return object;
+            };
+
+            /**
+             * Converts this DraftSync to JSON.
+             * @function toJSON
+             * @memberof DeviceCapabilities.DeviceCapabilities.DraftSync
+             * @instance
+             * @returns {Object.<string,*>} JSON object
+             */
+            DraftSync.prototype.toJSON = function toJSON() {
+                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            /**
+             * Gets the default type url for DraftSync
+             * @function getTypeUrl
+             * @memberof DeviceCapabilities.DeviceCapabilities.DraftSync
+             * @static
+             * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+             * @returns {string} The default type url
+             */
+            DraftSync.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                if (typeUrlPrefix === undefined) {
+                    typeUrlPrefix = "type.googleapis.com";
+                }
+                return typeUrlPrefix + "/DeviceCapabilities.DeviceCapabilities.DraftSync";
+            };
+
+            return DraftSync;
+        })();
+
         DeviceCapabilities.HostWriteMutationSupport = (function() {
 
             /**
@@ -41095,6 +42053,224 @@ $root.DeviceCapabilities = (function() {
             };
 
             return PhoneNumberSharing;
+        })();
+
+        DeviceCapabilities.RecentConversationsOnDemand = (function() {
+
+            /**
+             * Properties of a RecentConversationsOnDemand.
+             * @memberof DeviceCapabilities.DeviceCapabilities
+             * @interface IRecentConversationsOnDemand
+             * @property {boolean|null} [supported] RecentConversationsOnDemand supported
+             */
+
+            /**
+             * Constructs a new RecentConversationsOnDemand.
+             * @memberof DeviceCapabilities.DeviceCapabilities
+             * @classdesc Represents a RecentConversationsOnDemand.
+             * @implements IRecentConversationsOnDemand
+             * @constructor
+             * @param {DeviceCapabilities.DeviceCapabilities.IRecentConversationsOnDemand=} [properties] Properties to set
+             */
+            function RecentConversationsOnDemand(properties) {
+                if (properties)
+                    for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                        if (properties[keys[i]] != null)
+                            this[keys[i]] = properties[keys[i]];
+            }
+
+            /**
+             * RecentConversationsOnDemand supported.
+             * @member {boolean|null|undefined} supported
+             * @memberof DeviceCapabilities.DeviceCapabilities.RecentConversationsOnDemand
+             * @instance
+             */
+            RecentConversationsOnDemand.prototype.supported = null;
+
+            // OneOf field names bound to virtual getters and setters
+            var $oneOfFields;
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(RecentConversationsOnDemand.prototype, "_supported", {
+                get: $util.oneOfGetter($oneOfFields = ["supported"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            /**
+             * Creates a new RecentConversationsOnDemand instance using the specified properties.
+             * @function create
+             * @memberof DeviceCapabilities.DeviceCapabilities.RecentConversationsOnDemand
+             * @static
+             * @param {DeviceCapabilities.DeviceCapabilities.IRecentConversationsOnDemand=} [properties] Properties to set
+             * @returns {DeviceCapabilities.DeviceCapabilities.RecentConversationsOnDemand} RecentConversationsOnDemand instance
+             */
+            RecentConversationsOnDemand.create = function create(properties) {
+                return new RecentConversationsOnDemand(properties);
+            };
+
+            /**
+             * Encodes the specified RecentConversationsOnDemand message. Does not implicitly {@link DeviceCapabilities.DeviceCapabilities.RecentConversationsOnDemand.verify|verify} messages.
+             * @function encode
+             * @memberof DeviceCapabilities.DeviceCapabilities.RecentConversationsOnDemand
+             * @static
+             * @param {DeviceCapabilities.DeviceCapabilities.IRecentConversationsOnDemand} message RecentConversationsOnDemand message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            RecentConversationsOnDemand.encode = function encode(message, writer) {
+                if (!writer)
+                    writer = $Writer.create();
+                if (message.supported != null && Object.hasOwnProperty.call(message, "supported"))
+                    writer.uint32(/* id 1, wireType 0 =*/8).bool(message.supported);
+                return writer;
+            };
+
+            /**
+             * Encodes the specified RecentConversationsOnDemand message, length delimited. Does not implicitly {@link DeviceCapabilities.DeviceCapabilities.RecentConversationsOnDemand.verify|verify} messages.
+             * @function encodeDelimited
+             * @memberof DeviceCapabilities.DeviceCapabilities.RecentConversationsOnDemand
+             * @static
+             * @param {DeviceCapabilities.DeviceCapabilities.IRecentConversationsOnDemand} message RecentConversationsOnDemand message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            RecentConversationsOnDemand.encodeDelimited = function encodeDelimited(message, writer) {
+                return this.encode(message, writer).ldelim();
+            };
+
+            /**
+             * Decodes a RecentConversationsOnDemand message from the specified reader or buffer.
+             * @function decode
+             * @memberof DeviceCapabilities.DeviceCapabilities.RecentConversationsOnDemand
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @param {number} [length] Message length if known beforehand
+             * @returns {DeviceCapabilities.DeviceCapabilities.RecentConversationsOnDemand} RecentConversationsOnDemand
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            RecentConversationsOnDemand.decode = function decode(reader, length, error) {
+                if (!(reader instanceof $Reader))
+                    reader = $Reader.create(reader);
+                var end = length === undefined ? reader.len : reader.pos + length, message = new $root.DeviceCapabilities.DeviceCapabilities.RecentConversationsOnDemand();
+                while (reader.pos < end) {
+                    var tag = reader.uint32();
+                    if (tag === error)
+                        break;
+                    switch (tag >>> 3) {
+                    case 1: {
+                            message.supported = reader.bool();
+                            break;
+                        }
+                    default:
+                        reader.skipType(tag & 7);
+                        break;
+                    }
+                }
+                return message;
+            };
+
+            /**
+             * Decodes a RecentConversationsOnDemand message from the specified reader or buffer, length delimited.
+             * @function decodeDelimited
+             * @memberof DeviceCapabilities.DeviceCapabilities.RecentConversationsOnDemand
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @returns {DeviceCapabilities.DeviceCapabilities.RecentConversationsOnDemand} RecentConversationsOnDemand
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            RecentConversationsOnDemand.decodeDelimited = function decodeDelimited(reader) {
+                if (!(reader instanceof $Reader))
+                    reader = new $Reader(reader);
+                return this.decode(reader, reader.uint32());
+            };
+
+            /**
+             * Verifies a RecentConversationsOnDemand message.
+             * @function verify
+             * @memberof DeviceCapabilities.DeviceCapabilities.RecentConversationsOnDemand
+             * @static
+             * @param {Object.<string,*>} message Plain object to verify
+             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+             */
+            RecentConversationsOnDemand.verify = function verify(message) {
+                if (typeof message !== "object" || message === null)
+                    return "object expected";
+                var properties = {};
+                if (message.supported != null && message.hasOwnProperty("supported")) {
+                    properties._supported = 1;
+                    if (typeof message.supported !== "boolean")
+                        return "supported: boolean expected";
+                }
+                return null;
+            };
+
+            /**
+             * Creates a RecentConversationsOnDemand message from a plain object. Also converts values to their respective internal types.
+             * @function fromObject
+             * @memberof DeviceCapabilities.DeviceCapabilities.RecentConversationsOnDemand
+             * @static
+             * @param {Object.<string,*>} object Plain object
+             * @returns {DeviceCapabilities.DeviceCapabilities.RecentConversationsOnDemand} RecentConversationsOnDemand
+             */
+            RecentConversationsOnDemand.fromObject = function fromObject(object) {
+                if (object instanceof $root.DeviceCapabilities.DeviceCapabilities.RecentConversationsOnDemand)
+                    return object;
+                var message = new $root.DeviceCapabilities.DeviceCapabilities.RecentConversationsOnDemand();
+                if (object.supported != null)
+                    message.supported = Boolean(object.supported);
+                return message;
+            };
+
+            /**
+             * Creates a plain object from a RecentConversationsOnDemand message. Also converts values to other types if specified.
+             * @function toObject
+             * @memberof DeviceCapabilities.DeviceCapabilities.RecentConversationsOnDemand
+             * @static
+             * @param {DeviceCapabilities.DeviceCapabilities.RecentConversationsOnDemand} message RecentConversationsOnDemand
+             * @param {$protobuf.IConversionOptions} [options] Conversion options
+             * @returns {Object.<string,*>} Plain object
+             */
+            RecentConversationsOnDemand.toObject = function toObject(message, options) {
+                if (!options)
+                    options = {};
+                var object = {};
+                if (message.supported != null && message.hasOwnProperty("supported")) {
+                    object.supported = message.supported;
+                    if (options.oneofs)
+                        object._supported = "supported";
+                }
+                return object;
+            };
+
+            /**
+             * Converts this RecentConversationsOnDemand to JSON.
+             * @function toJSON
+             * @memberof DeviceCapabilities.DeviceCapabilities.RecentConversationsOnDemand
+             * @instance
+             * @returns {Object.<string,*>} JSON object
+             */
+            RecentConversationsOnDemand.prototype.toJSON = function toJSON() {
+                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            /**
+             * Gets the default type url for RecentConversationsOnDemand
+             * @function getTypeUrl
+             * @memberof DeviceCapabilities.DeviceCapabilities.RecentConversationsOnDemand
+             * @static
+             * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+             * @returns {string} The default type url
+             */
+            RecentConversationsOnDemand.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                if (typeUrlPrefix === undefined) {
+                    typeUrlPrefix = "type.googleapis.com";
+                }
+                return typeUrlPrefix + "/DeviceCapabilities.DeviceCapabilities.RecentConversationsOnDemand";
+            };
+
+            return RecentConversationsOnDemand;
         })();
 
         DeviceCapabilities.ReverseHistorySync = (function() {

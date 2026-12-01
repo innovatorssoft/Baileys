@@ -10,6 +10,7 @@ message ClientPairingProps {
     optional bool isBotJidDbMigrated = 6;
     optional bytes companionAddPeerPayload = 7;
     optional bool isCompanionRegistrationFgsEnabled = 8;
+    optional bool isCompanionPairingProgressUiEnabled = 10;
 }
 
 message EncryptedPairingRequest {
@@ -85,6 +86,7 @@ message DeviceProps {
         optional bool supportNewsletter = 25;
         optional bool supportUniversalReachChat = 26;
         optional bool supportOmittedConversationMetadata = 28;
+        optional bool supportDraftSync = 29;
     }
     enum PlatformType {
         UNKNOWN = 0;
