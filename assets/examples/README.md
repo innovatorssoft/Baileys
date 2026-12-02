@@ -1520,8 +1520,7 @@ puts `copy_code` on the clipboard verbatim when the user taps it.
 | `display_text` | `string` | yes | Label shown on the button. Defaults to `Copy Code`. Emojis, special characters and multiline text are preserved as-is. |
 | `copy_code` | `string` | yes | Exact value copied to the clipboard. Must be a non-empty string; numeric values are coerced to strings. |
 
-Invalid input throws a `400` Boom error instead of sending a message whose
-button WhatsApp would silently drop.
+The helper and shorthand `nativeFlow` forms reject invalid input with a `400` Boom error; raw `interactiveButtons` payloads are passed through unchanged.
 
 ```ts
 const copyButton = generateCopyCodeButton(
