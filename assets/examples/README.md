@@ -1546,9 +1546,7 @@ await sock.sendMessage(jid, {
 })
 ```
 
-Generated `nativeFlowMessage`s use `messageParamsJson: '{}'` and
-`messageVersion: 1`. WhatsApp parses `messageParamsJson` as JSON, so an empty
-string makes clients skip the native flow and render no buttons at all.
+Messages produced by the native-flow helpers use `messageParamsJson: '{}'` and `messageVersion: 1`. The inline `interactiveButtons` form sets `messageParamsJson: '{}'` but does not add `messageVersion`.
 
 **Client support** (native-flow schema, not device-verified by this project):
 
