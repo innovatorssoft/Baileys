@@ -8,6 +8,9 @@ export namespace MmsRetry {
 
         /** ServerErrorReceipt stanzaId */
         stanzaId?: (string|null);
+
+        /** ServerErrorReceipt keepMediaKey */
+        keepMediaKey?: (boolean|null);
     }
 
     /** Represents a ServerErrorReceipt. */
@@ -21,6 +24,9 @@ export namespace MmsRetry {
 
         /** ServerErrorReceipt stanzaId. */
         public stanzaId?: (string|null);
+
+        /** ServerErrorReceipt keepMediaKey. */
+        public keepMediaKey?: (boolean|null);
 
         /**
          * Creates a new ServerErrorReceipt instance using the specified properties.

@@ -87,6 +87,7 @@ $root.MdStorageMsgRowOpaqueData = (function() {
          * @property {string|null} [sharableEventInviteLocationName] MsgOpaqueData sharableEventInviteLocationName
          * @property {string|null} [sharableEventInviteCoverImageHandle] MsgOpaqueData sharableEventInviteCoverImageHandle
          * @property {number|Long|null} [sharableEventInviteLastUpdatedTsUsec] MsgOpaqueData sharableEventInviteLastUpdatedTsUsec
+         * @property {MdStorageMsgRowOpaqueData.MsgOpaqueData.IReportingTokenContentInfo|null} [reportingTokenContentInfo] MsgOpaqueData reportingTokenContentInfo
          */
 
         /**
@@ -609,6 +610,14 @@ $root.MdStorageMsgRowOpaqueData = (function() {
          */
         MsgOpaqueData.prototype.sharableEventInviteLastUpdatedTsUsec = null;
 
+        /**
+         * MsgOpaqueData reportingTokenContentInfo.
+         * @member {MdStorageMsgRowOpaqueData.MsgOpaqueData.IReportingTokenContentInfo|null|undefined} reportingTokenContentInfo
+         * @memberof MdStorageMsgRowOpaqueData.MsgOpaqueData
+         * @instance
+         */
+        MsgOpaqueData.prototype.reportingTokenContentInfo = null;
+
         // OneOf field names bound to virtual getters and setters
         var $oneOfFields;
 
@@ -984,6 +993,12 @@ $root.MdStorageMsgRowOpaqueData = (function() {
             set: $util.oneOfSetter($oneOfFields)
         });
 
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(MsgOpaqueData.prototype, "_reportingTokenContentInfo", {
+            get: $util.oneOfGetter($oneOfFields = ["reportingTokenContentInfo"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
         /**
          * Creates a new MsgOpaqueData instance using the specified properties.
          * @function create
@@ -1135,6 +1150,8 @@ $root.MdStorageMsgRowOpaqueData = (function() {
                 writer.uint32(/* id 67, wireType 2 =*/538).string(message.sharableEventInviteCoverImageHandle);
             if (message.sharableEventInviteLastUpdatedTsUsec != null && Object.hasOwnProperty.call(message, "sharableEventInviteLastUpdatedTsUsec"))
                 writer.uint32(/* id 68, wireType 0 =*/544).int64(message.sharableEventInviteLastUpdatedTsUsec);
+            if (message.reportingTokenContentInfo != null && Object.hasOwnProperty.call(message, "reportingTokenContentInfo"))
+                $root.MdStorageMsgRowOpaqueData.MsgOpaqueData.ReportingTokenContentInfo.encode(message.reportingTokenContentInfo, writer.uint32(/* id 69, wireType 2 =*/554).fork()).ldelim();
             return writer;
         };
 
@@ -1423,6 +1440,10 @@ $root.MdStorageMsgRowOpaqueData = (function() {
                     }
                 case 68: {
                         message.sharableEventInviteLastUpdatedTsUsec = reader.int64();
+                        break;
+                    }
+                case 69: {
+                        message.reportingTokenContentInfo = $root.MdStorageMsgRowOpaqueData.MsgOpaqueData.ReportingTokenContentInfo.decode(reader, reader.uint32());
                         break;
                     }
                 default:
@@ -1803,6 +1824,14 @@ $root.MdStorageMsgRowOpaqueData = (function() {
                 if (!$util.isInteger(message.sharableEventInviteLastUpdatedTsUsec) && !(message.sharableEventInviteLastUpdatedTsUsec && $util.isInteger(message.sharableEventInviteLastUpdatedTsUsec.low) && $util.isInteger(message.sharableEventInviteLastUpdatedTsUsec.high)))
                     return "sharableEventInviteLastUpdatedTsUsec: integer|Long expected";
             }
+            if (message.reportingTokenContentInfo != null && message.hasOwnProperty("reportingTokenContentInfo")) {
+                properties._reportingTokenContentInfo = 1;
+                {
+                    var error = $root.MdStorageMsgRowOpaqueData.MsgOpaqueData.ReportingTokenContentInfo.verify(message.reportingTokenContentInfo);
+                    if (error)
+                        return "reportingTokenContentInfo." + error;
+                }
+            }
             return null;
         };
 
@@ -2072,6 +2101,11 @@ $root.MdStorageMsgRowOpaqueData = (function() {
                     message.sharableEventInviteLastUpdatedTsUsec = object.sharableEventInviteLastUpdatedTsUsec;
                 else if (typeof object.sharableEventInviteLastUpdatedTsUsec === "object")
                     message.sharableEventInviteLastUpdatedTsUsec = new $util.LongBits(object.sharableEventInviteLastUpdatedTsUsec.low >>> 0, object.sharableEventInviteLastUpdatedTsUsec.high >>> 0).toNumber();
+            if (object.reportingTokenContentInfo != null) {
+                if (typeof object.reportingTokenContentInfo !== "object")
+                    throw TypeError(".MdStorageMsgRowOpaqueData.MsgOpaqueData.reportingTokenContentInfo: object expected");
+                message.reportingTokenContentInfo = $root.MdStorageMsgRowOpaqueData.MsgOpaqueData.ReportingTokenContentInfo.fromObject(object.reportingTokenContentInfo);
+            }
             return message;
         };
 
@@ -2425,6 +2459,11 @@ $root.MdStorageMsgRowOpaqueData = (function() {
                     object.sharableEventInviteLastUpdatedTsUsec = options.longs === String ? $util.Long.prototype.toString.call(message.sharableEventInviteLastUpdatedTsUsec) : options.longs === Number ? new $util.LongBits(message.sharableEventInviteLastUpdatedTsUsec.low >>> 0, message.sharableEventInviteLastUpdatedTsUsec.high >>> 0).toNumber() : message.sharableEventInviteLastUpdatedTsUsec;
                 if (options.oneofs)
                     object._sharableEventInviteLastUpdatedTsUsec = "sharableEventInviteLastUpdatedTsUsec";
+            }
+            if (message.reportingTokenContentInfo != null && message.hasOwnProperty("reportingTokenContentInfo")) {
+                object.reportingTokenContentInfo = $root.MdStorageMsgRowOpaqueData.MsgOpaqueData.ReportingTokenContentInfo.toObject(message.reportingTokenContentInfo, options);
+                if (options.oneofs)
+                    object._reportingTokenContentInfo = "reportingTokenContentInfo";
             }
             return object;
         };
@@ -5237,6 +5276,260 @@ $root.MdStorageMsgRowOpaqueData = (function() {
             };
 
             return PollVotesSnapshot;
+        })();
+
+        MsgOpaqueData.ReportingTokenContentInfo = (function() {
+
+            /**
+             * Properties of a ReportingTokenContentInfo.
+             * @memberof MdStorageMsgRowOpaqueData.MsgOpaqueData
+             * @interface IReportingTokenContentInfo
+             * @property {Uint8Array|null} [content] ReportingTokenContentInfo content
+             * @property {number|null} [version] ReportingTokenContentInfo version
+             */
+
+            /**
+             * Constructs a new ReportingTokenContentInfo.
+             * @memberof MdStorageMsgRowOpaqueData.MsgOpaqueData
+             * @classdesc Represents a ReportingTokenContentInfo.
+             * @implements IReportingTokenContentInfo
+             * @constructor
+             * @param {MdStorageMsgRowOpaqueData.MsgOpaqueData.IReportingTokenContentInfo=} [properties] Properties to set
+             */
+            function ReportingTokenContentInfo(properties) {
+                if (properties)
+                    for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                        if (properties[keys[i]] != null)
+                            this[keys[i]] = properties[keys[i]];
+            }
+
+            /**
+             * ReportingTokenContentInfo content.
+             * @member {Uint8Array|null|undefined} content
+             * @memberof MdStorageMsgRowOpaqueData.MsgOpaqueData.ReportingTokenContentInfo
+             * @instance
+             */
+            ReportingTokenContentInfo.prototype.content = null;
+
+            /**
+             * ReportingTokenContentInfo version.
+             * @member {number|null|undefined} version
+             * @memberof MdStorageMsgRowOpaqueData.MsgOpaqueData.ReportingTokenContentInfo
+             * @instance
+             */
+            ReportingTokenContentInfo.prototype.version = null;
+
+            // OneOf field names bound to virtual getters and setters
+            var $oneOfFields;
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(ReportingTokenContentInfo.prototype, "_content", {
+                get: $util.oneOfGetter($oneOfFields = ["content"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(ReportingTokenContentInfo.prototype, "_version", {
+                get: $util.oneOfGetter($oneOfFields = ["version"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            /**
+             * Creates a new ReportingTokenContentInfo instance using the specified properties.
+             * @function create
+             * @memberof MdStorageMsgRowOpaqueData.MsgOpaqueData.ReportingTokenContentInfo
+             * @static
+             * @param {MdStorageMsgRowOpaqueData.MsgOpaqueData.IReportingTokenContentInfo=} [properties] Properties to set
+             * @returns {MdStorageMsgRowOpaqueData.MsgOpaqueData.ReportingTokenContentInfo} ReportingTokenContentInfo instance
+             */
+            ReportingTokenContentInfo.create = function create(properties) {
+                return new ReportingTokenContentInfo(properties);
+            };
+
+            /**
+             * Encodes the specified ReportingTokenContentInfo message. Does not implicitly {@link MdStorageMsgRowOpaqueData.MsgOpaqueData.ReportingTokenContentInfo.verify|verify} messages.
+             * @function encode
+             * @memberof MdStorageMsgRowOpaqueData.MsgOpaqueData.ReportingTokenContentInfo
+             * @static
+             * @param {MdStorageMsgRowOpaqueData.MsgOpaqueData.IReportingTokenContentInfo} message ReportingTokenContentInfo message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            ReportingTokenContentInfo.encode = function encode(message, writer) {
+                if (!writer)
+                    writer = $Writer.create();
+                if (message.content != null && Object.hasOwnProperty.call(message, "content"))
+                    writer.uint32(/* id 1, wireType 2 =*/10).bytes(message.content);
+                if (message.version != null && Object.hasOwnProperty.call(message, "version"))
+                    writer.uint32(/* id 2, wireType 0 =*/16).uint32(message.version);
+                return writer;
+            };
+
+            /**
+             * Encodes the specified ReportingTokenContentInfo message, length delimited. Does not implicitly {@link MdStorageMsgRowOpaqueData.MsgOpaqueData.ReportingTokenContentInfo.verify|verify} messages.
+             * @function encodeDelimited
+             * @memberof MdStorageMsgRowOpaqueData.MsgOpaqueData.ReportingTokenContentInfo
+             * @static
+             * @param {MdStorageMsgRowOpaqueData.MsgOpaqueData.IReportingTokenContentInfo} message ReportingTokenContentInfo message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            ReportingTokenContentInfo.encodeDelimited = function encodeDelimited(message, writer) {
+                return this.encode(message, writer).ldelim();
+            };
+
+            /**
+             * Decodes a ReportingTokenContentInfo message from the specified reader or buffer.
+             * @function decode
+             * @memberof MdStorageMsgRowOpaqueData.MsgOpaqueData.ReportingTokenContentInfo
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @param {number} [length] Message length if known beforehand
+             * @returns {MdStorageMsgRowOpaqueData.MsgOpaqueData.ReportingTokenContentInfo} ReportingTokenContentInfo
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            ReportingTokenContentInfo.decode = function decode(reader, length, error) {
+                if (!(reader instanceof $Reader))
+                    reader = $Reader.create(reader);
+                var end = length === undefined ? reader.len : reader.pos + length, message = new $root.MdStorageMsgRowOpaqueData.MsgOpaqueData.ReportingTokenContentInfo();
+                while (reader.pos < end) {
+                    var tag = reader.uint32();
+                    if (tag === error)
+                        break;
+                    switch (tag >>> 3) {
+                    case 1: {
+                            message.content = reader.bytes();
+                            break;
+                        }
+                    case 2: {
+                            message.version = reader.uint32();
+                            break;
+                        }
+                    default:
+                        reader.skipType(tag & 7);
+                        break;
+                    }
+                }
+                return message;
+            };
+
+            /**
+             * Decodes a ReportingTokenContentInfo message from the specified reader or buffer, length delimited.
+             * @function decodeDelimited
+             * @memberof MdStorageMsgRowOpaqueData.MsgOpaqueData.ReportingTokenContentInfo
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @returns {MdStorageMsgRowOpaqueData.MsgOpaqueData.ReportingTokenContentInfo} ReportingTokenContentInfo
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            ReportingTokenContentInfo.decodeDelimited = function decodeDelimited(reader) {
+                if (!(reader instanceof $Reader))
+                    reader = new $Reader(reader);
+                return this.decode(reader, reader.uint32());
+            };
+
+            /**
+             * Verifies a ReportingTokenContentInfo message.
+             * @function verify
+             * @memberof MdStorageMsgRowOpaqueData.MsgOpaqueData.ReportingTokenContentInfo
+             * @static
+             * @param {Object.<string,*>} message Plain object to verify
+             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+             */
+            ReportingTokenContentInfo.verify = function verify(message) {
+                if (typeof message !== "object" || message === null)
+                    return "object expected";
+                var properties = {};
+                if (message.content != null && message.hasOwnProperty("content")) {
+                    properties._content = 1;
+                    if (!(message.content && typeof message.content.length === "number" || $util.isString(message.content)))
+                        return "content: buffer expected";
+                }
+                if (message.version != null && message.hasOwnProperty("version")) {
+                    properties._version = 1;
+                    if (!$util.isInteger(message.version))
+                        return "version: integer expected";
+                }
+                return null;
+            };
+
+            /**
+             * Creates a ReportingTokenContentInfo message from a plain object. Also converts values to their respective internal types.
+             * @function fromObject
+             * @memberof MdStorageMsgRowOpaqueData.MsgOpaqueData.ReportingTokenContentInfo
+             * @static
+             * @param {Object.<string,*>} object Plain object
+             * @returns {MdStorageMsgRowOpaqueData.MsgOpaqueData.ReportingTokenContentInfo} ReportingTokenContentInfo
+             */
+            ReportingTokenContentInfo.fromObject = function fromObject(object) {
+                if (object instanceof $root.MdStorageMsgRowOpaqueData.MsgOpaqueData.ReportingTokenContentInfo)
+                    return object;
+                var message = new $root.MdStorageMsgRowOpaqueData.MsgOpaqueData.ReportingTokenContentInfo();
+                if (object.content != null)
+                    if (typeof object.content === "string")
+                        $util.base64.decode(object.content, message.content = $util.newBuffer($util.base64.length(object.content)), 0);
+                    else if (object.content.length >= 0)
+                        message.content = object.content;
+                if (object.version != null)
+                    message.version = object.version >>> 0;
+                return message;
+            };
+
+            /**
+             * Creates a plain object from a ReportingTokenContentInfo message. Also converts values to other types if specified.
+             * @function toObject
+             * @memberof MdStorageMsgRowOpaqueData.MsgOpaqueData.ReportingTokenContentInfo
+             * @static
+             * @param {MdStorageMsgRowOpaqueData.MsgOpaqueData.ReportingTokenContentInfo} message ReportingTokenContentInfo
+             * @param {$protobuf.IConversionOptions} [options] Conversion options
+             * @returns {Object.<string,*>} Plain object
+             */
+            ReportingTokenContentInfo.toObject = function toObject(message, options) {
+                if (!options)
+                    options = {};
+                var object = {};
+                if (message.content != null && message.hasOwnProperty("content")) {
+                    object.content = options.bytes === String ? $util.base64.encode(message.content, 0, message.content.length) : options.bytes === Array ? Array.prototype.slice.call(message.content) : message.content;
+                    if (options.oneofs)
+                        object._content = "content";
+                }
+                if (message.version != null && message.hasOwnProperty("version")) {
+                    object.version = message.version;
+                    if (options.oneofs)
+                        object._version = "version";
+                }
+                return object;
+            };
+
+            /**
+             * Converts this ReportingTokenContentInfo to JSON.
+             * @function toJSON
+             * @memberof MdStorageMsgRowOpaqueData.MsgOpaqueData.ReportingTokenContentInfo
+             * @instance
+             * @returns {Object.<string,*>} JSON object
+             */
+            ReportingTokenContentInfo.prototype.toJSON = function toJSON() {
+                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            /**
+             * Gets the default type url for ReportingTokenContentInfo
+             * @function getTypeUrl
+             * @memberof MdStorageMsgRowOpaqueData.MsgOpaqueData.ReportingTokenContentInfo
+             * @static
+             * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+             * @returns {string} The default type url
+             */
+            ReportingTokenContentInfo.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                if (typeUrlPrefix === undefined) {
+                    typeUrlPrefix = "type.googleapis.com";
+                }
+                return typeUrlPrefix + "/MdStorageMsgRowOpaqueData.MsgOpaqueData.ReportingTokenContentInfo";
+            };
+
+            return ReportingTokenContentInfo;
         })();
 
         return MsgOpaqueData;
@@ -9711,6 +10004,499 @@ $root.E2E = (function() {
         return MessageSecretMessage;
     })();
 
+    E2E.DraftMessageSync = (function() {
+
+        /**
+         * Properties of a DraftMessageSync.
+         * @memberof E2E
+         * @interface IDraftMessageSync
+         * @property {string|null} [chatJid] DraftMessageSync chatJid
+         * @property {string|null} [altChatJid] DraftMessageSync altChatJid
+         * @property {E2E.DraftMessageSync.Action|null} [action] DraftMessageSync action
+         * @property {number|Long|null} [editTimestampMs] DraftMessageSync editTimestampMs
+         * @property {E2E.IMessage|null} [draft] DraftMessageSync draft
+         * @property {E2E.DraftMessageSync.ClearReason|null} [clearReason] DraftMessageSync clearReason
+         */
+
+        /**
+         * Constructs a new DraftMessageSync.
+         * @memberof E2E
+         * @classdesc Represents a DraftMessageSync.
+         * @implements IDraftMessageSync
+         * @constructor
+         * @param {E2E.IDraftMessageSync=} [properties] Properties to set
+         */
+        function DraftMessageSync(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * DraftMessageSync chatJid.
+         * @member {string|null|undefined} chatJid
+         * @memberof E2E.DraftMessageSync
+         * @instance
+         */
+        DraftMessageSync.prototype.chatJid = null;
+
+        /**
+         * DraftMessageSync altChatJid.
+         * @member {string|null|undefined} altChatJid
+         * @memberof E2E.DraftMessageSync
+         * @instance
+         */
+        DraftMessageSync.prototype.altChatJid = null;
+
+        /**
+         * DraftMessageSync action.
+         * @member {E2E.DraftMessageSync.Action|null|undefined} action
+         * @memberof E2E.DraftMessageSync
+         * @instance
+         */
+        DraftMessageSync.prototype.action = null;
+
+        /**
+         * DraftMessageSync editTimestampMs.
+         * @member {number|Long|null|undefined} editTimestampMs
+         * @memberof E2E.DraftMessageSync
+         * @instance
+         */
+        DraftMessageSync.prototype.editTimestampMs = null;
+
+        /**
+         * DraftMessageSync draft.
+         * @member {E2E.IMessage|null|undefined} draft
+         * @memberof E2E.DraftMessageSync
+         * @instance
+         */
+        DraftMessageSync.prototype.draft = null;
+
+        /**
+         * DraftMessageSync clearReason.
+         * @member {E2E.DraftMessageSync.ClearReason|null|undefined} clearReason
+         * @memberof E2E.DraftMessageSync
+         * @instance
+         */
+        DraftMessageSync.prototype.clearReason = null;
+
+        // OneOf field names bound to virtual getters and setters
+        var $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(DraftMessageSync.prototype, "_chatJid", {
+            get: $util.oneOfGetter($oneOfFields = ["chatJid"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(DraftMessageSync.prototype, "_altChatJid", {
+            get: $util.oneOfGetter($oneOfFields = ["altChatJid"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(DraftMessageSync.prototype, "_action", {
+            get: $util.oneOfGetter($oneOfFields = ["action"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(DraftMessageSync.prototype, "_editTimestampMs", {
+            get: $util.oneOfGetter($oneOfFields = ["editTimestampMs"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(DraftMessageSync.prototype, "_draft", {
+            get: $util.oneOfGetter($oneOfFields = ["draft"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(DraftMessageSync.prototype, "_clearReason", {
+            get: $util.oneOfGetter($oneOfFields = ["clearReason"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        /**
+         * Creates a new DraftMessageSync instance using the specified properties.
+         * @function create
+         * @memberof E2E.DraftMessageSync
+         * @static
+         * @param {E2E.IDraftMessageSync=} [properties] Properties to set
+         * @returns {E2E.DraftMessageSync} DraftMessageSync instance
+         */
+        DraftMessageSync.create = function create(properties) {
+            return new DraftMessageSync(properties);
+        };
+
+        /**
+         * Encodes the specified DraftMessageSync message. Does not implicitly {@link E2E.DraftMessageSync.verify|verify} messages.
+         * @function encode
+         * @memberof E2E.DraftMessageSync
+         * @static
+         * @param {E2E.IDraftMessageSync} message DraftMessageSync message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        DraftMessageSync.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.chatJid != null && Object.hasOwnProperty.call(message, "chatJid"))
+                writer.uint32(/* id 1, wireType 2 =*/10).string(message.chatJid);
+            if (message.altChatJid != null && Object.hasOwnProperty.call(message, "altChatJid"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.altChatJid);
+            if (message.action != null && Object.hasOwnProperty.call(message, "action"))
+                writer.uint32(/* id 3, wireType 0 =*/24).int32(message.action);
+            if (message.editTimestampMs != null && Object.hasOwnProperty.call(message, "editTimestampMs"))
+                writer.uint32(/* id 4, wireType 0 =*/32).int64(message.editTimestampMs);
+            if (message.draft != null && Object.hasOwnProperty.call(message, "draft"))
+                $root.E2E.Message.encode(message.draft, writer.uint32(/* id 5, wireType 2 =*/42).fork()).ldelim();
+            if (message.clearReason != null && Object.hasOwnProperty.call(message, "clearReason"))
+                writer.uint32(/* id 6, wireType 0 =*/48).int32(message.clearReason);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified DraftMessageSync message, length delimited. Does not implicitly {@link E2E.DraftMessageSync.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof E2E.DraftMessageSync
+         * @static
+         * @param {E2E.IDraftMessageSync} message DraftMessageSync message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        DraftMessageSync.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a DraftMessageSync message from the specified reader or buffer.
+         * @function decode
+         * @memberof E2E.DraftMessageSync
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {E2E.DraftMessageSync} DraftMessageSync
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        DraftMessageSync.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.E2E.DraftMessageSync();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.chatJid = reader.string();
+                        break;
+                    }
+                case 2: {
+                        message.altChatJid = reader.string();
+                        break;
+                    }
+                case 3: {
+                        message.action = reader.int32();
+                        break;
+                    }
+                case 4: {
+                        message.editTimestampMs = reader.int64();
+                        break;
+                    }
+                case 5: {
+                        message.draft = $root.E2E.Message.decode(reader, reader.uint32());
+                        break;
+                    }
+                case 6: {
+                        message.clearReason = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a DraftMessageSync message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof E2E.DraftMessageSync
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {E2E.DraftMessageSync} DraftMessageSync
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        DraftMessageSync.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a DraftMessageSync message.
+         * @function verify
+         * @memberof E2E.DraftMessageSync
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        DraftMessageSync.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            var properties = {};
+            if (message.chatJid != null && message.hasOwnProperty("chatJid")) {
+                properties._chatJid = 1;
+                if (!$util.isString(message.chatJid))
+                    return "chatJid: string expected";
+            }
+            if (message.altChatJid != null && message.hasOwnProperty("altChatJid")) {
+                properties._altChatJid = 1;
+                if (!$util.isString(message.altChatJid))
+                    return "altChatJid: string expected";
+            }
+            if (message.action != null && message.hasOwnProperty("action")) {
+                properties._action = 1;
+                switch (message.action) {
+                default:
+                    return "action: enum value expected";
+                case 0:
+                case 1:
+                case 2:
+                    break;
+                }
+            }
+            if (message.editTimestampMs != null && message.hasOwnProperty("editTimestampMs")) {
+                properties._editTimestampMs = 1;
+                if (!$util.isInteger(message.editTimestampMs) && !(message.editTimestampMs && $util.isInteger(message.editTimestampMs.low) && $util.isInteger(message.editTimestampMs.high)))
+                    return "editTimestampMs: integer|Long expected";
+            }
+            if (message.draft != null && message.hasOwnProperty("draft")) {
+                properties._draft = 1;
+                {
+                    var error = $root.E2E.Message.verify(message.draft);
+                    if (error)
+                        return "draft." + error;
+                }
+            }
+            if (message.clearReason != null && message.hasOwnProperty("clearReason")) {
+                properties._clearReason = 1;
+                switch (message.clearReason) {
+                default:
+                    return "clearReason: enum value expected";
+                case 0:
+                case 1:
+                case 2:
+                case 3:
+                case 4:
+                    break;
+                }
+            }
+            return null;
+        };
+
+        /**
+         * Creates a DraftMessageSync message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof E2E.DraftMessageSync
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {E2E.DraftMessageSync} DraftMessageSync
+         */
+        DraftMessageSync.fromObject = function fromObject(object) {
+            if (object instanceof $root.E2E.DraftMessageSync)
+                return object;
+            var message = new $root.E2E.DraftMessageSync();
+            if (object.chatJid != null)
+                message.chatJid = String(object.chatJid);
+            if (object.altChatJid != null)
+                message.altChatJid = String(object.altChatJid);
+            switch (object.action) {
+            default:
+                if (typeof object.action === "number") {
+                    message.action = object.action;
+                    break;
+                }
+                break;
+            case "ACTION_UNKNOWN":
+            case 0:
+                message.action = 0;
+                break;
+            case "SET":
+            case 1:
+                message.action = 1;
+                break;
+            case "CLEAR":
+            case 2:
+                message.action = 2;
+                break;
+            }
+            if (object.editTimestampMs != null)
+                if ($util.Long)
+                    (message.editTimestampMs = $util.Long.fromValue(object.editTimestampMs)).unsigned = false;
+                else if (typeof object.editTimestampMs === "string")
+                    message.editTimestampMs = parseInt(object.editTimestampMs, 10);
+                else if (typeof object.editTimestampMs === "number")
+                    message.editTimestampMs = object.editTimestampMs;
+                else if (typeof object.editTimestampMs === "object")
+                    message.editTimestampMs = new $util.LongBits(object.editTimestampMs.low >>> 0, object.editTimestampMs.high >>> 0).toNumber();
+            if (object.draft != null) {
+                if (typeof object.draft !== "object")
+                    throw TypeError(".E2E.DraftMessageSync.draft: object expected");
+                message.draft = $root.E2E.Message.fromObject(object.draft);
+            }
+            switch (object.clearReason) {
+            default:
+                if (typeof object.clearReason === "number") {
+                    message.clearReason = object.clearReason;
+                    break;
+                }
+                break;
+            case "CLEAR_REASON_UNKNOWN":
+            case 0:
+                message.clearReason = 0;
+                break;
+            case "USER_CLEARED":
+            case 1:
+                message.clearReason = 1;
+                break;
+            case "SENT":
+            case 2:
+                message.clearReason = 2;
+                break;
+            case "CHAT_LOCKED":
+            case 3:
+                message.clearReason = 3;
+                break;
+            case "REPLACED_BY_NON_TEXT":
+            case 4:
+                message.clearReason = 4;
+                break;
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a DraftMessageSync message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof E2E.DraftMessageSync
+         * @static
+         * @param {E2E.DraftMessageSync} message DraftMessageSync
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        DraftMessageSync.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (message.chatJid != null && message.hasOwnProperty("chatJid")) {
+                object.chatJid = message.chatJid;
+                if (options.oneofs)
+                    object._chatJid = "chatJid";
+            }
+            if (message.altChatJid != null && message.hasOwnProperty("altChatJid")) {
+                object.altChatJid = message.altChatJid;
+                if (options.oneofs)
+                    object._altChatJid = "altChatJid";
+            }
+            if (message.action != null && message.hasOwnProperty("action")) {
+                object.action = options.enums === String ? $root.E2E.DraftMessageSync.Action[message.action] === undefined ? message.action : $root.E2E.DraftMessageSync.Action[message.action] : message.action;
+                if (options.oneofs)
+                    object._action = "action";
+            }
+            if (message.editTimestampMs != null && message.hasOwnProperty("editTimestampMs")) {
+                if (typeof message.editTimestampMs === "number")
+                    object.editTimestampMs = options.longs === String ? String(message.editTimestampMs) : message.editTimestampMs;
+                else
+                    object.editTimestampMs = options.longs === String ? $util.Long.prototype.toString.call(message.editTimestampMs) : options.longs === Number ? new $util.LongBits(message.editTimestampMs.low >>> 0, message.editTimestampMs.high >>> 0).toNumber() : message.editTimestampMs;
+                if (options.oneofs)
+                    object._editTimestampMs = "editTimestampMs";
+            }
+            if (message.draft != null && message.hasOwnProperty("draft")) {
+                object.draft = $root.E2E.Message.toObject(message.draft, options);
+                if (options.oneofs)
+                    object._draft = "draft";
+            }
+            if (message.clearReason != null && message.hasOwnProperty("clearReason")) {
+                object.clearReason = options.enums === String ? $root.E2E.DraftMessageSync.ClearReason[message.clearReason] === undefined ? message.clearReason : $root.E2E.DraftMessageSync.ClearReason[message.clearReason] : message.clearReason;
+                if (options.oneofs)
+                    object._clearReason = "clearReason";
+            }
+            return object;
+        };
+
+        /**
+         * Converts this DraftMessageSync to JSON.
+         * @function toJSON
+         * @memberof E2E.DraftMessageSync
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        DraftMessageSync.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for DraftMessageSync
+         * @function getTypeUrl
+         * @memberof E2E.DraftMessageSync
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        DraftMessageSync.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/E2E.DraftMessageSync";
+        };
+
+        /**
+         * Action enum.
+         * @name E2E.DraftMessageSync.Action
+         * @enum {number}
+         * @property {number} ACTION_UNKNOWN=0 ACTION_UNKNOWN value
+         * @property {number} SET=1 SET value
+         * @property {number} CLEAR=2 CLEAR value
+         */
+        DraftMessageSync.Action = (function() {
+            var valuesById = {}, values = Object.create(valuesById);
+            values[valuesById[0] = "ACTION_UNKNOWN"] = 0;
+            values[valuesById[1] = "SET"] = 1;
+            values[valuesById[2] = "CLEAR"] = 2;
+            return values;
+        })();
+
+        /**
+         * ClearReason enum.
+         * @name E2E.DraftMessageSync.ClearReason
+         * @enum {number}
+         * @property {number} CLEAR_REASON_UNKNOWN=0 CLEAR_REASON_UNKNOWN value
+         * @property {number} USER_CLEARED=1 USER_CLEARED value
+         * @property {number} SENT=2 SENT value
+         * @property {number} CHAT_LOCKED=3 CHAT_LOCKED value
+         * @property {number} REPLACED_BY_NON_TEXT=4 REPLACED_BY_NON_TEXT value
+         */
+        DraftMessageSync.ClearReason = (function() {
+            var valuesById = {}, values = Object.create(valuesById);
+            values[valuesById[0] = "CLEAR_REASON_UNKNOWN"] = 0;
+            values[valuesById[1] = "USER_CLEARED"] = 1;
+            values[valuesById[2] = "SENT"] = 2;
+            values[valuesById[3] = "CHAT_LOCKED"] = 3;
+            values[valuesById[4] = "REPLACED_BY_NON_TEXT"] = 4;
+            return values;
+        })();
+
+        return DraftMessageSync;
+    })();
+
     E2E.GroupMention = (function() {
 
         /**
@@ -14171,6 +14957,351 @@ $root.E2E = (function() {
         return TemplateButton;
     })();
 
+    E2E.StatusPixKey = (function() {
+
+        /**
+         * Properties of a StatusPixKey.
+         * @memberof E2E
+         * @interface IStatusPixKey
+         * @property {string|null} [key] StatusPixKey key
+         * @property {E2E.StatusPixKey.KeyType|null} [keyType] StatusPixKey keyType
+         * @property {string|null} [displayName] StatusPixKey displayName
+         */
+
+        /**
+         * Constructs a new StatusPixKey.
+         * @memberof E2E
+         * @classdesc Represents a StatusPixKey.
+         * @implements IStatusPixKey
+         * @constructor
+         * @param {E2E.IStatusPixKey=} [properties] Properties to set
+         */
+        function StatusPixKey(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * StatusPixKey key.
+         * @member {string|null|undefined} key
+         * @memberof E2E.StatusPixKey
+         * @instance
+         */
+        StatusPixKey.prototype.key = null;
+
+        /**
+         * StatusPixKey keyType.
+         * @member {E2E.StatusPixKey.KeyType|null|undefined} keyType
+         * @memberof E2E.StatusPixKey
+         * @instance
+         */
+        StatusPixKey.prototype.keyType = null;
+
+        /**
+         * StatusPixKey displayName.
+         * @member {string|null|undefined} displayName
+         * @memberof E2E.StatusPixKey
+         * @instance
+         */
+        StatusPixKey.prototype.displayName = null;
+
+        // OneOf field names bound to virtual getters and setters
+        var $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(StatusPixKey.prototype, "_key", {
+            get: $util.oneOfGetter($oneOfFields = ["key"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(StatusPixKey.prototype, "_keyType", {
+            get: $util.oneOfGetter($oneOfFields = ["keyType"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(StatusPixKey.prototype, "_displayName", {
+            get: $util.oneOfGetter($oneOfFields = ["displayName"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        /**
+         * Creates a new StatusPixKey instance using the specified properties.
+         * @function create
+         * @memberof E2E.StatusPixKey
+         * @static
+         * @param {E2E.IStatusPixKey=} [properties] Properties to set
+         * @returns {E2E.StatusPixKey} StatusPixKey instance
+         */
+        StatusPixKey.create = function create(properties) {
+            return new StatusPixKey(properties);
+        };
+
+        /**
+         * Encodes the specified StatusPixKey message. Does not implicitly {@link E2E.StatusPixKey.verify|verify} messages.
+         * @function encode
+         * @memberof E2E.StatusPixKey
+         * @static
+         * @param {E2E.IStatusPixKey} message StatusPixKey message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        StatusPixKey.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.key != null && Object.hasOwnProperty.call(message, "key"))
+                writer.uint32(/* id 1, wireType 2 =*/10).string(message.key);
+            if (message.keyType != null && Object.hasOwnProperty.call(message, "keyType"))
+                writer.uint32(/* id 2, wireType 0 =*/16).int32(message.keyType);
+            if (message.displayName != null && Object.hasOwnProperty.call(message, "displayName"))
+                writer.uint32(/* id 3, wireType 2 =*/26).string(message.displayName);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified StatusPixKey message, length delimited. Does not implicitly {@link E2E.StatusPixKey.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof E2E.StatusPixKey
+         * @static
+         * @param {E2E.IStatusPixKey} message StatusPixKey message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        StatusPixKey.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a StatusPixKey message from the specified reader or buffer.
+         * @function decode
+         * @memberof E2E.StatusPixKey
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {E2E.StatusPixKey} StatusPixKey
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        StatusPixKey.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.E2E.StatusPixKey();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.key = reader.string();
+                        break;
+                    }
+                case 2: {
+                        message.keyType = reader.int32();
+                        break;
+                    }
+                case 3: {
+                        message.displayName = reader.string();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a StatusPixKey message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof E2E.StatusPixKey
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {E2E.StatusPixKey} StatusPixKey
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        StatusPixKey.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a StatusPixKey message.
+         * @function verify
+         * @memberof E2E.StatusPixKey
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        StatusPixKey.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            var properties = {};
+            if (message.key != null && message.hasOwnProperty("key")) {
+                properties._key = 1;
+                if (!$util.isString(message.key))
+                    return "key: string expected";
+            }
+            if (message.keyType != null && message.hasOwnProperty("keyType")) {
+                properties._keyType = 1;
+                switch (message.keyType) {
+                default:
+                    return "keyType: enum value expected";
+                case 0:
+                case 1:
+                case 2:
+                case 3:
+                case 4:
+                case 5:
+                    break;
+                }
+            }
+            if (message.displayName != null && message.hasOwnProperty("displayName")) {
+                properties._displayName = 1;
+                if (!$util.isString(message.displayName))
+                    return "displayName: string expected";
+            }
+            return null;
+        };
+
+        /**
+         * Creates a StatusPixKey message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof E2E.StatusPixKey
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {E2E.StatusPixKey} StatusPixKey
+         */
+        StatusPixKey.fromObject = function fromObject(object) {
+            if (object instanceof $root.E2E.StatusPixKey)
+                return object;
+            var message = new $root.E2E.StatusPixKey();
+            if (object.key != null)
+                message.key = String(object.key);
+            switch (object.keyType) {
+            default:
+                if (typeof object.keyType === "number") {
+                    message.keyType = object.keyType;
+                    break;
+                }
+                break;
+            case "UNKNOWN":
+            case 0:
+                message.keyType = 0;
+                break;
+            case "CPF":
+            case 1:
+                message.keyType = 1;
+                break;
+            case "CNPJ":
+            case 2:
+                message.keyType = 2;
+                break;
+            case "PHONE":
+            case 3:
+                message.keyType = 3;
+                break;
+            case "EMAIL":
+            case 4:
+                message.keyType = 4;
+                break;
+            case "EVP":
+            case 5:
+                message.keyType = 5;
+                break;
+            }
+            if (object.displayName != null)
+                message.displayName = String(object.displayName);
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a StatusPixKey message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof E2E.StatusPixKey
+         * @static
+         * @param {E2E.StatusPixKey} message StatusPixKey
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        StatusPixKey.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (message.key != null && message.hasOwnProperty("key")) {
+                object.key = message.key;
+                if (options.oneofs)
+                    object._key = "key";
+            }
+            if (message.keyType != null && message.hasOwnProperty("keyType")) {
+                object.keyType = options.enums === String ? $root.E2E.StatusPixKey.KeyType[message.keyType] === undefined ? message.keyType : $root.E2E.StatusPixKey.KeyType[message.keyType] : message.keyType;
+                if (options.oneofs)
+                    object._keyType = "keyType";
+            }
+            if (message.displayName != null && message.hasOwnProperty("displayName")) {
+                object.displayName = message.displayName;
+                if (options.oneofs)
+                    object._displayName = "displayName";
+            }
+            return object;
+        };
+
+        /**
+         * Converts this StatusPixKey to JSON.
+         * @function toJSON
+         * @memberof E2E.StatusPixKey
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        StatusPixKey.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for StatusPixKey
+         * @function getTypeUrl
+         * @memberof E2E.StatusPixKey
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        StatusPixKey.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/E2E.StatusPixKey";
+        };
+
+        /**
+         * KeyType enum.
+         * @name E2E.StatusPixKey.KeyType
+         * @enum {number}
+         * @property {number} UNKNOWN=0 UNKNOWN value
+         * @property {number} CPF=1 CPF value
+         * @property {number} CNPJ=2 CNPJ value
+         * @property {number} PHONE=3 PHONE value
+         * @property {number} EMAIL=4 EMAIL value
+         * @property {number} EVP=5 EVP value
+         */
+        StatusPixKey.KeyType = (function() {
+            var valuesById = {}, values = Object.create(valuesById);
+            values[valuesById[0] = "UNKNOWN"] = 0;
+            values[valuesById[1] = "CPF"] = 1;
+            values[valuesById[2] = "CNPJ"] = 2;
+            values[valuesById[3] = "PHONE"] = 3;
+            values[valuesById[4] = "EMAIL"] = 4;
+            values[valuesById[5] = "EVP"] = 5;
+            return values;
+        })();
+
+        return StatusPixKey;
+    })();
+
     E2E.Location = (function() {
 
         /**
@@ -14786,6 +15917,7 @@ $root.E2E = (function() {
          * @property {E2E.ContextInfo.IForwardedNewsletterMessageInfo|null} [newsletter] InteractiveAnnotation newsletter
          * @property {boolean|null} [embeddedAction] InteractiveAnnotation embeddedAction
          * @property {E2E.ITapLinkAction|null} [tapAction] InteractiveAnnotation tapAction
+         * @property {E2E.IStatusPixKey|null} [pixKey] InteractiveAnnotation pixKey
          */
 
         /**
@@ -14868,6 +16000,14 @@ $root.E2E = (function() {
          */
         InteractiveAnnotation.prototype.tapAction = null;
 
+        /**
+         * InteractiveAnnotation pixKey.
+         * @member {E2E.IStatusPixKey|null|undefined} pixKey
+         * @memberof E2E.InteractiveAnnotation
+         * @instance
+         */
+        InteractiveAnnotation.prototype.pixKey = null;
+
         // OneOf field names bound to virtual getters and setters
         var $oneOfFields;
 
@@ -14891,12 +16031,12 @@ $root.E2E = (function() {
 
         /**
          * InteractiveAnnotation action.
-         * @member {"location"|"newsletter"|"embeddedAction"|"tapAction"|undefined} action
+         * @member {"location"|"newsletter"|"embeddedAction"|"tapAction"|"pixKey"|undefined} action
          * @memberof E2E.InteractiveAnnotation
          * @instance
          */
         Object.defineProperty(InteractiveAnnotation.prototype, "action", {
-            get: $util.oneOfGetter($oneOfFields = ["location", "newsletter", "embeddedAction", "tapAction"]),
+            get: $util.oneOfGetter($oneOfFields = ["location", "newsletter", "embeddedAction", "tapAction", "pixKey"]),
             set: $util.oneOfSetter($oneOfFields)
         });
 
@@ -14941,6 +16081,8 @@ $root.E2E = (function() {
                 $root.E2E.TapLinkAction.encode(message.tapAction, writer.uint32(/* id 7, wireType 2 =*/58).fork()).ldelim();
             if (message.statusLinkType != null && Object.hasOwnProperty.call(message, "statusLinkType"))
                 writer.uint32(/* id 8, wireType 0 =*/64).int32(message.statusLinkType);
+            if (message.pixKey != null && Object.hasOwnProperty.call(message, "pixKey"))
+                $root.E2E.StatusPixKey.encode(message.pixKey, writer.uint32(/* id 9, wireType 2 =*/74).fork()).ldelim();
             return writer;
         };
 
@@ -15009,6 +16151,10 @@ $root.E2E = (function() {
                     }
                 case 7: {
                         message.tapAction = $root.E2E.TapLinkAction.decode(reader, reader.uint32());
+                        break;
+                    }
+                case 9: {
+                        message.pixKey = $root.E2E.StatusPixKey.decode(reader, reader.uint32());
                         break;
                     }
                 default:
@@ -15115,6 +16261,16 @@ $root.E2E = (function() {
                         return "tapAction." + error;
                 }
             }
+            if (message.pixKey != null && message.hasOwnProperty("pixKey")) {
+                if (properties.action === 1)
+                    return "action: multiple values";
+                properties.action = 1;
+                {
+                    var error = $root.E2E.StatusPixKey.verify(message.pixKey);
+                    if (error)
+                        return "pixKey." + error;
+                }
+            }
             return null;
         };
 
@@ -15184,6 +16340,11 @@ $root.E2E = (function() {
                     throw TypeError(".E2E.InteractiveAnnotation.tapAction: object expected");
                 message.tapAction = $root.E2E.TapLinkAction.fromObject(object.tapAction);
             }
+            if (object.pixKey != null) {
+                if (typeof object.pixKey !== "object")
+                    throw TypeError(".E2E.InteractiveAnnotation.pixKey: object expected");
+                message.pixKey = $root.E2E.StatusPixKey.fromObject(object.pixKey);
+            }
             return message;
         };
 
@@ -15241,6 +16402,11 @@ $root.E2E = (function() {
                 object.statusLinkType = options.enums === String ? $root.E2E.InteractiveAnnotation.StatusLinkType[message.statusLinkType] === undefined ? message.statusLinkType : $root.E2E.InteractiveAnnotation.StatusLinkType[message.statusLinkType] : message.statusLinkType;
                 if (options.oneofs)
                     object._statusLinkType = "statusLinkType";
+            }
+            if (message.pixKey != null && message.hasOwnProperty("pixKey")) {
+                object.pixKey = $root.E2E.StatusPixKey.toObject(message.pixKey, options);
+                if (options.oneofs)
+                    object.action = "pixKey";
             }
             return object;
         };
@@ -17331,7 +18497,6 @@ $root.E2E = (function() {
          * @property {Uint8Array|null} [associatedPrimaryIdentityKey] MessageContextInfo associatedPrimaryIdentityKey
          * @property {string|null} [teeContextAnchorMessageId] MessageContextInfo teeContextAnchorMessageId
          * @property {Protocol.IACP2Setting|null} [acp2Setting] MessageContextInfo acp2Setting
-         * @property {boolean|null} [lightE2Ee] MessageContextInfo lightE2Ee
          */
 
         /**
@@ -17518,14 +18683,6 @@ $root.E2E = (function() {
          */
         MessageContextInfo.prototype.acp2Setting = null;
 
-        /**
-         * MessageContextInfo lightE2Ee.
-         * @member {boolean|null|undefined} lightE2Ee
-         * @memberof E2E.MessageContextInfo
-         * @instance
-         */
-        MessageContextInfo.prototype.lightE2Ee = null;
-
         // OneOf field names bound to virtual getters and setters
         var $oneOfFields;
 
@@ -17649,12 +18806,6 @@ $root.E2E = (function() {
             set: $util.oneOfSetter($oneOfFields)
         });
 
-        // Virtual OneOf for proto3 optional field
-        Object.defineProperty(MessageContextInfo.prototype, "_lightE2Ee", {
-            get: $util.oneOfGetter($oneOfFields = ["lightE2Ee"]),
-            set: $util.oneOfSetter($oneOfFields)
-        });
-
         /**
          * Creates a new MessageContextInfo instance using the specified properties.
          * @function create
@@ -17722,8 +18873,6 @@ $root.E2E = (function() {
                 writer.uint32(/* id 20, wireType 2 =*/162).string(message.teeContextAnchorMessageId);
             if (message.acp2Setting != null && Object.hasOwnProperty.call(message, "acp2Setting"))
                 $root.Protocol.ACP2Setting.encode(message.acp2Setting, writer.uint32(/* id 21, wireType 2 =*/170).fork()).ldelim();
-            if (message.lightE2Ee != null && Object.hasOwnProperty.call(message, "lightE2Ee"))
-                writer.uint32(/* id 22, wireType 0 =*/176).bool(message.lightE2Ee);
             return writer;
         };
 
@@ -17844,10 +18993,6 @@ $root.E2E = (function() {
                     }
                 case 21: {
                         message.acp2Setting = $root.Protocol.ACP2Setting.decode(reader, reader.uint32());
-                        break;
-                    }
-                case 22: {
-                        message.lightE2Ee = reader.bool();
                         break;
                     }
                 default:
@@ -18026,11 +19171,6 @@ $root.E2E = (function() {
                         return "acp2Setting." + error;
                 }
             }
-            if (message.lightE2Ee != null && message.hasOwnProperty("lightE2Ee")) {
-                properties._lightE2Ee = 1;
-                if (typeof message.lightE2Ee !== "boolean")
-                    return "lightE2Ee: boolean expected";
-            }
             return null;
         };
 
@@ -18160,8 +19300,6 @@ $root.E2E = (function() {
                     throw TypeError(".E2E.MessageContextInfo.acp2Setting: object expected");
                 message.acp2Setting = $root.Protocol.ACP2Setting.fromObject(object.acp2Setting);
             }
-            if (object.lightE2Ee != null)
-                message.lightE2Ee = Boolean(object.lightE2Ee);
             return message;
         };
 
@@ -18284,11 +19422,6 @@ $root.E2E = (function() {
                 object.acp2Setting = $root.Protocol.ACP2Setting.toObject(message.acp2Setting, options);
                 if (options.oneofs)
                     object._acp2Setting = "acp2Setting";
-            }
-            if (message.lightE2Ee != null && message.hasOwnProperty("lightE2Ee")) {
-                object.lightE2Ee = message.lightE2Ee;
-                if (options.oneofs)
-                    object._lightE2Ee = "lightE2Ee";
             }
             return object;
         };
@@ -56648,6 +57781,7 @@ $root.E2E = (function() {
              * @memberof E2E.Message
              * @interface IInitialSecurityNotificationSettingSync
              * @property {boolean|null} [securityNotificationEnabled] InitialSecurityNotificationSettingSync securityNotificationEnabled
+             * @property {number|null} [initialAppTheme] InitialSecurityNotificationSettingSync initialAppTheme
              */
 
             /**
@@ -56673,12 +57807,26 @@ $root.E2E = (function() {
              */
             InitialSecurityNotificationSettingSync.prototype.securityNotificationEnabled = null;
 
+            /**
+             * InitialSecurityNotificationSettingSync initialAppTheme.
+             * @member {number|null|undefined} initialAppTheme
+             * @memberof E2E.Message.InitialSecurityNotificationSettingSync
+             * @instance
+             */
+            InitialSecurityNotificationSettingSync.prototype.initialAppTheme = null;
+
             // OneOf field names bound to virtual getters and setters
             var $oneOfFields;
 
             // Virtual OneOf for proto3 optional field
             Object.defineProperty(InitialSecurityNotificationSettingSync.prototype, "_securityNotificationEnabled", {
                 get: $util.oneOfGetter($oneOfFields = ["securityNotificationEnabled"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(InitialSecurityNotificationSettingSync.prototype, "_initialAppTheme", {
+                get: $util.oneOfGetter($oneOfFields = ["initialAppTheme"]),
                 set: $util.oneOfSetter($oneOfFields)
             });
 
@@ -56708,6 +57856,8 @@ $root.E2E = (function() {
                     writer = $Writer.create();
                 if (message.securityNotificationEnabled != null && Object.hasOwnProperty.call(message, "securityNotificationEnabled"))
                     writer.uint32(/* id 1, wireType 0 =*/8).bool(message.securityNotificationEnabled);
+                if (message.initialAppTheme != null && Object.hasOwnProperty.call(message, "initialAppTheme"))
+                    writer.uint32(/* id 2, wireType 0 =*/16).int32(message.initialAppTheme);
                 return writer;
             };
 
@@ -56746,6 +57896,10 @@ $root.E2E = (function() {
                     switch (tag >>> 3) {
                     case 1: {
                             message.securityNotificationEnabled = reader.bool();
+                            break;
+                        }
+                    case 2: {
+                            message.initialAppTheme = reader.int32();
                             break;
                         }
                     default:
@@ -56789,6 +57943,11 @@ $root.E2E = (function() {
                     if (typeof message.securityNotificationEnabled !== "boolean")
                         return "securityNotificationEnabled: boolean expected";
                 }
+                if (message.initialAppTheme != null && message.hasOwnProperty("initialAppTheme")) {
+                    properties._initialAppTheme = 1;
+                    if (!$util.isInteger(message.initialAppTheme))
+                        return "initialAppTheme: integer expected";
+                }
                 return null;
             };
 
@@ -56806,6 +57965,8 @@ $root.E2E = (function() {
                 var message = new $root.E2E.Message.InitialSecurityNotificationSettingSync();
                 if (object.securityNotificationEnabled != null)
                     message.securityNotificationEnabled = Boolean(object.securityNotificationEnabled);
+                if (object.initialAppTheme != null)
+                    message.initialAppTheme = object.initialAppTheme | 0;
                 return message;
             };
 
@@ -56826,6 +57987,11 @@ $root.E2E = (function() {
                     object.securityNotificationEnabled = message.securityNotificationEnabled;
                     if (options.oneofs)
                         object._securityNotificationEnabled = "securityNotificationEnabled";
+                }
+                if (message.initialAppTheme != null && message.hasOwnProperty("initialAppTheme")) {
+                    object.initialAppTheme = message.initialAppTheme;
+                    if (options.oneofs)
+                        object._initialAppTheme = "initialAppTheme";
                 }
                 return object;
             };
@@ -85841,6 +87007,7 @@ $root.E2E = (function() {
                  * @interface IOption
                  * @property {string|null} [optionName] Option optionName
                  * @property {string|null} [optionHash] Option optionHash
+                 * @property {number|Long|null} [optionDatetime] Option optionDatetime
                  */
 
                 /**
@@ -85874,6 +87041,14 @@ $root.E2E = (function() {
                  */
                 Option.prototype.optionHash = null;
 
+                /**
+                 * Option optionDatetime.
+                 * @member {number|Long|null|undefined} optionDatetime
+                 * @memberof E2E.Message.PollCreationMessage.Option
+                 * @instance
+                 */
+                Option.prototype.optionDatetime = null;
+
                 // OneOf field names bound to virtual getters and setters
                 var $oneOfFields;
 
@@ -85886,6 +87061,12 @@ $root.E2E = (function() {
                 // Virtual OneOf for proto3 optional field
                 Object.defineProperty(Option.prototype, "_optionHash", {
                     get: $util.oneOfGetter($oneOfFields = ["optionHash"]),
+                    set: $util.oneOfSetter($oneOfFields)
+                });
+
+                // Virtual OneOf for proto3 optional field
+                Object.defineProperty(Option.prototype, "_optionDatetime", {
+                    get: $util.oneOfGetter($oneOfFields = ["optionDatetime"]),
                     set: $util.oneOfSetter($oneOfFields)
                 });
 
@@ -85917,6 +87098,8 @@ $root.E2E = (function() {
                         writer.uint32(/* id 1, wireType 2 =*/10).string(message.optionName);
                     if (message.optionHash != null && Object.hasOwnProperty.call(message, "optionHash"))
                         writer.uint32(/* id 2, wireType 2 =*/18).string(message.optionHash);
+                    if (message.optionDatetime != null && Object.hasOwnProperty.call(message, "optionDatetime"))
+                        writer.uint32(/* id 3, wireType 0 =*/24).int64(message.optionDatetime);
                     return writer;
                 };
 
@@ -85959,6 +87142,10 @@ $root.E2E = (function() {
                             }
                         case 2: {
                                 message.optionHash = reader.string();
+                                break;
+                            }
+                        case 3: {
+                                message.optionDatetime = reader.int64();
                                 break;
                             }
                         default:
@@ -86007,6 +87194,11 @@ $root.E2E = (function() {
                         if (!$util.isString(message.optionHash))
                             return "optionHash: string expected";
                     }
+                    if (message.optionDatetime != null && message.hasOwnProperty("optionDatetime")) {
+                        properties._optionDatetime = 1;
+                        if (!$util.isInteger(message.optionDatetime) && !(message.optionDatetime && $util.isInteger(message.optionDatetime.low) && $util.isInteger(message.optionDatetime.high)))
+                            return "optionDatetime: integer|Long expected";
+                    }
                     return null;
                 };
 
@@ -86026,6 +87218,15 @@ $root.E2E = (function() {
                         message.optionName = String(object.optionName);
                     if (object.optionHash != null)
                         message.optionHash = String(object.optionHash);
+                    if (object.optionDatetime != null)
+                        if ($util.Long)
+                            (message.optionDatetime = $util.Long.fromValue(object.optionDatetime)).unsigned = false;
+                        else if (typeof object.optionDatetime === "string")
+                            message.optionDatetime = parseInt(object.optionDatetime, 10);
+                        else if (typeof object.optionDatetime === "number")
+                            message.optionDatetime = object.optionDatetime;
+                        else if (typeof object.optionDatetime === "object")
+                            message.optionDatetime = new $util.LongBits(object.optionDatetime.low >>> 0, object.optionDatetime.high >>> 0).toNumber();
                     return message;
                 };
 
@@ -86051,6 +87252,14 @@ $root.E2E = (function() {
                         object.optionHash = message.optionHash;
                         if (options.oneofs)
                             object._optionHash = "optionHash";
+                    }
+                    if (message.optionDatetime != null && message.hasOwnProperty("optionDatetime")) {
+                        if (typeof message.optionDatetime === "number")
+                            object.optionDatetime = options.longs === String ? String(message.optionDatetime) : message.optionDatetime;
+                        else
+                            object.optionDatetime = options.longs === String ? $util.Long.prototype.toString.call(message.optionDatetime) : options.longs === Number ? new $util.LongBits(message.optionDatetime.low >>> 0, message.optionDatetime.high >>> 0).toNumber() : message.optionDatetime;
+                        if (options.oneofs)
+                            object._optionDatetime = "optionDatetime";
                     }
                     return object;
                 };
@@ -89137,6 +90346,8 @@ $root.E2E = (function() {
              * @property {E2E.IGroupRootKeyRequest|null} [groupRootKeyRequest] ProtocolMessage groupRootKeyRequest
              * @property {E2E.IMembershipFormKeyFingerprintVerification|null} [membershipFormKeyFingerprintVerification] ProtocolMessage membershipFormKeyFingerprintVerification
              * @property {E2E.IGroupRootKeyShare|null} [groupRootKeyShare] ProtocolMessage groupRootKeyShare
+             * @property {E2E.Message.ProtocolMessage.MessageEditDisplayType|null} [messageEditDisplayType] ProtocolMessage messageEditDisplayType
+             * @property {E2E.IDraftMessageSync|null} [draftMessageSync] ProtocolMessage draftMessageSync
              */
 
             /**
@@ -89451,6 +90662,22 @@ $root.E2E = (function() {
              */
             ProtocolMessage.prototype.groupRootKeyShare = null;
 
+            /**
+             * ProtocolMessage messageEditDisplayType.
+             * @member {E2E.Message.ProtocolMessage.MessageEditDisplayType|null|undefined} messageEditDisplayType
+             * @memberof E2E.Message.ProtocolMessage
+             * @instance
+             */
+            ProtocolMessage.prototype.messageEditDisplayType = null;
+
+            /**
+             * ProtocolMessage draftMessageSync.
+             * @member {E2E.IDraftMessageSync|null|undefined} draftMessageSync
+             * @memberof E2E.Message.ProtocolMessage
+             * @instance
+             */
+            ProtocolMessage.prototype.draftMessageSync = null;
+
             // OneOf field names bound to virtual getters and setters
             var $oneOfFields;
 
@@ -89670,6 +90897,18 @@ $root.E2E = (function() {
                 set: $util.oneOfSetter($oneOfFields)
             });
 
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(ProtocolMessage.prototype, "_messageEditDisplayType", {
+                get: $util.oneOfGetter($oneOfFields = ["messageEditDisplayType"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(ProtocolMessage.prototype, "_draftMessageSync", {
+                get: $util.oneOfGetter($oneOfFields = ["draftMessageSync"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
             /**
              * Creates a new ProtocolMessage instance using the specified properties.
              * @function create
@@ -89769,6 +91008,10 @@ $root.E2E = (function() {
                     $root.E2E.MembershipFormKeyFingerprintVerification.encode(message.membershipFormKeyFingerprintVerification, writer.uint32(/* id 40, wireType 2 =*/322).fork()).ldelim();
                 if (message.groupRootKeyShare != null && Object.hasOwnProperty.call(message, "groupRootKeyShare"))
                     $root.E2E.GroupRootKeyShare.encode(message.groupRootKeyShare, writer.uint32(/* id 41, wireType 2 =*/330).fork()).ldelim();
+                if (message.messageEditDisplayType != null && Object.hasOwnProperty.call(message, "messageEditDisplayType"))
+                    writer.uint32(/* id 42, wireType 0 =*/336).int32(message.messageEditDisplayType);
+                if (message.draftMessageSync != null && Object.hasOwnProperty.call(message, "draftMessageSync"))
+                    $root.E2E.DraftMessageSync.encode(message.draftMessageSync, writer.uint32(/* id 43, wireType 2 =*/346).fork()).ldelim();
                 return writer;
             };
 
@@ -89955,6 +91198,14 @@ $root.E2E = (function() {
                             message.groupRootKeyShare = $root.E2E.GroupRootKeyShare.decode(reader, reader.uint32());
                             break;
                         }
+                    case 42: {
+                            message.messageEditDisplayType = reader.int32();
+                            break;
+                        }
+                    case 43: {
+                            message.draftMessageSync = $root.E2E.DraftMessageSync.decode(reader, reader.uint32());
+                            break;
+                        }
                     default:
                         reader.skipType(tag & 7);
                         break;
@@ -90042,6 +91293,7 @@ $root.E2E = (function() {
                     case 42:
                     case 43:
                     case 44:
+                    case 45:
                         break;
                     }
                 }
@@ -90306,6 +91558,24 @@ $root.E2E = (function() {
                             return "groupRootKeyShare." + error;
                     }
                 }
+                if (message.messageEditDisplayType != null && message.hasOwnProperty("messageEditDisplayType")) {
+                    properties._messageEditDisplayType = 1;
+                    switch (message.messageEditDisplayType) {
+                    default:
+                        return "messageEditDisplayType: enum value expected";
+                    case 0:
+                    case 1:
+                        break;
+                    }
+                }
+                if (message.draftMessageSync != null && message.hasOwnProperty("draftMessageSync")) {
+                    properties._draftMessageSync = 1;
+                    {
+                        var error = $root.E2E.DraftMessageSync.verify(message.draftMessageSync);
+                        if (error)
+                            return "draftMessageSync." + error;
+                    }
+                }
                 return null;
             };
 
@@ -90485,6 +91755,10 @@ $root.E2E = (function() {
                 case 44:
                     message.type = 44;
                     break;
+                case "DRAFT_MESSAGE_SYNC":
+                case 45:
+                    message.type = 45;
+                    break;
                 }
                 if (object.ephemeralExpiration != null)
                     message.ephemeralExpiration = object.ephemeralExpiration >>> 0;
@@ -90661,6 +91935,27 @@ $root.E2E = (function() {
                     if (typeof object.groupRootKeyShare !== "object")
                         throw TypeError(".E2E.Message.ProtocolMessage.groupRootKeyShare: object expected");
                     message.groupRootKeyShare = $root.E2E.GroupRootKeyShare.fromObject(object.groupRootKeyShare);
+                }
+                switch (object.messageEditDisplayType) {
+                default:
+                    if (typeof object.messageEditDisplayType === "number") {
+                        message.messageEditDisplayType = object.messageEditDisplayType;
+                        break;
+                    }
+                    break;
+                case "DEFAULT":
+                case 0:
+                    message.messageEditDisplayType = 0;
+                    break;
+                case "LINK_PREVIEW_ONLY":
+                case 1:
+                    message.messageEditDisplayType = 1;
+                    break;
+                }
+                if (object.draftMessageSync != null) {
+                    if (typeof object.draftMessageSync !== "object")
+                        throw TypeError(".E2E.Message.ProtocolMessage.draftMessageSync: object expected");
+                    message.draftMessageSync = $root.E2E.DraftMessageSync.fromObject(object.draftMessageSync);
                 }
                 return message;
             };
@@ -90871,6 +92166,16 @@ $root.E2E = (function() {
                     if (options.oneofs)
                         object._groupRootKeyShare = "groupRootKeyShare";
                 }
+                if (message.messageEditDisplayType != null && message.hasOwnProperty("messageEditDisplayType")) {
+                    object.messageEditDisplayType = options.enums === String ? $root.E2E.Message.ProtocolMessage.MessageEditDisplayType[message.messageEditDisplayType] === undefined ? message.messageEditDisplayType : $root.E2E.Message.ProtocolMessage.MessageEditDisplayType[message.messageEditDisplayType] : message.messageEditDisplayType;
+                    if (options.oneofs)
+                        object._messageEditDisplayType = "messageEditDisplayType";
+                }
+                if (message.draftMessageSync != null && message.hasOwnProperty("draftMessageSync")) {
+                    object.draftMessageSync = $root.E2E.DraftMessageSync.toObject(message.draftMessageSync, options);
+                    if (options.oneofs)
+                        object._draftMessageSync = "draftMessageSync";
+                }
                 return object;
             };
 
@@ -90899,6 +92204,20 @@ $root.E2E = (function() {
                 }
                 return typeUrlPrefix + "/E2E.Message.ProtocolMessage";
             };
+
+            /**
+             * MessageEditDisplayType enum.
+             * @name E2E.Message.ProtocolMessage.MessageEditDisplayType
+             * @enum {number}
+             * @property {number} DEFAULT=0 DEFAULT value
+             * @property {number} LINK_PREVIEW_ONLY=1 LINK_PREVIEW_ONLY value
+             */
+            ProtocolMessage.MessageEditDisplayType = (function() {
+                var valuesById = {}, values = Object.create(valuesById);
+                values[valuesById[0] = "DEFAULT"] = 0;
+                values[valuesById[1] = "LINK_PREVIEW_ONLY"] = 1;
+                return values;
+            })();
 
             /**
              * Type enum.
@@ -90942,6 +92261,7 @@ $root.E2E = (function() {
              * @property {number} GROUP_ROOT_KEY_REQUEST=42 GROUP_ROOT_KEY_REQUEST value
              * @property {number} MEMBERSHIP_FORM_KEY_FINGERPRINT_VERIFICATION=43 MEMBERSHIP_FORM_KEY_FINGERPRINT_VERIFICATION value
              * @property {number} GROUP_ROOT_KEY_SHARE=44 GROUP_ROOT_KEY_SHARE value
+             * @property {number} DRAFT_MESSAGE_SYNC=45 DRAFT_MESSAGE_SYNC value
              */
             ProtocolMessage.Type = (function() {
                 var valuesById = {}, values = Object.create(valuesById);
@@ -90983,6 +92303,7 @@ $root.E2E = (function() {
                 values[valuesById[42] = "GROUP_ROOT_KEY_REQUEST"] = 42;
                 values[valuesById[43] = "MEMBERSHIP_FORM_KEY_FINGERPRINT_VERIFICATION"] = 43;
                 values[valuesById[44] = "GROUP_ROOT_KEY_SHARE"] = 44;
+                values[valuesById[45] = "DRAFT_MESSAGE_SYNC"] = 45;
                 return values;
             })();
 
@@ -100380,6 +101701,7 @@ $root.E2E = (function() {
                  * @property {boolean|null} [isLottie] Sticker isLottie
                  * @property {string|null} [mimetype] Sticker mimetype
                  * @property {number|null} [premium] Sticker premium
+                 * @property {E2E.Message.StickerPackMessage.Sticker.IAudio|null} [audio] Sticker audio
                  */
 
                 /**
@@ -100454,6 +101776,14 @@ $root.E2E = (function() {
                  */
                 Sticker.prototype.premium = null;
 
+                /**
+                 * Sticker audio.
+                 * @member {E2E.Message.StickerPackMessage.Sticker.IAudio|null|undefined} audio
+                 * @memberof E2E.Message.StickerPackMessage.Sticker
+                 * @instance
+                 */
+                Sticker.prototype.audio = null;
+
                 // OneOf field names bound to virtual getters and setters
                 var $oneOfFields;
 
@@ -100490,6 +101820,12 @@ $root.E2E = (function() {
                 // Virtual OneOf for proto3 optional field
                 Object.defineProperty(Sticker.prototype, "_premium", {
                     get: $util.oneOfGetter($oneOfFields = ["premium"]),
+                    set: $util.oneOfSetter($oneOfFields)
+                });
+
+                // Virtual OneOf for proto3 optional field
+                Object.defineProperty(Sticker.prototype, "_audio", {
+                    get: $util.oneOfGetter($oneOfFields = ["audio"]),
                     set: $util.oneOfSetter($oneOfFields)
                 });
 
@@ -100532,6 +101868,8 @@ $root.E2E = (function() {
                         writer.uint32(/* id 6, wireType 2 =*/50).string(message.mimetype);
                     if (message.premium != null && Object.hasOwnProperty.call(message, "premium"))
                         writer.uint32(/* id 7, wireType 0 =*/56).int32(message.premium);
+                    if (message.audio != null && Object.hasOwnProperty.call(message, "audio"))
+                        $root.E2E.Message.StickerPackMessage.Sticker.Audio.encode(message.audio, writer.uint32(/* id 8, wireType 2 =*/66).fork()).ldelim();
                     return writer;
                 };
 
@@ -100596,6 +101934,10 @@ $root.E2E = (function() {
                             }
                         case 7: {
                                 message.premium = reader.int32();
+                                break;
+                            }
+                        case 8: {
+                                message.audio = $root.E2E.Message.StickerPackMessage.Sticker.Audio.decode(reader, reader.uint32());
                                 break;
                             }
                         default:
@@ -100671,6 +102013,14 @@ $root.E2E = (function() {
                         if (!$util.isInteger(message.premium))
                             return "premium: integer expected";
                     }
+                    if (message.audio != null && message.hasOwnProperty("audio")) {
+                        properties._audio = 1;
+                        {
+                            var error = $root.E2E.Message.StickerPackMessage.Sticker.Audio.verify(message.audio);
+                            if (error)
+                                return "audio." + error;
+                        }
+                    }
                     return null;
                 };
 
@@ -100705,6 +102055,11 @@ $root.E2E = (function() {
                         message.mimetype = String(object.mimetype);
                     if (object.premium != null)
                         message.premium = object.premium | 0;
+                    if (object.audio != null) {
+                        if (typeof object.audio !== "object")
+                            throw TypeError(".E2E.Message.StickerPackMessage.Sticker.audio: object expected");
+                        message.audio = $root.E2E.Message.StickerPackMessage.Sticker.Audio.fromObject(object.audio);
+                    }
                     return message;
                 };
 
@@ -100758,6 +102113,11 @@ $root.E2E = (function() {
                         if (options.oneofs)
                             object._premium = "premium";
                     }
+                    if (message.audio != null && message.hasOwnProperty("audio")) {
+                        object.audio = $root.E2E.Message.StickerPackMessage.Sticker.Audio.toObject(message.audio, options);
+                        if (options.oneofs)
+                            object._audio = "audio";
+                    }
                     return object;
                 };
 
@@ -100786,6 +102146,329 @@ $root.E2E = (function() {
                     }
                     return typeUrlPrefix + "/E2E.Message.StickerPackMessage.Sticker";
                 };
+
+                Sticker.Audio = (function() {
+
+                    /**
+                     * Properties of an Audio.
+                     * @memberof E2E.Message.StickerPackMessage.Sticker
+                     * @interface IAudio
+                     * @property {string|null} [fileName] Audio fileName
+                     * @property {Uint8Array|null} [fileSha256] Audio fileSha256
+                     * @property {string|null} [mimetype] Audio mimetype
+                     * @property {Uint8Array|null} [waveform] Audio waveform
+                     */
+
+                    /**
+                     * Constructs a new Audio.
+                     * @memberof E2E.Message.StickerPackMessage.Sticker
+                     * @classdesc Represents an Audio.
+                     * @implements IAudio
+                     * @constructor
+                     * @param {E2E.Message.StickerPackMessage.Sticker.IAudio=} [properties] Properties to set
+                     */
+                    function Audio(properties) {
+                        if (properties)
+                            for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                if (properties[keys[i]] != null)
+                                    this[keys[i]] = properties[keys[i]];
+                    }
+
+                    /**
+                     * Audio fileName.
+                     * @member {string|null|undefined} fileName
+                     * @memberof E2E.Message.StickerPackMessage.Sticker.Audio
+                     * @instance
+                     */
+                    Audio.prototype.fileName = null;
+
+                    /**
+                     * Audio fileSha256.
+                     * @member {Uint8Array|null|undefined} fileSha256
+                     * @memberof E2E.Message.StickerPackMessage.Sticker.Audio
+                     * @instance
+                     */
+                    Audio.prototype.fileSha256 = null;
+
+                    /**
+                     * Audio mimetype.
+                     * @member {string|null|undefined} mimetype
+                     * @memberof E2E.Message.StickerPackMessage.Sticker.Audio
+                     * @instance
+                     */
+                    Audio.prototype.mimetype = null;
+
+                    /**
+                     * Audio waveform.
+                     * @member {Uint8Array|null|undefined} waveform
+                     * @memberof E2E.Message.StickerPackMessage.Sticker.Audio
+                     * @instance
+                     */
+                    Audio.prototype.waveform = null;
+
+                    // OneOf field names bound to virtual getters and setters
+                    var $oneOfFields;
+
+                    // Virtual OneOf for proto3 optional field
+                    Object.defineProperty(Audio.prototype, "_fileName", {
+                        get: $util.oneOfGetter($oneOfFields = ["fileName"]),
+                        set: $util.oneOfSetter($oneOfFields)
+                    });
+
+                    // Virtual OneOf for proto3 optional field
+                    Object.defineProperty(Audio.prototype, "_fileSha256", {
+                        get: $util.oneOfGetter($oneOfFields = ["fileSha256"]),
+                        set: $util.oneOfSetter($oneOfFields)
+                    });
+
+                    // Virtual OneOf for proto3 optional field
+                    Object.defineProperty(Audio.prototype, "_mimetype", {
+                        get: $util.oneOfGetter($oneOfFields = ["mimetype"]),
+                        set: $util.oneOfSetter($oneOfFields)
+                    });
+
+                    // Virtual OneOf for proto3 optional field
+                    Object.defineProperty(Audio.prototype, "_waveform", {
+                        get: $util.oneOfGetter($oneOfFields = ["waveform"]),
+                        set: $util.oneOfSetter($oneOfFields)
+                    });
+
+                    /**
+                     * Creates a new Audio instance using the specified properties.
+                     * @function create
+                     * @memberof E2E.Message.StickerPackMessage.Sticker.Audio
+                     * @static
+                     * @param {E2E.Message.StickerPackMessage.Sticker.IAudio=} [properties] Properties to set
+                     * @returns {E2E.Message.StickerPackMessage.Sticker.Audio} Audio instance
+                     */
+                    Audio.create = function create(properties) {
+                        return new Audio(properties);
+                    };
+
+                    /**
+                     * Encodes the specified Audio message. Does not implicitly {@link E2E.Message.StickerPackMessage.Sticker.Audio.verify|verify} messages.
+                     * @function encode
+                     * @memberof E2E.Message.StickerPackMessage.Sticker.Audio
+                     * @static
+                     * @param {E2E.Message.StickerPackMessage.Sticker.IAudio} message Audio message or plain object to encode
+                     * @param {$protobuf.Writer} [writer] Writer to encode to
+                     * @returns {$protobuf.Writer} Writer
+                     */
+                    Audio.encode = function encode(message, writer) {
+                        if (!writer)
+                            writer = $Writer.create();
+                        if (message.fileName != null && Object.hasOwnProperty.call(message, "fileName"))
+                            writer.uint32(/* id 1, wireType 2 =*/10).string(message.fileName);
+                        if (message.fileSha256 != null && Object.hasOwnProperty.call(message, "fileSha256"))
+                            writer.uint32(/* id 2, wireType 2 =*/18).bytes(message.fileSha256);
+                        if (message.mimetype != null && Object.hasOwnProperty.call(message, "mimetype"))
+                            writer.uint32(/* id 3, wireType 2 =*/26).string(message.mimetype);
+                        if (message.waveform != null && Object.hasOwnProperty.call(message, "waveform"))
+                            writer.uint32(/* id 4, wireType 2 =*/34).bytes(message.waveform);
+                        return writer;
+                    };
+
+                    /**
+                     * Encodes the specified Audio message, length delimited. Does not implicitly {@link E2E.Message.StickerPackMessage.Sticker.Audio.verify|verify} messages.
+                     * @function encodeDelimited
+                     * @memberof E2E.Message.StickerPackMessage.Sticker.Audio
+                     * @static
+                     * @param {E2E.Message.StickerPackMessage.Sticker.IAudio} message Audio message or plain object to encode
+                     * @param {$protobuf.Writer} [writer] Writer to encode to
+                     * @returns {$protobuf.Writer} Writer
+                     */
+                    Audio.encodeDelimited = function encodeDelimited(message, writer) {
+                        return this.encode(message, writer).ldelim();
+                    };
+
+                    /**
+                     * Decodes an Audio message from the specified reader or buffer.
+                     * @function decode
+                     * @memberof E2E.Message.StickerPackMessage.Sticker.Audio
+                     * @static
+                     * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                     * @param {number} [length] Message length if known beforehand
+                     * @returns {E2E.Message.StickerPackMessage.Sticker.Audio} Audio
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    Audio.decode = function decode(reader, length, error) {
+                        if (!(reader instanceof $Reader))
+                            reader = $Reader.create(reader);
+                        var end = length === undefined ? reader.len : reader.pos + length, message = new $root.E2E.Message.StickerPackMessage.Sticker.Audio();
+                        while (reader.pos < end) {
+                            var tag = reader.uint32();
+                            if (tag === error)
+                                break;
+                            switch (tag >>> 3) {
+                            case 1: {
+                                    message.fileName = reader.string();
+                                    break;
+                                }
+                            case 2: {
+                                    message.fileSha256 = reader.bytes();
+                                    break;
+                                }
+                            case 3: {
+                                    message.mimetype = reader.string();
+                                    break;
+                                }
+                            case 4: {
+                                    message.waveform = reader.bytes();
+                                    break;
+                                }
+                            default:
+                                reader.skipType(tag & 7);
+                                break;
+                            }
+                        }
+                        return message;
+                    };
+
+                    /**
+                     * Decodes an Audio message from the specified reader or buffer, length delimited.
+                     * @function decodeDelimited
+                     * @memberof E2E.Message.StickerPackMessage.Sticker.Audio
+                     * @static
+                     * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                     * @returns {E2E.Message.StickerPackMessage.Sticker.Audio} Audio
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    Audio.decodeDelimited = function decodeDelimited(reader) {
+                        if (!(reader instanceof $Reader))
+                            reader = new $Reader(reader);
+                        return this.decode(reader, reader.uint32());
+                    };
+
+                    /**
+                     * Verifies an Audio message.
+                     * @function verify
+                     * @memberof E2E.Message.StickerPackMessage.Sticker.Audio
+                     * @static
+                     * @param {Object.<string,*>} message Plain object to verify
+                     * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                     */
+                    Audio.verify = function verify(message) {
+                        if (typeof message !== "object" || message === null)
+                            return "object expected";
+                        var properties = {};
+                        if (message.fileName != null && message.hasOwnProperty("fileName")) {
+                            properties._fileName = 1;
+                            if (!$util.isString(message.fileName))
+                                return "fileName: string expected";
+                        }
+                        if (message.fileSha256 != null && message.hasOwnProperty("fileSha256")) {
+                            properties._fileSha256 = 1;
+                            if (!(message.fileSha256 && typeof message.fileSha256.length === "number" || $util.isString(message.fileSha256)))
+                                return "fileSha256: buffer expected";
+                        }
+                        if (message.mimetype != null && message.hasOwnProperty("mimetype")) {
+                            properties._mimetype = 1;
+                            if (!$util.isString(message.mimetype))
+                                return "mimetype: string expected";
+                        }
+                        if (message.waveform != null && message.hasOwnProperty("waveform")) {
+                            properties._waveform = 1;
+                            if (!(message.waveform && typeof message.waveform.length === "number" || $util.isString(message.waveform)))
+                                return "waveform: buffer expected";
+                        }
+                        return null;
+                    };
+
+                    /**
+                     * Creates an Audio message from a plain object. Also converts values to their respective internal types.
+                     * @function fromObject
+                     * @memberof E2E.Message.StickerPackMessage.Sticker.Audio
+                     * @static
+                     * @param {Object.<string,*>} object Plain object
+                     * @returns {E2E.Message.StickerPackMessage.Sticker.Audio} Audio
+                     */
+                    Audio.fromObject = function fromObject(object) {
+                        if (object instanceof $root.E2E.Message.StickerPackMessage.Sticker.Audio)
+                            return object;
+                        var message = new $root.E2E.Message.StickerPackMessage.Sticker.Audio();
+                        if (object.fileName != null)
+                            message.fileName = String(object.fileName);
+                        if (object.fileSha256 != null)
+                            if (typeof object.fileSha256 === "string")
+                                $util.base64.decode(object.fileSha256, message.fileSha256 = $util.newBuffer($util.base64.length(object.fileSha256)), 0);
+                            else if (object.fileSha256.length >= 0)
+                                message.fileSha256 = object.fileSha256;
+                        if (object.mimetype != null)
+                            message.mimetype = String(object.mimetype);
+                        if (object.waveform != null)
+                            if (typeof object.waveform === "string")
+                                $util.base64.decode(object.waveform, message.waveform = $util.newBuffer($util.base64.length(object.waveform)), 0);
+                            else if (object.waveform.length >= 0)
+                                message.waveform = object.waveform;
+                        return message;
+                    };
+
+                    /**
+                     * Creates a plain object from an Audio message. Also converts values to other types if specified.
+                     * @function toObject
+                     * @memberof E2E.Message.StickerPackMessage.Sticker.Audio
+                     * @static
+                     * @param {E2E.Message.StickerPackMessage.Sticker.Audio} message Audio
+                     * @param {$protobuf.IConversionOptions} [options] Conversion options
+                     * @returns {Object.<string,*>} Plain object
+                     */
+                    Audio.toObject = function toObject(message, options) {
+                        if (!options)
+                            options = {};
+                        var object = {};
+                        if (message.fileName != null && message.hasOwnProperty("fileName")) {
+                            object.fileName = message.fileName;
+                            if (options.oneofs)
+                                object._fileName = "fileName";
+                        }
+                        if (message.fileSha256 != null && message.hasOwnProperty("fileSha256")) {
+                            object.fileSha256 = options.bytes === String ? $util.base64.encode(message.fileSha256, 0, message.fileSha256.length) : options.bytes === Array ? Array.prototype.slice.call(message.fileSha256) : message.fileSha256;
+                            if (options.oneofs)
+                                object._fileSha256 = "fileSha256";
+                        }
+                        if (message.mimetype != null && message.hasOwnProperty("mimetype")) {
+                            object.mimetype = message.mimetype;
+                            if (options.oneofs)
+                                object._mimetype = "mimetype";
+                        }
+                        if (message.waveform != null && message.hasOwnProperty("waveform")) {
+                            object.waveform = options.bytes === String ? $util.base64.encode(message.waveform, 0, message.waveform.length) : options.bytes === Array ? Array.prototype.slice.call(message.waveform) : message.waveform;
+                            if (options.oneofs)
+                                object._waveform = "waveform";
+                        }
+                        return object;
+                    };
+
+                    /**
+                     * Converts this Audio to JSON.
+                     * @function toJSON
+                     * @memberof E2E.Message.StickerPackMessage.Sticker.Audio
+                     * @instance
+                     * @returns {Object.<string,*>} JSON object
+                     */
+                    Audio.prototype.toJSON = function toJSON() {
+                        return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                    };
+
+                    /**
+                     * Gets the default type url for Audio
+                     * @function getTypeUrl
+                     * @memberof E2E.Message.StickerPackMessage.Sticker.Audio
+                     * @static
+                     * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+                     * @returns {string} The default type url
+                     */
+                    Audio.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                        if (typeUrlPrefix === undefined) {
+                            typeUrlPrefix = "type.googleapis.com";
+                        }
+                        return typeUrlPrefix + "/E2E.Message.StickerPackMessage.Sticker.Audio";
+                    };
+
+                    return Audio;
+                })();
 
                 return Sticker;
             })();
@@ -104873,8 +106556,8 @@ $root.E2E = (function() {
              * @memberof E2E.Message
              * @interface IVpcRequestMessage
              * @property {number|null} [payloadSchemaVersion] VpcRequestMessage payloadSchemaVersion
-             * @property {string|null} [requestId] VpcRequestMessage requestId
              * @property {E2E.Message.VpcRequestMessage.ScopeHint|null} [scopeHint] VpcRequestMessage scopeHint
+             * @property {Uint8Array|null} [token] VpcRequestMessage token
              */
 
             /**
@@ -104901,20 +106584,20 @@ $root.E2E = (function() {
             VpcRequestMessage.prototype.payloadSchemaVersion = null;
 
             /**
-             * VpcRequestMessage requestId.
-             * @member {string|null|undefined} requestId
-             * @memberof E2E.Message.VpcRequestMessage
-             * @instance
-             */
-            VpcRequestMessage.prototype.requestId = null;
-
-            /**
              * VpcRequestMessage scopeHint.
              * @member {E2E.Message.VpcRequestMessage.ScopeHint|null|undefined} scopeHint
              * @memberof E2E.Message.VpcRequestMessage
              * @instance
              */
             VpcRequestMessage.prototype.scopeHint = null;
+
+            /**
+             * VpcRequestMessage token.
+             * @member {Uint8Array|null|undefined} token
+             * @memberof E2E.Message.VpcRequestMessage
+             * @instance
+             */
+            VpcRequestMessage.prototype.token = null;
 
             // OneOf field names bound to virtual getters and setters
             var $oneOfFields;
@@ -104926,14 +106609,14 @@ $root.E2E = (function() {
             });
 
             // Virtual OneOf for proto3 optional field
-            Object.defineProperty(VpcRequestMessage.prototype, "_requestId", {
-                get: $util.oneOfGetter($oneOfFields = ["requestId"]),
+            Object.defineProperty(VpcRequestMessage.prototype, "_scopeHint", {
+                get: $util.oneOfGetter($oneOfFields = ["scopeHint"]),
                 set: $util.oneOfSetter($oneOfFields)
             });
 
             // Virtual OneOf for proto3 optional field
-            Object.defineProperty(VpcRequestMessage.prototype, "_scopeHint", {
-                get: $util.oneOfGetter($oneOfFields = ["scopeHint"]),
+            Object.defineProperty(VpcRequestMessage.prototype, "_token", {
+                get: $util.oneOfGetter($oneOfFields = ["token"]),
                 set: $util.oneOfSetter($oneOfFields)
             });
 
@@ -104963,10 +106646,10 @@ $root.E2E = (function() {
                     writer = $Writer.create();
                 if (message.payloadSchemaVersion != null && Object.hasOwnProperty.call(message, "payloadSchemaVersion"))
                     writer.uint32(/* id 1, wireType 0 =*/8).uint32(message.payloadSchemaVersion);
-                if (message.requestId != null && Object.hasOwnProperty.call(message, "requestId"))
-                    writer.uint32(/* id 2, wireType 2 =*/18).string(message.requestId);
                 if (message.scopeHint != null && Object.hasOwnProperty.call(message, "scopeHint"))
                     writer.uint32(/* id 3, wireType 0 =*/24).int32(message.scopeHint);
+                if (message.token != null && Object.hasOwnProperty.call(message, "token"))
+                    writer.uint32(/* id 4, wireType 2 =*/34).bytes(message.token);
                 return writer;
             };
 
@@ -105007,12 +106690,12 @@ $root.E2E = (function() {
                             message.payloadSchemaVersion = reader.uint32();
                             break;
                         }
-                    case 2: {
-                            message.requestId = reader.string();
-                            break;
-                        }
                     case 3: {
                             message.scopeHint = reader.int32();
+                            break;
+                        }
+                    case 4: {
+                            message.token = reader.bytes();
                             break;
                         }
                     default:
@@ -105056,11 +106739,6 @@ $root.E2E = (function() {
                     if (!$util.isInteger(message.payloadSchemaVersion))
                         return "payloadSchemaVersion: integer expected";
                 }
-                if (message.requestId != null && message.hasOwnProperty("requestId")) {
-                    properties._requestId = 1;
-                    if (!$util.isString(message.requestId))
-                        return "requestId: string expected";
-                }
                 if (message.scopeHint != null && message.hasOwnProperty("scopeHint")) {
                     properties._scopeHint = 1;
                     switch (message.scopeHint) {
@@ -105074,6 +106752,11 @@ $root.E2E = (function() {
                     case 5:
                         break;
                     }
+                }
+                if (message.token != null && message.hasOwnProperty("token")) {
+                    properties._token = 1;
+                    if (!(message.token && typeof message.token.length === "number" || $util.isString(message.token)))
+                        return "token: buffer expected";
                 }
                 return null;
             };
@@ -105092,8 +106775,6 @@ $root.E2E = (function() {
                 var message = new $root.E2E.Message.VpcRequestMessage();
                 if (object.payloadSchemaVersion != null)
                     message.payloadSchemaVersion = object.payloadSchemaVersion >>> 0;
-                if (object.requestId != null)
-                    message.requestId = String(object.requestId);
                 switch (object.scopeHint) {
                 default:
                     if (typeof object.scopeHint === "number") {
@@ -105126,6 +106807,11 @@ $root.E2E = (function() {
                     message.scopeHint = 5;
                     break;
                 }
+                if (object.token != null)
+                    if (typeof object.token === "string")
+                        $util.base64.decode(object.token, message.token = $util.newBuffer($util.base64.length(object.token)), 0);
+                    else if (object.token.length >= 0)
+                        message.token = object.token;
                 return message;
             };
 
@@ -105147,15 +106833,15 @@ $root.E2E = (function() {
                     if (options.oneofs)
                         object._payloadSchemaVersion = "payloadSchemaVersion";
                 }
-                if (message.requestId != null && message.hasOwnProperty("requestId")) {
-                    object.requestId = message.requestId;
-                    if (options.oneofs)
-                        object._requestId = "requestId";
-                }
                 if (message.scopeHint != null && message.hasOwnProperty("scopeHint")) {
                     object.scopeHint = options.enums === String ? $root.E2E.Message.VpcRequestMessage.ScopeHint[message.scopeHint] === undefined ? message.scopeHint : $root.E2E.Message.VpcRequestMessage.ScopeHint[message.scopeHint] : message.scopeHint;
                     if (options.oneofs)
                         object._scopeHint = "scopeHint";
+                }
+                if (message.token != null && message.hasOwnProperty("token")) {
+                    object.token = options.bytes === String ? $util.base64.encode(message.token, 0, message.token.length) : options.bytes === Array ? Array.prototype.slice.call(message.token) : message.token;
+                    if (options.oneofs)
+                        object._token = "token";
                 }
                 return object;
             };
@@ -115440,6 +117126,7 @@ $root.AICommon = (function() {
          * @memberof AICommon
          * @interface IAIRichResponseUnifiedResponse
          * @property {Uint8Array|null} [data] AIRichResponseUnifiedResponse data
+         * @property {Uint8Array|null} [gzipData] AIRichResponseUnifiedResponse gzipData
          */
 
         /**
@@ -115465,12 +117152,26 @@ $root.AICommon = (function() {
          */
         AIRichResponseUnifiedResponse.prototype.data = null;
 
+        /**
+         * AIRichResponseUnifiedResponse gzipData.
+         * @member {Uint8Array|null|undefined} gzipData
+         * @memberof AICommon.AIRichResponseUnifiedResponse
+         * @instance
+         */
+        AIRichResponseUnifiedResponse.prototype.gzipData = null;
+
         // OneOf field names bound to virtual getters and setters
         var $oneOfFields;
 
         // Virtual OneOf for proto3 optional field
         Object.defineProperty(AIRichResponseUnifiedResponse.prototype, "_data", {
             get: $util.oneOfGetter($oneOfFields = ["data"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(AIRichResponseUnifiedResponse.prototype, "_gzipData", {
+            get: $util.oneOfGetter($oneOfFields = ["gzipData"]),
             set: $util.oneOfSetter($oneOfFields)
         });
 
@@ -115500,6 +117201,8 @@ $root.AICommon = (function() {
                 writer = $Writer.create();
             if (message.data != null && Object.hasOwnProperty.call(message, "data"))
                 writer.uint32(/* id 1, wireType 2 =*/10).bytes(message.data);
+            if (message.gzipData != null && Object.hasOwnProperty.call(message, "gzipData"))
+                writer.uint32(/* id 2, wireType 2 =*/18).bytes(message.gzipData);
             return writer;
         };
 
@@ -115538,6 +117241,10 @@ $root.AICommon = (function() {
                 switch (tag >>> 3) {
                 case 1: {
                         message.data = reader.bytes();
+                        break;
+                    }
+                case 2: {
+                        message.gzipData = reader.bytes();
                         break;
                     }
                 default:
@@ -115581,6 +117288,11 @@ $root.AICommon = (function() {
                 if (!(message.data && typeof message.data.length === "number" || $util.isString(message.data)))
                     return "data: buffer expected";
             }
+            if (message.gzipData != null && message.hasOwnProperty("gzipData")) {
+                properties._gzipData = 1;
+                if (!(message.gzipData && typeof message.gzipData.length === "number" || $util.isString(message.gzipData)))
+                    return "gzipData: buffer expected";
+            }
             return null;
         };
 
@@ -115601,6 +117313,11 @@ $root.AICommon = (function() {
                     $util.base64.decode(object.data, message.data = $util.newBuffer($util.base64.length(object.data)), 0);
                 else if (object.data.length >= 0)
                     message.data = object.data;
+            if (object.gzipData != null)
+                if (typeof object.gzipData === "string")
+                    $util.base64.decode(object.gzipData, message.gzipData = $util.newBuffer($util.base64.length(object.gzipData)), 0);
+                else if (object.gzipData.length >= 0)
+                    message.gzipData = object.gzipData;
             return message;
         };
 
@@ -115621,6 +117338,11 @@ $root.AICommon = (function() {
                 object.data = options.bytes === String ? $util.base64.encode(message.data, 0, message.data.length) : options.bytes === Array ? Array.prototype.slice.call(message.data) : message.data;
                 if (options.oneofs)
                     object._data = "data";
+            }
+            if (message.gzipData != null && message.hasOwnProperty("gzipData")) {
+                object.gzipData = options.bytes === String ? $util.base64.encode(message.gzipData, 0, message.gzipData.length) : options.bytes === Array ? Array.prototype.slice.call(message.gzipData) : message.gzipData;
+                if (options.oneofs)
+                    object._gzipData = "gzipData";
             }
             return object;
         };
@@ -130843,6 +132565,13 @@ $root.AICommon = (function() {
                     case 87:
                     case 88:
                     case 89:
+                    case 90:
+                    case 91:
+                    case 92:
+                    case 93:
+                    case 94:
+                    case 95:
+                    case 96:
                         break;
                     }
             }
@@ -131232,6 +132961,34 @@ $root.AICommon = (function() {
                     case 89:
                         message.capabilities[i] = 89;
                         break;
+                    case "AI_MUSE_JARVIS_ENVELOPE_GZIP_ENABLED":
+                    case 90:
+                        message.capabilities[i] = 90;
+                        break;
+                    case "AI_RICH_RESPONSE_INLINE_MEDIA_LIGHTBOX_ENABLED":
+                    case 91:
+                        message.capabilities[i] = 91;
+                        break;
+                    case "HATCH_DEVICE_NODE_HOST":
+                    case 92:
+                        message.capabilities[i] = 92;
+                        break;
+                    case "AI_MUSE_JARVIS_PAYLOAD_GZIP_ENABLED":
+                    case 93:
+                        message.capabilities[i] = 93;
+                        break;
+                    case "AI_RICH_RESPONSE_A2UI_CARDS_ENABLED":
+                    case 94:
+                        message.capabilities[i] = 94;
+                        break;
+                    case "AI_RICH_RESPONSE_READ_ALOUD_LENGTH_APPROXIMATION_ENABLED":
+                    case 95:
+                        message.capabilities[i] = 95;
+                        break;
+                    case "AI_RICH_RESPONSE_READ_ALOUD_ACTION_TRAY_ENABLED":
+                    case 96:
+                        message.capabilities[i] = 96;
+                        break;
                     }
             }
             return message;
@@ -131380,6 +133137,13 @@ $root.AICommon = (function() {
          * @property {number} AI_RICH_RESPONSE_READ_ALOUD_ENABLED=87 AI_RICH_RESPONSE_READ_ALOUD_ENABLED value
          * @property {number} AI_RICH_RESPONSE_ITEM_LISTS_ENABLED=88 AI_RICH_RESPONSE_ITEM_LISTS_ENABLED value
          * @property {number} RICH_RESPONSE_SIDE_BY_SIDE_BUFFER_BOTH=89 RICH_RESPONSE_SIDE_BY_SIDE_BUFFER_BOTH value
+         * @property {number} AI_MUSE_JARVIS_ENVELOPE_GZIP_ENABLED=90 AI_MUSE_JARVIS_ENVELOPE_GZIP_ENABLED value
+         * @property {number} AI_RICH_RESPONSE_INLINE_MEDIA_LIGHTBOX_ENABLED=91 AI_RICH_RESPONSE_INLINE_MEDIA_LIGHTBOX_ENABLED value
+         * @property {number} HATCH_DEVICE_NODE_HOST=92 HATCH_DEVICE_NODE_HOST value
+         * @property {number} AI_MUSE_JARVIS_PAYLOAD_GZIP_ENABLED=93 AI_MUSE_JARVIS_PAYLOAD_GZIP_ENABLED value
+         * @property {number} AI_RICH_RESPONSE_A2UI_CARDS_ENABLED=94 AI_RICH_RESPONSE_A2UI_CARDS_ENABLED value
+         * @property {number} AI_RICH_RESPONSE_READ_ALOUD_LENGTH_APPROXIMATION_ENABLED=95 AI_RICH_RESPONSE_READ_ALOUD_LENGTH_APPROXIMATION_ENABLED value
+         * @property {number} AI_RICH_RESPONSE_READ_ALOUD_ACTION_TRAY_ENABLED=96 AI_RICH_RESPONSE_READ_ALOUD_ACTION_TRAY_ENABLED value
          */
         BotCapabilityMetadata.BotCapabilityType = (function() {
             var valuesById = {}, values = Object.create(valuesById);
@@ -131473,6 +133237,13 @@ $root.AICommon = (function() {
             values[valuesById[87] = "AI_RICH_RESPONSE_READ_ALOUD_ENABLED"] = 87;
             values[valuesById[88] = "AI_RICH_RESPONSE_ITEM_LISTS_ENABLED"] = 88;
             values[valuesById[89] = "RICH_RESPONSE_SIDE_BY_SIDE_BUFFER_BOTH"] = 89;
+            values[valuesById[90] = "AI_MUSE_JARVIS_ENVELOPE_GZIP_ENABLED"] = 90;
+            values[valuesById[91] = "AI_RICH_RESPONSE_INLINE_MEDIA_LIGHTBOX_ENABLED"] = 91;
+            values[valuesById[92] = "HATCH_DEVICE_NODE_HOST"] = 92;
+            values[valuesById[93] = "AI_MUSE_JARVIS_PAYLOAD_GZIP_ENABLED"] = 93;
+            values[valuesById[94] = "AI_RICH_RESPONSE_A2UI_CARDS_ENABLED"] = 94;
+            values[valuesById[95] = "AI_RICH_RESPONSE_READ_ALOUD_LENGTH_APPROXIMATION_ENABLED"] = 95;
+            values[valuesById[96] = "AI_RICH_RESPONSE_READ_ALOUD_ACTION_TRAY_ENABLED"] = 96;
             return values;
         })();
 
@@ -149492,6 +151263,7 @@ $root.CompanionReg = (function() {
          * @property {boolean|null} [isBotJidDbMigrated] ClientPairingProps isBotJidDbMigrated
          * @property {Uint8Array|null} [companionAddPeerPayload] ClientPairingProps companionAddPeerPayload
          * @property {boolean|null} [isCompanionRegistrationFgsEnabled] ClientPairingProps isCompanionRegistrationFgsEnabled
+         * @property {boolean|null} [isCompanionPairingProgressUiEnabled] ClientPairingProps isCompanionPairingProgressUiEnabled
          */
 
         /**
@@ -149573,6 +151345,14 @@ $root.CompanionReg = (function() {
          */
         ClientPairingProps.prototype.isCompanionRegistrationFgsEnabled = null;
 
+        /**
+         * ClientPairingProps isCompanionPairingProgressUiEnabled.
+         * @member {boolean|null|undefined} isCompanionPairingProgressUiEnabled
+         * @memberof CompanionReg.ClientPairingProps
+         * @instance
+         */
+        ClientPairingProps.prototype.isCompanionPairingProgressUiEnabled = null;
+
         // OneOf field names bound to virtual getters and setters
         var $oneOfFields;
 
@@ -149624,6 +151404,12 @@ $root.CompanionReg = (function() {
             set: $util.oneOfSetter($oneOfFields)
         });
 
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(ClientPairingProps.prototype, "_isCompanionPairingProgressUiEnabled", {
+            get: $util.oneOfGetter($oneOfFields = ["isCompanionPairingProgressUiEnabled"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
         /**
          * Creates a new ClientPairingProps instance using the specified properties.
          * @function create
@@ -149664,6 +151450,8 @@ $root.CompanionReg = (function() {
                 writer.uint32(/* id 7, wireType 2 =*/58).bytes(message.companionAddPeerPayload);
             if (message.isCompanionRegistrationFgsEnabled != null && Object.hasOwnProperty.call(message, "isCompanionRegistrationFgsEnabled"))
                 writer.uint32(/* id 8, wireType 0 =*/64).bool(message.isCompanionRegistrationFgsEnabled);
+            if (message.isCompanionPairingProgressUiEnabled != null && Object.hasOwnProperty.call(message, "isCompanionPairingProgressUiEnabled"))
+                writer.uint32(/* id 10, wireType 0 =*/80).bool(message.isCompanionPairingProgressUiEnabled);
             return writer;
         };
 
@@ -149730,6 +151518,10 @@ $root.CompanionReg = (function() {
                     }
                 case 8: {
                         message.isCompanionRegistrationFgsEnabled = reader.bool();
+                        break;
+                    }
+                case 10: {
+                        message.isCompanionPairingProgressUiEnabled = reader.bool();
                         break;
                     }
                 default:
@@ -149808,6 +151600,11 @@ $root.CompanionReg = (function() {
                 if (typeof message.isCompanionRegistrationFgsEnabled !== "boolean")
                     return "isCompanionRegistrationFgsEnabled: boolean expected";
             }
+            if (message.isCompanionPairingProgressUiEnabled != null && message.hasOwnProperty("isCompanionPairingProgressUiEnabled")) {
+                properties._isCompanionPairingProgressUiEnabled = 1;
+                if (typeof message.isCompanionPairingProgressUiEnabled !== "boolean")
+                    return "isCompanionPairingProgressUiEnabled: boolean expected";
+            }
             return null;
         };
 
@@ -149845,6 +151642,8 @@ $root.CompanionReg = (function() {
                     message.companionAddPeerPayload = object.companionAddPeerPayload;
             if (object.isCompanionRegistrationFgsEnabled != null)
                 message.isCompanionRegistrationFgsEnabled = Boolean(object.isCompanionRegistrationFgsEnabled);
+            if (object.isCompanionPairingProgressUiEnabled != null)
+                message.isCompanionPairingProgressUiEnabled = Boolean(object.isCompanionPairingProgressUiEnabled);
             return message;
         };
 
@@ -149900,6 +151699,11 @@ $root.CompanionReg = (function() {
                 object.isCompanionRegistrationFgsEnabled = message.isCompanionRegistrationFgsEnabled;
                 if (options.oneofs)
                     object._isCompanionRegistrationFgsEnabled = "isCompanionRegistrationFgsEnabled";
+            }
+            if (message.isCompanionPairingProgressUiEnabled != null && message.hasOwnProperty("isCompanionPairingProgressUiEnabled")) {
+                object.isCompanionPairingProgressUiEnabled = message.isCompanionPairingProgressUiEnabled;
+                if (options.oneofs)
+                    object._isCompanionPairingProgressUiEnabled = "isCompanionPairingProgressUiEnabled";
             }
             return object;
         };
@@ -152611,6 +154415,7 @@ $root.CompanionReg = (function() {
              * @property {boolean|null} [supportNewsletter] HistorySyncConfig supportNewsletter
              * @property {boolean|null} [supportUniversalReachChat] HistorySyncConfig supportUniversalReachChat
              * @property {boolean|null} [supportOmittedConversationMetadata] HistorySyncConfig supportOmittedConversationMetadata
+             * @property {boolean|null} [supportDraftSync] HistorySyncConfig supportDraftSync
              */
 
             /**
@@ -152845,6 +154650,14 @@ $root.CompanionReg = (function() {
              */
             HistorySyncConfig.prototype.supportOmittedConversationMetadata = null;
 
+            /**
+             * HistorySyncConfig supportDraftSync.
+             * @member {boolean|null|undefined} supportDraftSync
+             * @memberof CompanionReg.DeviceProps.HistorySyncConfig
+             * @instance
+             */
+            HistorySyncConfig.prototype.supportDraftSync = null;
+
             // OneOf field names bound to virtual getters and setters
             var $oneOfFields;
 
@@ -153004,6 +154817,12 @@ $root.CompanionReg = (function() {
                 set: $util.oneOfSetter($oneOfFields)
             });
 
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(HistorySyncConfig.prototype, "_supportDraftSync", {
+                get: $util.oneOfGetter($oneOfFields = ["supportDraftSync"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
             /**
              * Creates a new HistorySyncConfig instance using the specified properties.
              * @function create
@@ -153083,6 +154902,8 @@ $root.CompanionReg = (function() {
                     writer.uint32(/* id 26, wireType 0 =*/208).bool(message.supportUniversalReachChat);
                 if (message.supportOmittedConversationMetadata != null && Object.hasOwnProperty.call(message, "supportOmittedConversationMetadata"))
                     writer.uint32(/* id 28, wireType 0 =*/224).bool(message.supportOmittedConversationMetadata);
+                if (message.supportDraftSync != null && Object.hasOwnProperty.call(message, "supportDraftSync"))
+                    writer.uint32(/* id 29, wireType 0 =*/232).bool(message.supportDraftSync);
                 return writer;
             };
 
@@ -153227,6 +155048,10 @@ $root.CompanionReg = (function() {
                         }
                     case 28: {
                             message.supportOmittedConversationMetadata = reader.bool();
+                            break;
+                        }
+                    case 29: {
+                            message.supportDraftSync = reader.bool();
                             break;
                         }
                     default:
@@ -153402,6 +155227,11 @@ $root.CompanionReg = (function() {
                     if (typeof message.supportOmittedConversationMetadata !== "boolean")
                         return "supportOmittedConversationMetadata: boolean expected";
                 }
+                if (message.supportDraftSync != null && message.hasOwnProperty("supportDraftSync")) {
+                    properties._supportDraftSync = 1;
+                    if (typeof message.supportDraftSync !== "boolean")
+                        return "supportDraftSync: boolean expected";
+                }
                 return null;
             };
 
@@ -153476,6 +155306,8 @@ $root.CompanionReg = (function() {
                     message.supportUniversalReachChat = Boolean(object.supportUniversalReachChat);
                 if (object.supportOmittedConversationMetadata != null)
                     message.supportOmittedConversationMetadata = Boolean(object.supportOmittedConversationMetadata);
+                if (object.supportDraftSync != null)
+                    message.supportDraftSync = Boolean(object.supportDraftSync);
                 return message;
             };
 
@@ -153629,6 +155461,11 @@ $root.CompanionReg = (function() {
                     if (options.oneofs)
                         object._supportOmittedConversationMetadata = "supportOmittedConversationMetadata";
                 }
+                if (message.supportDraftSync != null && message.hasOwnProperty("supportDraftSync")) {
+                    object.supportDraftSync = message.supportDraftSync;
+                    if (options.oneofs)
+                        object._supportDraftSync = "supportDraftSync";
+                }
                 return object;
             };
 
@@ -153755,6 +155592,7 @@ $root.MmsRetry = (function() {
          * @memberof MmsRetry
          * @interface IServerErrorReceipt
          * @property {string|null} [stanzaId] ServerErrorReceipt stanzaId
+         * @property {boolean|null} [keepMediaKey] ServerErrorReceipt keepMediaKey
          */
 
         /**
@@ -153780,12 +155618,26 @@ $root.MmsRetry = (function() {
          */
         ServerErrorReceipt.prototype.stanzaId = null;
 
+        /**
+         * ServerErrorReceipt keepMediaKey.
+         * @member {boolean|null|undefined} keepMediaKey
+         * @memberof MmsRetry.ServerErrorReceipt
+         * @instance
+         */
+        ServerErrorReceipt.prototype.keepMediaKey = null;
+
         // OneOf field names bound to virtual getters and setters
         var $oneOfFields;
 
         // Virtual OneOf for proto3 optional field
         Object.defineProperty(ServerErrorReceipt.prototype, "_stanzaId", {
             get: $util.oneOfGetter($oneOfFields = ["stanzaId"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(ServerErrorReceipt.prototype, "_keepMediaKey", {
+            get: $util.oneOfGetter($oneOfFields = ["keepMediaKey"]),
             set: $util.oneOfSetter($oneOfFields)
         });
 
@@ -153815,6 +155667,8 @@ $root.MmsRetry = (function() {
                 writer = $Writer.create();
             if (message.stanzaId != null && Object.hasOwnProperty.call(message, "stanzaId"))
                 writer.uint32(/* id 1, wireType 2 =*/10).string(message.stanzaId);
+            if (message.keepMediaKey != null && Object.hasOwnProperty.call(message, "keepMediaKey"))
+                writer.uint32(/* id 2, wireType 0 =*/16).bool(message.keepMediaKey);
             return writer;
         };
 
@@ -153853,6 +155707,10 @@ $root.MmsRetry = (function() {
                 switch (tag >>> 3) {
                 case 1: {
                         message.stanzaId = reader.string();
+                        break;
+                    }
+                case 2: {
+                        message.keepMediaKey = reader.bool();
                         break;
                     }
                 default:
@@ -153896,6 +155754,11 @@ $root.MmsRetry = (function() {
                 if (!$util.isString(message.stanzaId))
                     return "stanzaId: string expected";
             }
+            if (message.keepMediaKey != null && message.hasOwnProperty("keepMediaKey")) {
+                properties._keepMediaKey = 1;
+                if (typeof message.keepMediaKey !== "boolean")
+                    return "keepMediaKey: boolean expected";
+            }
             return null;
         };
 
@@ -153913,6 +155776,8 @@ $root.MmsRetry = (function() {
             var message = new $root.MmsRetry.ServerErrorReceipt();
             if (object.stanzaId != null)
                 message.stanzaId = String(object.stanzaId);
+            if (object.keepMediaKey != null)
+                message.keepMediaKey = Boolean(object.keepMediaKey);
             return message;
         };
 
@@ -153933,6 +155798,11 @@ $root.MmsRetry = (function() {
                 object.stanzaId = message.stanzaId;
                 if (options.oneofs)
                     object._stanzaId = "stanzaId";
+            }
+            if (message.keepMediaKey != null && message.hasOwnProperty("keepMediaKey")) {
+                object.keepMediaKey = message.keepMediaKey;
+                if (options.oneofs)
+                    object._keepMediaKey = "keepMediaKey";
             }
             return object;
         };

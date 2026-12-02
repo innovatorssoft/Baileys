@@ -32,6 +32,7 @@ $root.CompanionReg = (function() {
          * @property {boolean|null} [isBotJidDbMigrated] ClientPairingProps isBotJidDbMigrated
          * @property {Uint8Array|null} [companionAddPeerPayload] ClientPairingProps companionAddPeerPayload
          * @property {boolean|null} [isCompanionRegistrationFgsEnabled] ClientPairingProps isCompanionRegistrationFgsEnabled
+         * @property {boolean|null} [isCompanionPairingProgressUiEnabled] ClientPairingProps isCompanionPairingProgressUiEnabled
          */
 
         /**
@@ -113,6 +114,14 @@ $root.CompanionReg = (function() {
          */
         ClientPairingProps.prototype.isCompanionRegistrationFgsEnabled = null;
 
+        /**
+         * ClientPairingProps isCompanionPairingProgressUiEnabled.
+         * @member {boolean|null|undefined} isCompanionPairingProgressUiEnabled
+         * @memberof CompanionReg.ClientPairingProps
+         * @instance
+         */
+        ClientPairingProps.prototype.isCompanionPairingProgressUiEnabled = null;
+
         // OneOf field names bound to virtual getters and setters
         var $oneOfFields;
 
@@ -164,6 +173,12 @@ $root.CompanionReg = (function() {
             set: $util.oneOfSetter($oneOfFields)
         });
 
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(ClientPairingProps.prototype, "_isCompanionPairingProgressUiEnabled", {
+            get: $util.oneOfGetter($oneOfFields = ["isCompanionPairingProgressUiEnabled"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
         /**
          * Creates a new ClientPairingProps instance using the specified properties.
          * @function create
@@ -204,6 +219,8 @@ $root.CompanionReg = (function() {
                 writer.uint32(/* id 7, wireType 2 =*/58).bytes(message.companionAddPeerPayload);
             if (message.isCompanionRegistrationFgsEnabled != null && Object.hasOwnProperty.call(message, "isCompanionRegistrationFgsEnabled"))
                 writer.uint32(/* id 8, wireType 0 =*/64).bool(message.isCompanionRegistrationFgsEnabled);
+            if (message.isCompanionPairingProgressUiEnabled != null && Object.hasOwnProperty.call(message, "isCompanionPairingProgressUiEnabled"))
+                writer.uint32(/* id 10, wireType 0 =*/80).bool(message.isCompanionPairingProgressUiEnabled);
             return writer;
         };
 
@@ -270,6 +287,10 @@ $root.CompanionReg = (function() {
                     }
                 case 8: {
                         message.isCompanionRegistrationFgsEnabled = reader.bool();
+                        break;
+                    }
+                case 10: {
+                        message.isCompanionPairingProgressUiEnabled = reader.bool();
                         break;
                     }
                 default:
@@ -348,6 +369,11 @@ $root.CompanionReg = (function() {
                 if (typeof message.isCompanionRegistrationFgsEnabled !== "boolean")
                     return "isCompanionRegistrationFgsEnabled: boolean expected";
             }
+            if (message.isCompanionPairingProgressUiEnabled != null && message.hasOwnProperty("isCompanionPairingProgressUiEnabled")) {
+                properties._isCompanionPairingProgressUiEnabled = 1;
+                if (typeof message.isCompanionPairingProgressUiEnabled !== "boolean")
+                    return "isCompanionPairingProgressUiEnabled: boolean expected";
+            }
             return null;
         };
 
@@ -385,6 +411,8 @@ $root.CompanionReg = (function() {
                     message.companionAddPeerPayload = object.companionAddPeerPayload;
             if (object.isCompanionRegistrationFgsEnabled != null)
                 message.isCompanionRegistrationFgsEnabled = Boolean(object.isCompanionRegistrationFgsEnabled);
+            if (object.isCompanionPairingProgressUiEnabled != null)
+                message.isCompanionPairingProgressUiEnabled = Boolean(object.isCompanionPairingProgressUiEnabled);
             return message;
         };
 
@@ -440,6 +468,11 @@ $root.CompanionReg = (function() {
                 object.isCompanionRegistrationFgsEnabled = message.isCompanionRegistrationFgsEnabled;
                 if (options.oneofs)
                     object._isCompanionRegistrationFgsEnabled = "isCompanionRegistrationFgsEnabled";
+            }
+            if (message.isCompanionPairingProgressUiEnabled != null && message.hasOwnProperty("isCompanionPairingProgressUiEnabled")) {
+                object.isCompanionPairingProgressUiEnabled = message.isCompanionPairingProgressUiEnabled;
+                if (options.oneofs)
+                    object._isCompanionPairingProgressUiEnabled = "isCompanionPairingProgressUiEnabled";
             }
             return object;
         };
@@ -3151,6 +3184,7 @@ $root.CompanionReg = (function() {
              * @property {boolean|null} [supportNewsletter] HistorySyncConfig supportNewsletter
              * @property {boolean|null} [supportUniversalReachChat] HistorySyncConfig supportUniversalReachChat
              * @property {boolean|null} [supportOmittedConversationMetadata] HistorySyncConfig supportOmittedConversationMetadata
+             * @property {boolean|null} [supportDraftSync] HistorySyncConfig supportDraftSync
              */
 
             /**
@@ -3385,6 +3419,14 @@ $root.CompanionReg = (function() {
              */
             HistorySyncConfig.prototype.supportOmittedConversationMetadata = null;
 
+            /**
+             * HistorySyncConfig supportDraftSync.
+             * @member {boolean|null|undefined} supportDraftSync
+             * @memberof CompanionReg.DeviceProps.HistorySyncConfig
+             * @instance
+             */
+            HistorySyncConfig.prototype.supportDraftSync = null;
+
             // OneOf field names bound to virtual getters and setters
             var $oneOfFields;
 
@@ -3544,6 +3586,12 @@ $root.CompanionReg = (function() {
                 set: $util.oneOfSetter($oneOfFields)
             });
 
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(HistorySyncConfig.prototype, "_supportDraftSync", {
+                get: $util.oneOfGetter($oneOfFields = ["supportDraftSync"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
             /**
              * Creates a new HistorySyncConfig instance using the specified properties.
              * @function create
@@ -3623,6 +3671,8 @@ $root.CompanionReg = (function() {
                     writer.uint32(/* id 26, wireType 0 =*/208).bool(message.supportUniversalReachChat);
                 if (message.supportOmittedConversationMetadata != null && Object.hasOwnProperty.call(message, "supportOmittedConversationMetadata"))
                     writer.uint32(/* id 28, wireType 0 =*/224).bool(message.supportOmittedConversationMetadata);
+                if (message.supportDraftSync != null && Object.hasOwnProperty.call(message, "supportDraftSync"))
+                    writer.uint32(/* id 29, wireType 0 =*/232).bool(message.supportDraftSync);
                 return writer;
             };
 
@@ -3767,6 +3817,10 @@ $root.CompanionReg = (function() {
                         }
                     case 28: {
                             message.supportOmittedConversationMetadata = reader.bool();
+                            break;
+                        }
+                    case 29: {
+                            message.supportDraftSync = reader.bool();
                             break;
                         }
                     default:
@@ -3942,6 +3996,11 @@ $root.CompanionReg = (function() {
                     if (typeof message.supportOmittedConversationMetadata !== "boolean")
                         return "supportOmittedConversationMetadata: boolean expected";
                 }
+                if (message.supportDraftSync != null && message.hasOwnProperty("supportDraftSync")) {
+                    properties._supportDraftSync = 1;
+                    if (typeof message.supportDraftSync !== "boolean")
+                        return "supportDraftSync: boolean expected";
+                }
                 return null;
             };
 
@@ -4016,6 +4075,8 @@ $root.CompanionReg = (function() {
                     message.supportUniversalReachChat = Boolean(object.supportUniversalReachChat);
                 if (object.supportOmittedConversationMetadata != null)
                     message.supportOmittedConversationMetadata = Boolean(object.supportOmittedConversationMetadata);
+                if (object.supportDraftSync != null)
+                    message.supportDraftSync = Boolean(object.supportDraftSync);
                 return message;
             };
 
@@ -4168,6 +4229,11 @@ $root.CompanionReg = (function() {
                     object.supportOmittedConversationMetadata = message.supportOmittedConversationMetadata;
                     if (options.oneofs)
                         object._supportOmittedConversationMetadata = "supportOmittedConversationMetadata";
+                }
+                if (message.supportDraftSync != null && message.hasOwnProperty("supportDraftSync")) {
+                    object.supportDraftSync = message.supportDraftSync;
+                    if (options.oneofs)
+                        object._supportDraftSync = "supportDraftSync";
                 }
                 return object;
             };

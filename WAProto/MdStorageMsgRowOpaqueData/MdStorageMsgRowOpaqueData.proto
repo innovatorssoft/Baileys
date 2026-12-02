@@ -67,6 +67,7 @@ message MsgOpaqueData {
     optional string sharableEventInviteLocationName = 66;
     optional string sharableEventInviteCoverImageHandle = 67;
     optional int64 sharableEventInviteLastUpdatedTsUsec = 68;
+    optional ReportingTokenContentInfo reportingTokenContentInfo = 69;
     message EventLocation {
         optional double degreesLatitude = 1;
         optional double degreesLongitude = 2;
@@ -131,6 +132,10 @@ message MsgOpaqueData {
     }
     message PollVotesSnapshot {
         repeated MsgOpaqueData.PollVoteSnapshot pollVotes = 1;
+    }
+    message ReportingTokenContentInfo {
+        optional bytes content = 1;
+        optional uint32 version = 2;
     }
 }
 

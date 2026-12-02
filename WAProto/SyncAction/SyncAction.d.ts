@@ -572,6 +572,9 @@ export namespace SyncAction {
 
         /** SyncActionValue hatchCvmSecretAction */
         hatchCvmSecretAction?: (SyncAction.SyncActionValue.IHatchCVMSecretAction|null);
+
+        /** SyncActionValue businessFolderChatPreferenceAction */
+        businessFolderChatPreferenceAction?: (SyncAction.SyncActionValue.IBusinessFolderChatPreferenceAction|null);
     }
 
     /** Represents a SyncActionValue. */
@@ -858,6 +861,9 @@ export namespace SyncAction {
 
         /** SyncActionValue hatchCvmSecretAction. */
         public hatchCvmSecretAction?: (SyncAction.SyncActionValue.IHatchCVMSecretAction|null);
+
+        /** SyncActionValue businessFolderChatPreferenceAction. */
+        public businessFolderChatPreferenceAction?: (SyncAction.SyncActionValue.IBusinessFolderChatPreferenceAction|null);
 
         /**
          * Creates a new SyncActionValue instance using the specified properties.
@@ -2694,6 +2700,114 @@ export namespace SyncAction {
             public static getTypeUrl(typeUrlPrefix?: string): string;
         }
 
+        /** Properties of a BusinessFolderChatPreferenceAction. */
+        interface IBusinessFolderChatPreferenceAction {
+
+            /** BusinessFolderChatPreferenceAction preference */
+            preference?: (SyncAction.SyncActionValue.BusinessFolderChatPreferenceAction.BusinessFolderChatPreference|null);
+        }
+
+        /** Represents a BusinessFolderChatPreferenceAction. */
+        class BusinessFolderChatPreferenceAction implements IBusinessFolderChatPreferenceAction {
+
+            /**
+             * Constructs a new BusinessFolderChatPreferenceAction.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: SyncAction.SyncActionValue.IBusinessFolderChatPreferenceAction);
+
+            /** BusinessFolderChatPreferenceAction preference. */
+            public preference?: (SyncAction.SyncActionValue.BusinessFolderChatPreferenceAction.BusinessFolderChatPreference|null);
+
+            /**
+             * Creates a new BusinessFolderChatPreferenceAction instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns BusinessFolderChatPreferenceAction instance
+             */
+            public static create(properties?: SyncAction.SyncActionValue.IBusinessFolderChatPreferenceAction): SyncAction.SyncActionValue.BusinessFolderChatPreferenceAction;
+
+            /**
+             * Encodes the specified BusinessFolderChatPreferenceAction message. Does not implicitly {@link SyncAction.SyncActionValue.BusinessFolderChatPreferenceAction.verify|verify} messages.
+             * @param message BusinessFolderChatPreferenceAction message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encode(message: SyncAction.SyncActionValue.IBusinessFolderChatPreferenceAction, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified BusinessFolderChatPreferenceAction message, length delimited. Does not implicitly {@link SyncAction.SyncActionValue.BusinessFolderChatPreferenceAction.verify|verify} messages.
+             * @param message BusinessFolderChatPreferenceAction message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encodeDelimited(message: SyncAction.SyncActionValue.IBusinessFolderChatPreferenceAction, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a BusinessFolderChatPreferenceAction message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns BusinessFolderChatPreferenceAction
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): SyncAction.SyncActionValue.BusinessFolderChatPreferenceAction;
+
+            /**
+             * Decodes a BusinessFolderChatPreferenceAction message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns BusinessFolderChatPreferenceAction
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): SyncAction.SyncActionValue.BusinessFolderChatPreferenceAction;
+
+            /**
+             * Verifies a BusinessFolderChatPreferenceAction message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            public static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a BusinessFolderChatPreferenceAction message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns BusinessFolderChatPreferenceAction
+             */
+            public static fromObject(object: { [k: string]: any }): SyncAction.SyncActionValue.BusinessFolderChatPreferenceAction;
+
+            /**
+             * Creates a plain object from a BusinessFolderChatPreferenceAction message. Also converts values to other types if specified.
+             * @param message BusinessFolderChatPreferenceAction
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            public static toObject(message: SyncAction.SyncActionValue.BusinessFolderChatPreferenceAction, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this BusinessFolderChatPreferenceAction to JSON.
+             * @returns JSON object
+             */
+            public toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the default type url for BusinessFolderChatPreferenceAction
+             * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+             * @returns The default type url
+             */
+            public static getTypeUrl(typeUrlPrefix?: string): string;
+        }
+
+        namespace BusinessFolderChatPreferenceAction {
+
+            /** BusinessFolderChatPreference enum. */
+            enum BusinessFolderChatPreference {
+                BUSINESS_FOLDER_CHAT_PREFERENCE_UNKNOWN = 0,
+                BUSINESS_FOLDER_CHAT_PREFERENCE_AUTOMATIC = 1,
+                BUSINESS_FOLDER_CHAT_PREFERENCE_INBOX = 2,
+                BUSINESS_FOLDER_CHAT_PREFERENCE_BUSINESS = 3
+            }
+        }
+
         /** Properties of a CallLogAction. */
         interface ICallLogAction {
 
@@ -3309,6 +3423,9 @@ export namespace SyncAction {
 
             /** ContactAction birthday */
             birthday?: (string|null);
+
+            /** ContactAction nonE2EeType */
+            nonE2EeType?: (number|null);
         }
 
         /** Represents a ContactAction. */
@@ -3340,6 +3457,9 @@ export namespace SyncAction {
 
             /** ContactAction birthday. */
             public birthday?: (string|null);
+
+            /** ContactAction nonE2EeType. */
+            public nonE2EeType?: (number|null);
 
             /**
              * Creates a new ContactAction instance using the specified properties.
@@ -5778,6 +5898,9 @@ export namespace SyncAction {
 
             /** LidContactAction birthday */
             birthday?: (string|null);
+
+            /** LidContactAction nonE2EeType */
+            nonE2EeType?: (number|null);
         }
 
         /** Represents a LidContactAction. */
@@ -5800,6 +5923,9 @@ export namespace SyncAction {
 
             /** LidContactAction birthday. */
             public birthday?: (string|null);
+
+            /** LidContactAction nonE2EeType. */
+            public nonE2EeType?: (number|null);
 
             /**
              * Creates a new LidContactAction instance using the specified properties.
@@ -11096,6 +11222,9 @@ export namespace SyncAction {
 
             /** UnarchiveChatsSetting unarchiveChats */
             unarchiveChats?: (boolean|null);
+
+            /** UnarchiveChatsSetting unarchiveChannels */
+            unarchiveChannels?: (boolean|null);
         }
 
         /** Represents an UnarchiveChatsSetting. */
@@ -11109,6 +11238,9 @@ export namespace SyncAction {
 
             /** UnarchiveChatsSetting unarchiveChats. */
             public unarchiveChats?: (boolean|null);
+
+            /** UnarchiveChatsSetting unarchiveChannels. */
+            public unarchiveChannels?: (boolean|null);
 
             /**
              * Creates a new UnarchiveChatsSetting instance using the specified properties.
@@ -12440,6 +12572,7 @@ export namespace SyncAction {
         COMMUNITY_NESTING_STATE_ACTION = 99,
         SHARED_DEVICE_SECRET_ACTION = 100,
         HATCH_CVM_SECRET_ACTION = 101,
+        BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION = 102,
         SHARE_OWN_PN = 10001,
         BUSINESS_BROADCAST_ACTION = 10002,
         AI_THREAD_DELETE_ACTION = 10003
@@ -13317,6 +13450,15 @@ export namespace DeviceCapabilities {
 
         /** DeviceCapabilities phoneNumberSharing */
         phoneNumberSharing?: (DeviceCapabilities.DeviceCapabilities.IPhoneNumberSharing|null);
+
+        /** DeviceCapabilities recentConversationsOnDemand */
+        recentConversationsOnDemand?: (DeviceCapabilities.DeviceCapabilities.IRecentConversationsOnDemand|null);
+
+        /** DeviceCapabilities aiMuseJarvisGzip */
+        aiMuseJarvisGzip?: (DeviceCapabilities.DeviceCapabilities.IAiMuseJarvisGzip|null);
+
+        /** DeviceCapabilities draftSync */
+        draftSync?: (DeviceCapabilities.DeviceCapabilities.IDraftSync|null);
     }
 
     /** Represents a DeviceCapabilities. */
@@ -13369,6 +13511,15 @@ export namespace DeviceCapabilities {
 
         /** DeviceCapabilities phoneNumberSharing. */
         public phoneNumberSharing?: (DeviceCapabilities.DeviceCapabilities.IPhoneNumberSharing|null);
+
+        /** DeviceCapabilities recentConversationsOnDemand. */
+        public recentConversationsOnDemand?: (DeviceCapabilities.DeviceCapabilities.IRecentConversationsOnDemand|null);
+
+        /** DeviceCapabilities aiMuseJarvisGzip. */
+        public aiMuseJarvisGzip?: (DeviceCapabilities.DeviceCapabilities.IAiMuseJarvisGzip|null);
+
+        /** DeviceCapabilities draftSync. */
+        public draftSync?: (DeviceCapabilities.DeviceCapabilities.IDraftSync|null);
 
         /**
          * Creates a new DeviceCapabilities instance using the specified properties.
@@ -13547,6 +13698,103 @@ export namespace DeviceCapabilities {
 
             /**
              * Gets the default type url for AiFbidMigration
+             * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+             * @returns The default type url
+             */
+            public static getTypeUrl(typeUrlPrefix?: string): string;
+        }
+
+        /** Properties of an AiMuseJarvisGzip. */
+        interface IAiMuseJarvisGzip {
+
+            /** AiMuseJarvisGzip supportVersion */
+            supportVersion?: (number|null);
+        }
+
+        /** Represents an AiMuseJarvisGzip. */
+        class AiMuseJarvisGzip implements IAiMuseJarvisGzip {
+
+            /**
+             * Constructs a new AiMuseJarvisGzip.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: DeviceCapabilities.DeviceCapabilities.IAiMuseJarvisGzip);
+
+            /** AiMuseJarvisGzip supportVersion. */
+            public supportVersion?: (number|null);
+
+            /**
+             * Creates a new AiMuseJarvisGzip instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns AiMuseJarvisGzip instance
+             */
+            public static create(properties?: DeviceCapabilities.DeviceCapabilities.IAiMuseJarvisGzip): DeviceCapabilities.DeviceCapabilities.AiMuseJarvisGzip;
+
+            /**
+             * Encodes the specified AiMuseJarvisGzip message. Does not implicitly {@link DeviceCapabilities.DeviceCapabilities.AiMuseJarvisGzip.verify|verify} messages.
+             * @param message AiMuseJarvisGzip message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encode(message: DeviceCapabilities.DeviceCapabilities.IAiMuseJarvisGzip, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified AiMuseJarvisGzip message, length delimited. Does not implicitly {@link DeviceCapabilities.DeviceCapabilities.AiMuseJarvisGzip.verify|verify} messages.
+             * @param message AiMuseJarvisGzip message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encodeDelimited(message: DeviceCapabilities.DeviceCapabilities.IAiMuseJarvisGzip, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes an AiMuseJarvisGzip message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns AiMuseJarvisGzip
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): DeviceCapabilities.DeviceCapabilities.AiMuseJarvisGzip;
+
+            /**
+             * Decodes an AiMuseJarvisGzip message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns AiMuseJarvisGzip
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): DeviceCapabilities.DeviceCapabilities.AiMuseJarvisGzip;
+
+            /**
+             * Verifies an AiMuseJarvisGzip message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            public static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates an AiMuseJarvisGzip message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns AiMuseJarvisGzip
+             */
+            public static fromObject(object: { [k: string]: any }): DeviceCapabilities.DeviceCapabilities.AiMuseJarvisGzip;
+
+            /**
+             * Creates a plain object from an AiMuseJarvisGzip message. Also converts values to other types if specified.
+             * @param message AiMuseJarvisGzip
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            public static toObject(message: DeviceCapabilities.DeviceCapabilities.AiMuseJarvisGzip, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this AiMuseJarvisGzip to JSON.
+             * @returns JSON object
+             */
+            public toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the default type url for AiMuseJarvisGzip
              * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
              * @returns The default type url
              */
@@ -14085,6 +14333,103 @@ export namespace DeviceCapabilities {
             public static getTypeUrl(typeUrlPrefix?: string): string;
         }
 
+        /** Properties of a DraftSync. */
+        interface IDraftSync {
+
+            /** DraftSync version */
+            version?: (number|null);
+        }
+
+        /** Represents a DraftSync. */
+        class DraftSync implements IDraftSync {
+
+            /**
+             * Constructs a new DraftSync.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: DeviceCapabilities.DeviceCapabilities.IDraftSync);
+
+            /** DraftSync version. */
+            public version?: (number|null);
+
+            /**
+             * Creates a new DraftSync instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns DraftSync instance
+             */
+            public static create(properties?: DeviceCapabilities.DeviceCapabilities.IDraftSync): DeviceCapabilities.DeviceCapabilities.DraftSync;
+
+            /**
+             * Encodes the specified DraftSync message. Does not implicitly {@link DeviceCapabilities.DeviceCapabilities.DraftSync.verify|verify} messages.
+             * @param message DraftSync message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encode(message: DeviceCapabilities.DeviceCapabilities.IDraftSync, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified DraftSync message, length delimited. Does not implicitly {@link DeviceCapabilities.DeviceCapabilities.DraftSync.verify|verify} messages.
+             * @param message DraftSync message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encodeDelimited(message: DeviceCapabilities.DeviceCapabilities.IDraftSync, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a DraftSync message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns DraftSync
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): DeviceCapabilities.DeviceCapabilities.DraftSync;
+
+            /**
+             * Decodes a DraftSync message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns DraftSync
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): DeviceCapabilities.DeviceCapabilities.DraftSync;
+
+            /**
+             * Verifies a DraftSync message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            public static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a DraftSync message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns DraftSync
+             */
+            public static fromObject(object: { [k: string]: any }): DeviceCapabilities.DeviceCapabilities.DraftSync;
+
+            /**
+             * Creates a plain object from a DraftSync message. Also converts values to other types if specified.
+             * @param message DraftSync
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            public static toObject(message: DeviceCapabilities.DeviceCapabilities.DraftSync, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this DraftSync to JSON.
+             * @returns JSON object
+             */
+            public toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the default type url for DraftSync
+             * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+             * @returns The default type url
+             */
+            public static getTypeUrl(typeUrlPrefix?: string): string;
+        }
+
         /** Properties of a HostWriteMutationSupport. */
         interface IHostWriteMutationSupport {
 
@@ -14486,6 +14831,103 @@ export namespace DeviceCapabilities {
 
             /**
              * Gets the default type url for PhoneNumberSharing
+             * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+             * @returns The default type url
+             */
+            public static getTypeUrl(typeUrlPrefix?: string): string;
+        }
+
+        /** Properties of a RecentConversationsOnDemand. */
+        interface IRecentConversationsOnDemand {
+
+            /** RecentConversationsOnDemand supported */
+            supported?: (boolean|null);
+        }
+
+        /** Represents a RecentConversationsOnDemand. */
+        class RecentConversationsOnDemand implements IRecentConversationsOnDemand {
+
+            /**
+             * Constructs a new RecentConversationsOnDemand.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: DeviceCapabilities.DeviceCapabilities.IRecentConversationsOnDemand);
+
+            /** RecentConversationsOnDemand supported. */
+            public supported?: (boolean|null);
+
+            /**
+             * Creates a new RecentConversationsOnDemand instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns RecentConversationsOnDemand instance
+             */
+            public static create(properties?: DeviceCapabilities.DeviceCapabilities.IRecentConversationsOnDemand): DeviceCapabilities.DeviceCapabilities.RecentConversationsOnDemand;
+
+            /**
+             * Encodes the specified RecentConversationsOnDemand message. Does not implicitly {@link DeviceCapabilities.DeviceCapabilities.RecentConversationsOnDemand.verify|verify} messages.
+             * @param message RecentConversationsOnDemand message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encode(message: DeviceCapabilities.DeviceCapabilities.IRecentConversationsOnDemand, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified RecentConversationsOnDemand message, length delimited. Does not implicitly {@link DeviceCapabilities.DeviceCapabilities.RecentConversationsOnDemand.verify|verify} messages.
+             * @param message RecentConversationsOnDemand message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encodeDelimited(message: DeviceCapabilities.DeviceCapabilities.IRecentConversationsOnDemand, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a RecentConversationsOnDemand message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns RecentConversationsOnDemand
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): DeviceCapabilities.DeviceCapabilities.RecentConversationsOnDemand;
+
+            /**
+             * Decodes a RecentConversationsOnDemand message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns RecentConversationsOnDemand
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): DeviceCapabilities.DeviceCapabilities.RecentConversationsOnDemand;
+
+            /**
+             * Verifies a RecentConversationsOnDemand message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            public static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a RecentConversationsOnDemand message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns RecentConversationsOnDemand
+             */
+            public static fromObject(object: { [k: string]: any }): DeviceCapabilities.DeviceCapabilities.RecentConversationsOnDemand;
+
+            /**
+             * Creates a plain object from a RecentConversationsOnDemand message. Also converts values to other types if specified.
+             * @param message RecentConversationsOnDemand
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            public static toObject(message: DeviceCapabilities.DeviceCapabilities.RecentConversationsOnDemand, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this RecentConversationsOnDemand to JSON.
+             * @returns JSON object
+             */
+            public toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the default type url for RecentConversationsOnDemand
              * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
              * @returns The default type url
              */

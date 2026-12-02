@@ -3326,6 +3326,9 @@ export namespace AICommon {
 
         /** AIRichResponseUnifiedResponse data */
         data?: (Uint8Array|null);
+
+        /** AIRichResponseUnifiedResponse gzipData */
+        gzipData?: (Uint8Array|null);
     }
 
     /** Represents a AIRichResponseUnifiedResponse. */
@@ -3339,6 +3342,9 @@ export namespace AICommon {
 
         /** AIRichResponseUnifiedResponse data. */
         public data?: (Uint8Array|null);
+
+        /** AIRichResponseUnifiedResponse gzipData. */
+        public gzipData?: (Uint8Array|null);
 
         /**
          * Creates a new AIRichResponseUnifiedResponse instance using the specified properties.
@@ -8759,7 +8765,14 @@ export namespace AICommon {
             AI_INTERJECTIONS_ENABLED = 86,
             AI_RICH_RESPONSE_READ_ALOUD_ENABLED = 87,
             AI_RICH_RESPONSE_ITEM_LISTS_ENABLED = 88,
-            RICH_RESPONSE_SIDE_BY_SIDE_BUFFER_BOTH = 89
+            RICH_RESPONSE_SIDE_BY_SIDE_BUFFER_BOTH = 89,
+            AI_MUSE_JARVIS_ENVELOPE_GZIP_ENABLED = 90,
+            AI_RICH_RESPONSE_INLINE_MEDIA_LIGHTBOX_ENABLED = 91,
+            HATCH_DEVICE_NODE_HOST = 92,
+            AI_MUSE_JARVIS_PAYLOAD_GZIP_ENABLED = 93,
+            AI_RICH_RESPONSE_A2UI_CARDS_ENABLED = 94,
+            AI_RICH_RESPONSE_READ_ALOUD_LENGTH_APPROXIMATION_ENABLED = 95,
+            AI_RICH_RESPONSE_READ_ALOUD_ACTION_TRAY_ENABLED = 96
         }
     }
 

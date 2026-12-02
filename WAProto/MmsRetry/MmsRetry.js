@@ -25,6 +25,7 @@ $root.MmsRetry = (function() {
          * @memberof MmsRetry
          * @interface IServerErrorReceipt
          * @property {string|null} [stanzaId] ServerErrorReceipt stanzaId
+         * @property {boolean|null} [keepMediaKey] ServerErrorReceipt keepMediaKey
          */
 
         /**
@@ -50,12 +51,26 @@ $root.MmsRetry = (function() {
          */
         ServerErrorReceipt.prototype.stanzaId = null;
 
+        /**
+         * ServerErrorReceipt keepMediaKey.
+         * @member {boolean|null|undefined} keepMediaKey
+         * @memberof MmsRetry.ServerErrorReceipt
+         * @instance
+         */
+        ServerErrorReceipt.prototype.keepMediaKey = null;
+
         // OneOf field names bound to virtual getters and setters
         var $oneOfFields;
 
         // Virtual OneOf for proto3 optional field
         Object.defineProperty(ServerErrorReceipt.prototype, "_stanzaId", {
             get: $util.oneOfGetter($oneOfFields = ["stanzaId"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(ServerErrorReceipt.prototype, "_keepMediaKey", {
+            get: $util.oneOfGetter($oneOfFields = ["keepMediaKey"]),
             set: $util.oneOfSetter($oneOfFields)
         });
 
@@ -85,6 +100,8 @@ $root.MmsRetry = (function() {
                 writer = $Writer.create();
             if (message.stanzaId != null && Object.hasOwnProperty.call(message, "stanzaId"))
                 writer.uint32(/* id 1, wireType 2 =*/10).string(message.stanzaId);
+            if (message.keepMediaKey != null && Object.hasOwnProperty.call(message, "keepMediaKey"))
+                writer.uint32(/* id 2, wireType 0 =*/16).bool(message.keepMediaKey);
             return writer;
         };
 
@@ -123,6 +140,10 @@ $root.MmsRetry = (function() {
                 switch (tag >>> 3) {
                 case 1: {
                         message.stanzaId = reader.string();
+                        break;
+                    }
+                case 2: {
+                        message.keepMediaKey = reader.bool();
                         break;
                     }
                 default:
@@ -166,6 +187,11 @@ $root.MmsRetry = (function() {
                 if (!$util.isString(message.stanzaId))
                     return "stanzaId: string expected";
             }
+            if (message.keepMediaKey != null && message.hasOwnProperty("keepMediaKey")) {
+                properties._keepMediaKey = 1;
+                if (typeof message.keepMediaKey !== "boolean")
+                    return "keepMediaKey: boolean expected";
+            }
             return null;
         };
 
@@ -183,6 +209,8 @@ $root.MmsRetry = (function() {
             var message = new $root.MmsRetry.ServerErrorReceipt();
             if (object.stanzaId != null)
                 message.stanzaId = String(object.stanzaId);
+            if (object.keepMediaKey != null)
+                message.keepMediaKey = Boolean(object.keepMediaKey);
             return message;
         };
 
@@ -203,6 +231,11 @@ $root.MmsRetry = (function() {
                 object.stanzaId = message.stanzaId;
                 if (options.oneofs)
                     object._stanzaId = "stanzaId";
+            }
+            if (message.keepMediaKey != null && message.hasOwnProperty("keepMediaKey")) {
+                object.keepMediaKey = message.keepMediaKey;
+                if (options.oneofs)
+                    object._keepMediaKey = "keepMediaKey";
             }
             return object;
         };
