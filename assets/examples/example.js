@@ -1226,6 +1226,7 @@ async function startBot() {
                                         name: 'cta_copy',
                                         buttonParamsJson: JSON.stringify({
                                             display_text: 'Copy Coupon',
+                                            id: 'copy_coupon_1',
                                             copy_code: 'INNOVATORS_PRO_50'
                                         })
                                     },
