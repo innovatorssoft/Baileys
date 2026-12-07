@@ -680,12 +680,18 @@ async function startBot() {
                 }
                 case '!interact': {
                     try {
+                        // Uses buttons verified to deliver to recipients on linked accounts
+                        // (mixing cta_copy or cta_call into interactiveButtons causes WhatsApp
+                        // recipients on non-WABA accounts to silently drop the entire message).
                         await sock.sendMessage(normalizedJid, {
                             interactiveButtons: [
                                 { text: '👋🏻 Greeting', id: '#Greeting' },
-                                { text: '📋 Copy Code', copy: '@innovatorssoft/baileys' },
                                 { text: '🌐 Source', url: 'https://github.com/innovatorssoft/baileys' }
                             ],
+                            offerText: '🏷️ Promo Code: @innovatorssoft/baileys',
+                            offerCode: '@innovatorssoft/baileys',
+                            offerUrl: 'https://github.com/innovatorssoft/baileys',
+                            offerExpiration: Date.now() + 3600000,
                             body: { text: 'Are you sure you want to proceed?' },
                             footer: { text: 'Innovators Baileys interactive' }
                         }, { quoted: message });
@@ -1200,9 +1206,49 @@ async function startBot() {
                                 ]
                             }, { quoted: message });
                         }
-                        else {
+                        else if (subcommand === 'copy') {
+                            // NOTE: WhatsApp's receiving client currently drops interactiveMessage.nativeFlowMessage
+                            // payloads containing cta_copy when sent from linked consumer (non-WABA) accounts,
+                            // even though the sender's own linked device renders it via deviceSentMessage.
                             await sock.sendMessage(normalizedJid, {
-                                text: 'This is a text-based Interactive message showing all native flow buttons!',
+                                text: 'Copy Code (cta_copy) native-flow test — code: INNOVATORS_PRO_50',
+                                title: 'Copy Code Test',
+                                footer: 'Note: cta_copy may be dropped on non-WABA recipient accounts',
+                                interactiveButtons: [
+                                    {
+                                        name: 'cta_copy',
+                                        buttonParamsJson: JSON.stringify({
+                                            display_text: 'Copy Coupon',
+                                            id: 'copy_coupon_1',
+                                            copy_code: 'INNOVATORS_PRO_50'
+                                        })
+                                    }
+                                ]
+                            }, { quoted: message });
+                        }
+                        else if (subcommand === 'offer') {
+                            await sock.sendMessage(normalizedJid, {
+                                text: 'Limited Time Offer interactive message (verified deliverable):',
+                                title: 'Special Offer',
+                                footer: 'Powered by Innovators Baileys V2',
+                                offerText: '50% Off Promo',
+                                offerCode: 'INNOVATORS_PRO_50',
+                                offerUrl: 'https://github.com/innovatorssoft/Baileys',
+                                offerExpiration: Date.now() + 3600000,
+                                nativeFlow: [
+                                    {
+                                        text: 'Visit Repository',
+                                        url: 'https://github.com/innovatorssoft/Baileys'
+                                    }
+                                ]
+                            }, { quoted: message });
+                        }
+                        else {
+                            // Default showcase uses native-flow button types verified to deliver to recipients
+                            // on linked accounts. Use `!interactivemsg copy` to test cta_copy separately
+                            // (mixing cta_copy/cta_call causes recipients on non-WABA accounts to drop the message).
+                            await sock.sendMessage(normalizedJid, {
+                                text: 'This is a text-based Interactive message showing deliverable native flow buttons!',
                                 title: 'Native Flow Showcase',
                                 subtitle: 'Subtitle Example',
                                 footer: 'Powered by Innovators Baileys V2',
@@ -1220,46 +1266,6 @@ async function startBot() {
                                             display_text: 'Follow Channel',
                                             url: 'https://whatsapp.com/channel/0029Vag9VSI2ZjCocqa2lB1y',
                                             merchant_url: 'https://whatsapp.com/channel/0029Vag9VSI2ZjCocqa2lB1y'
-                                        })
-                                    },
-                                    {
-                                        name: 'cta_copy',
-                                        buttonParamsJson: JSON.stringify({
-                                            display_text: 'Copy Coupon',
-                                            id: 'copy_coupon_1',
-                                            copy_code: 'INNOVATORS_PRO_50'
-                                        })
-                                    },
-                                    {
-                                        name: 'cta_call',
-                                        buttonParamsJson: JSON.stringify({
-                                            display_text: 'Call Hotline',
-                                            phone_number: '+1234567890'
-                                        })
-                                    },
-                                    {
-                                        name: 'galaxy_message',
-                                        buttonParamsJson: JSON.stringify({
-                                            mode: 'published',
-                                            flow_message_version: '3',
-                                            flow_token: '1:1307913409923914:293680f87029f5a13d1ec5e35e718af3',
-                                            flow_id: '1307913409923914',
-                                            flow_cta: 'Open Flows Survey',
-                                            flow_action: 'navigate',
-                                            flow_action_payload: {
-                                                screen: 'QUESTION_ONE',
-                                                params: {
-                                                    user_id: '123456789',
-                                                    referral: 'campaign_xyz'
-                                                }
-                                            },
-                                            flow_metadata: {
-                                                flow_json_version: '201',
-                                                data_api_protocol: 'v2',
-                                                flow_name: 'Lead Qualification [en]',
-                                                data_api_version: 'v2',
-                                                categories: ['Lead Generation', 'Sales']
-                                            }
                                         })
                                     },
                                     {

@@ -1863,13 +1863,17 @@ sock.sendMessage(jid, {
 ```
 
 ### Buttons Interactive Message
+
+> **Important:** On linked consumer (non-WABA) WhatsApp accounts, **do not mix restricted button types (`cta_copy`, `cta_call`, etc.) into the same `interactiveButtons` array as `quick_reply` or `cta_url`**, or the recipient client will silently drop the entire message.
+
+**Verified Deliverable Buttons (`quick_reply`, `cta_url`, `single_select`):**
 ```ts
 await sock.sendMessage(
     jid,
     {
         text: 'This is an Interactive message!',
         title: 'Hiii',
-        subtitle: 'There is a subtitle', 
+        subtitle: 'There is a subtitle',
         footer: 'Hello World!',
         interactiveButtons: [
             {
@@ -1887,6 +1891,41 @@ await sock.sendMessage(
                     merchant_url: 'https://whatsapp.com/channel/0029Vag9VSI2ZjCocqa2lB1y'
                 })
             },
+            {
+                name: 'single_select',
+                buttonParamsJson: JSON.stringify({
+                    title: 'Click Me!',
+                    sections: [
+                        {
+                            title: 'Title 1',
+                            highlight_label: 'Highlight label 1',
+                            rows: [
+                                {
+                                    header: 'Header 1',
+                                    title: 'Title 1',
+                                    description: 'Description 1',
+                                    id: 'Id 1'
+                                },
+                                {
+                                    header: 'Header 2',
+                                    title: 'Title 2',
+                                    description: 'Description 2',
+                                    id: 'Id 2'
+                                }
+                            ]
+                        }
+                    ]
+                })
+            }
+        ]
+    }
+)
+```
+
+**Additional / WABA-Restricted Native Flow Button Definitions (Reference):**
+> These button types are supported by the payload builder, but WhatsApp's receiving clients restrict delivery of `cta_copy`, `cta_call`, and business-only flows when sent from linked consumer (non-WABA) accounts. Do not mix them into a deliverable `quick_reply`/`cta_url` message.
+```ts
+const additionalButtons = [
             {
                 name: 'cta_copy',
                 buttonParamsJson: JSON.stringify({
@@ -1985,36 +2024,8 @@ await sock.sendMessage(
                         categories: ['Lead Generation', 'Sales']
                    }
                 }) 
-            }, 
-            {
-                name: 'single_select',
-                buttonParamsJson: JSON.stringify({
-                    title: 'Click Me!',
-                    sections: [
-                        {
-                            title: 'Title 1',
-                            highlight_label: 'Highlight label 1',
-                            rows: [
-                                {
-                                    header: 'Header 1',
-                                    title: 'Title 1',
-                                    description: 'Description 1',
-                                    id: 'Id 1'
-                                },
-                                {
-                                    header: 'Header 2',
-                                    title: 'Title 2',
-                                    description: 'Description 2',
-                                    id: 'Id 2'
-                                }
-                            ]
-                        }
-                    ]
-                })
             }
-        ]
-    }
-)
+]
 ```
 
 ### Copy Code (`cta_copy`) Interactive Button
