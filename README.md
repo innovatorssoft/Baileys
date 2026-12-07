@@ -1863,13 +1863,17 @@ sock.sendMessage(jid, {
 ```
 
 ### Buttons Interactive Message
+
+> **Important:** On linked consumer (non-WABA) WhatsApp accounts, **do not mix restricted button types (`cta_copy`, `cta_call`, etc.) into the same `interactiveButtons` array as `quick_reply` or `cta_url`**, or the recipient client will silently drop the entire message.
+
+**Verified Deliverable Buttons (`quick_reply`, `cta_url`, `single_select`):**
 ```ts
 await sock.sendMessage(
     jid,
     {
         text: 'This is an Interactive message!',
         title: 'Hiii',
-        subtitle: 'There is a subtitle', 
+        subtitle: 'There is a subtitle',
         footer: 'Hello World!',
         interactiveButtons: [
             {
@@ -1888,9 +1892,45 @@ await sock.sendMessage(
                 })
             },
             {
+                name: 'single_select',
+                buttonParamsJson: JSON.stringify({
+                    title: 'Click Me!',
+                    sections: [
+                        {
+                            title: 'Title 1',
+                            highlight_label: 'Highlight label 1',
+                            rows: [
+                                {
+                                    header: 'Header 1',
+                                    title: 'Title 1',
+                                    description: 'Description 1',
+                                    id: 'Id 1'
+                                },
+                                {
+                                    header: 'Header 2',
+                                    title: 'Title 2',
+                                    description: 'Description 2',
+                                    id: 'Id 2'
+                                }
+                            ]
+                        }
+                    ]
+                })
+            }
+        ]
+    }
+)
+```
+
+**Additional / WABA-Restricted Native Flow Button Definitions (Reference):**
+> These button types are supported by the payload builder, but WhatsApp's receiving clients restrict delivery of `cta_copy`, `cta_call`, and business-only flows when sent from linked consumer (non-WABA) accounts. Do not mix them into a deliverable `quick_reply`/`cta_url` message.
+```ts
+const additionalButtons = [
+            {
                 name: 'cta_copy',
                 buttonParamsJson: JSON.stringify({
-                    display_text: 'Click Me!',
+                    display_text: 'Copy Code',
+                    id: 'copy_code_1',
                     copy_code: '1234567890'
                 })
             },
@@ -1984,37 +2024,76 @@ await sock.sendMessage(
                         categories: ['Lead Generation', 'Sales']
                    }
                 }) 
-            }, 
-            {
-                name: 'single_select',
-                buttonParamsJson: JSON.stringify({
-                    title: 'Click Me!',
-                    sections: [
-                        {
-                            title: 'Title 1',
-                            highlight_label: 'Highlight label 1',
-                            rows: [
-                                {
-                                    header: 'Header 1',
-                                    title: 'Title 1',
-                                    description: 'Description 1',
-                                    id: 'Id 1'
-                                },
-                                {
-                                    header: 'Header 2',
-                                    title: 'Title 2',
-                                    description: 'Description 2',
-                                    id: 'Id 2'
-                                }
-                            ]
-                        }
-                    ]
-                })
             }
-        ]
-    }
-)
+]
+```
 
+### Copy Code (`cta_copy`) Interactive Button
+
+The `cta_copy` native-flow button renders a tap-to-copy button that copies `copy_code` to the recipient's clipboard.
+
+**Parameters (`buttonParamsJson`):**
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `display_text` | `string` | Yes | Label displayed on the button (defaults to `'Copy Code'` if omitted). |
+| `copy_code` | `string` | Yes | Exact non-empty text/code copied to the clipboard when tapped (non-string values such as numeric OTPs are coerced to string). |
+| `id` | `string` | Recommended | Unique button identifier string. Automatically populated (`cta_copy_<index>`) if omitted so WhatsApp clients reliably parse and render the button. |
+
+**Working Examples:**
+
+```ts
+// 1. Standard interactiveButtons format
+await sock.sendMessage(jid, {
+    text: 'Use this promo code at checkout:',
+    title: 'Special Offer',
+    footer: 'Valid today only',
+    interactiveButtons: [
+        {
+            name: 'cta_copy',
+            buttonParamsJson: JSON.stringify({
+                display_text: 'Copy Code',
+                id: 'copy_promo_1',
+                copy_code: 'SAVE50NOW'
+            })
+        }
+    ]
+})
+
+// 2. Shorthand nativeFlow format
+await sock.sendMessage(jid, {
+    text: 'Your verification code is ready:',
+    nativeFlow: [
+        {
+            text: 'Copy OTP',
+            id: 'copy_otp_1',
+            copy: '482910'
+        }
+    ]
+})
+
+// 3. Helper function
+import { generateCopyCodeButton } from '@innovatorssoft/baileys'
+
+await sock.sendMessage(
+    jid,
+    generateCopyCodeButton('Here is your code:', 'SAVE50NOW', 'Copy Code', {
+        title: 'Promo Code',
+        footer: 'Tap the button below',
+        id: 'copy_promo_1'
+    })
+)
+```
+
+**Verified Client Compatibility & Protocol Limitations (Live Tested):**
+- **Payload & Protocol Conformance:** `@innovatorssoft/baileys` generates a `WAProto`-compliant `interactiveMessage.nativeFlowMessage` (`messageVersion: 1`, `messageParamsJson: '{}'`, and `buttonParamsJson` containing string `display_text`, `id`, and `copy_code`) with the `<biz><interactive type="native_flow" v="1"><native_flow v="9" name="mixed"/></interactive></biz>` stanza node.
+- **Recipient Delivery Restriction on Non-WABA / Linked Consumer Accounts:** Live two-account testing (`sender` → `recipient`) confirmed that while `cta_url`, `quick_reply`, and `limited_time_offer` inside `interactiveMessage.nativeFlowMessage` deliver and render on recipients in ~1s, **WhatsApp's receiving client currently rejects `interactiveMessage.nativeFlowMessage` payloads containing `cta_copy` (or `cta_call`) when sent from a linked consumer/non-WABA account**:
+  - The WhatsApp server returns a normal ACK (`status: 2`) and the sender's own linked devices display the message via `deviceSentMessage`, which can create a false positive on the sender side.
+  - The recipient client silently drops the message and never emits a delivery receipt (`status: 3`). Sending `<biz native_flow_name="cta_copy"/>` is explicitly rejected by the server with error `479`.
+  - Wrapping `cta_copy` inside legacy `buttonsMessage` (`type: NATIVE_FLOW` + `nativeFlowInfo`) delivers to the recipient and displays a visual button, **but tapping it does not execute the native clipboard copy action** because `ButtonsMessage` only handles `RESPONSE` and `single_select`.
+- **Recommendation:** Do not rely on sender-side rendering as proof of `cta_copy` delivery. For guaranteed delivery from linked consumer accounts, include the code directly in the message text (or use `limited_time_offer` / `cta_url` where appropriate), or use the official WhatsApp Business Cloud API for native `cta_copy` templates.
+
+```ts
 // If you want to use an image
 await sock.sendMessage(
     jid, 
