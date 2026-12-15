@@ -1508,7 +1508,59 @@ const copyButton = generateCopyCodeButton(
 )
 
 await sock.sendMessage(jid, copyButton)
+```
 
+##### `cta_copy` (Copy Code) buttons
+
+`cta_copy` is a native-flow button: WhatsApp renders it as a copy action and
+puts `copy_code` on the clipboard verbatim when the user taps it.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `display_text` | `string` | yes | Label shown on the button. Defaults to `Copy Code`. Emojis, special characters and multiline text are preserved as-is. |
+| `copy_code` | `string` | yes | Exact value copied to the clipboard. Must be a non-empty string; numeric values are coerced to strings. |
+
+The helper and shorthand `nativeFlow` forms reject invalid input with a `400` Boom error; raw `interactiveButtons` payloads are passed through unchanged.
+
+```ts
+const copyButton = generateCopyCodeButton(
+    'Use this coupon at checkout:',
+    'INNOVATORS_PRO_50',
+    '📋 Copy Coupon',
+    { footer: 'Innovators Baileys' }
+)
+
+await sock.sendMessage(jid, copyButton)
+
+// or inline through interactiveButtons
+await sock.sendMessage(jid, {
+    text: 'Use this coupon at checkout:',
+    footer: 'Innovators Baileys',
+    interactiveButtons: [{
+        name: 'cta_copy',
+        buttonParamsJson: JSON.stringify({
+            display_text: '📋 Copy Coupon',
+            copy_code: 'INNOVATORS_PRO_50'
+        })
+    }]
+})
+```
+
+Messages produced by the native-flow helpers use `messageParamsJson: '{}'` and `messageVersion: 1`. The inline `interactiveButtons` form sets `messageParamsJson: '{}'` but does not add `messageVersion`.
+
+**Client support** (native-flow schema, not device-verified by this project):
+
+| Client | Copy button |
+| --- | --- |
+| WhatsApp Android | supported by the native-flow schema |
+| WhatsApp iOS | supported by the native-flow schema |
+| WhatsApp Web | limited: native-flow copy buttons depend on the Web client build and may be shown as an unsupported message |
+| WhatsApp Desktop | same limitation as WhatsApp Web |
+
+Web/Desktop rendering is a WhatsApp client limitation, not a payload problem.
+The correct payload cannot force those clients to render `cta_copy`.
+
+```ts
 // Combined Buttons (Mix URL, Reply, Copy, Call)
 const combinedButtons = generateCombinedButtons(
     'Choose an action:',
