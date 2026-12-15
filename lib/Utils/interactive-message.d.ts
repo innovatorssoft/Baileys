@@ -31,6 +31,7 @@ export interface CallButton {
 export interface CopyButton {
     displayText: string
     copyCode: string
+    id?: string
 }
 
 export interface ListSection {
@@ -101,6 +102,13 @@ export declare const generateNativeFlowMessage: (body: string, buttons: Array<{
 }) => WAMessageContent
 export declare const generateCopyCodeButton: (body: string, copyCode: string, displayText?: string, options?: {
     footer?: string
+    title?: string
+    id?: string
+    header?: {
+        title?: string
+        subtitle?: string
+        hasMediaAttachment?: boolean
+    }
 }) => WAMessageContent
 export declare const generateUrlButtonMessage: (body: string, buttons: Array<{
     displayText: string
@@ -129,6 +137,7 @@ export declare const generateCombinedButtons: (body: string, buttons: Array<{
     type: 'copy'
     displayText: string
     copyCode: string
+    id?: string
 } | {
     type: 'call'
     displayText: string
