@@ -2037,6 +2037,7 @@ $root.StatusAttributions = (function() {
                     case 1:
                     case 2:
                     case 3:
+                    case 4:
                         break;
                     }
                 }
@@ -2077,6 +2078,10 @@ $root.StatusAttributions = (function() {
                 case "HYPERNOVA_GLASSES":
                 case 3:
                     message.source = 3;
+                    break;
+                case "META_GLASSES":
+                case 4:
+                    message.source = 4;
                     break;
                 }
                 return message;
@@ -2137,6 +2142,7 @@ $root.StatusAttributions = (function() {
              * @property {number} RAY_BAN_META_GLASSES=1 RAY_BAN_META_GLASSES value
              * @property {number} OAKLEY_META_GLASSES=2 OAKLEY_META_GLASSES value
              * @property {number} HYPERNOVA_GLASSES=3 HYPERNOVA_GLASSES value
+             * @property {number} META_GLASSES=4 META_GLASSES value
              */
             RLAttribution.Source = (function() {
                 var valuesById = {}, values = Object.create(valuesById);
@@ -2144,6 +2150,7 @@ $root.StatusAttributions = (function() {
                 values[valuesById[1] = "RAY_BAN_META_GLASSES"] = 1;
                 values[valuesById[2] = "OAKLEY_META_GLASSES"] = 2;
                 values[valuesById[3] = "HYPERNOVA_GLASSES"] = 3;
+                values[valuesById[4] = "META_GLASSES"] = 4;
                 return values;
             })();
 
@@ -2787,6 +2794,8 @@ $root.StatusAttributions = (function() {
              * @property {string|null} [templateId] StatusTemplate templateId
              * @property {string|null} [templateName] StatusTemplate templateName
              * @property {string|null} [thumbnailUrl] StatusTemplate thumbnailUrl
+             * @property {boolean|null} [isAiGenerated] StatusTemplate isAiGenerated
+             * @property {string|null} [categoryId] StatusTemplate categoryId
              */
 
             /**
@@ -2828,6 +2837,22 @@ $root.StatusAttributions = (function() {
              */
             StatusTemplate.prototype.thumbnailUrl = null;
 
+            /**
+             * StatusTemplate isAiGenerated.
+             * @member {boolean|null|undefined} isAiGenerated
+             * @memberof StatusAttributions.StatusAttribution.StatusTemplate
+             * @instance
+             */
+            StatusTemplate.prototype.isAiGenerated = null;
+
+            /**
+             * StatusTemplate categoryId.
+             * @member {string|null|undefined} categoryId
+             * @memberof StatusAttributions.StatusAttribution.StatusTemplate
+             * @instance
+             */
+            StatusTemplate.prototype.categoryId = null;
+
             // OneOf field names bound to virtual getters and setters
             var $oneOfFields;
 
@@ -2846,6 +2871,18 @@ $root.StatusAttributions = (function() {
             // Virtual OneOf for proto3 optional field
             Object.defineProperty(StatusTemplate.prototype, "_thumbnailUrl", {
                 get: $util.oneOfGetter($oneOfFields = ["thumbnailUrl"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(StatusTemplate.prototype, "_isAiGenerated", {
+                get: $util.oneOfGetter($oneOfFields = ["isAiGenerated"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(StatusTemplate.prototype, "_categoryId", {
+                get: $util.oneOfGetter($oneOfFields = ["categoryId"]),
                 set: $util.oneOfSetter($oneOfFields)
             });
 
@@ -2879,6 +2916,10 @@ $root.StatusAttributions = (function() {
                     writer.uint32(/* id 2, wireType 2 =*/18).string(message.templateName);
                 if (message.thumbnailUrl != null && Object.hasOwnProperty.call(message, "thumbnailUrl"))
                     writer.uint32(/* id 3, wireType 2 =*/26).string(message.thumbnailUrl);
+                if (message.isAiGenerated != null && Object.hasOwnProperty.call(message, "isAiGenerated"))
+                    writer.uint32(/* id 4, wireType 0 =*/32).bool(message.isAiGenerated);
+                if (message.categoryId != null && Object.hasOwnProperty.call(message, "categoryId"))
+                    writer.uint32(/* id 5, wireType 2 =*/42).string(message.categoryId);
                 return writer;
             };
 
@@ -2925,6 +2966,14 @@ $root.StatusAttributions = (function() {
                         }
                     case 3: {
                             message.thumbnailUrl = reader.string();
+                            break;
+                        }
+                    case 4: {
+                            message.isAiGenerated = reader.bool();
+                            break;
+                        }
+                    case 5: {
+                            message.categoryId = reader.string();
                             break;
                         }
                     default:
@@ -2978,6 +3027,16 @@ $root.StatusAttributions = (function() {
                     if (!$util.isString(message.thumbnailUrl))
                         return "thumbnailUrl: string expected";
                 }
+                if (message.isAiGenerated != null && message.hasOwnProperty("isAiGenerated")) {
+                    properties._isAiGenerated = 1;
+                    if (typeof message.isAiGenerated !== "boolean")
+                        return "isAiGenerated: boolean expected";
+                }
+                if (message.categoryId != null && message.hasOwnProperty("categoryId")) {
+                    properties._categoryId = 1;
+                    if (!$util.isString(message.categoryId))
+                        return "categoryId: string expected";
+                }
                 return null;
             };
 
@@ -2999,6 +3058,10 @@ $root.StatusAttributions = (function() {
                     message.templateName = String(object.templateName);
                 if (object.thumbnailUrl != null)
                     message.thumbnailUrl = String(object.thumbnailUrl);
+                if (object.isAiGenerated != null)
+                    message.isAiGenerated = Boolean(object.isAiGenerated);
+                if (object.categoryId != null)
+                    message.categoryId = String(object.categoryId);
                 return message;
             };
 
@@ -3029,6 +3092,16 @@ $root.StatusAttributions = (function() {
                     object.thumbnailUrl = message.thumbnailUrl;
                     if (options.oneofs)
                         object._thumbnailUrl = "thumbnailUrl";
+                }
+                if (message.isAiGenerated != null && message.hasOwnProperty("isAiGenerated")) {
+                    object.isAiGenerated = message.isAiGenerated;
+                    if (options.oneofs)
+                        object._isAiGenerated = "isAiGenerated";
+                }
+                if (message.categoryId != null && message.hasOwnProperty("categoryId")) {
+                    object.categoryId = message.categoryId;
+                    if (options.oneofs)
+                        object._categoryId = "categoryId";
                 }
                 return object;
             };

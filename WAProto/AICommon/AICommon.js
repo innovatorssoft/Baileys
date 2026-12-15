@@ -9060,6 +9060,8 @@ $root.AICommon = (function() {
          * @property {AICommon.IBotHistoryShareMetadata|null} [botHistoryShareMetadata] BotMetadata botHistoryShareMetadata
          * @property {boolean|null} [responseStoppedByUser] BotMetadata responseStoppedByUser
          * @property {AICommon.IBotInterjectionMetadata|null} [interjectionMetadata] BotMetadata interjectionMetadata
+         * @property {AICommon.IBotResponsePartMetadata|null} [responsePartMetadata] BotMetadata responsePartMetadata
+         * @property {AICommon.IBotPromptTemplateMetadata|null} [promptTemplateMetadata] BotMetadata promptTemplateMetadata
          * @property {Uint8Array|null} [internalMetadata] BotMetadata internalMetadata
          */
 
@@ -9431,6 +9433,22 @@ $root.AICommon = (function() {
         BotMetadata.prototype.interjectionMetadata = null;
 
         /**
+         * BotMetadata responsePartMetadata.
+         * @member {AICommon.IBotResponsePartMetadata|null|undefined} responsePartMetadata
+         * @memberof AICommon.BotMetadata
+         * @instance
+         */
+        BotMetadata.prototype.responsePartMetadata = null;
+
+        /**
+         * BotMetadata promptTemplateMetadata.
+         * @member {AICommon.IBotPromptTemplateMetadata|null|undefined} promptTemplateMetadata
+         * @memberof AICommon.BotMetadata
+         * @instance
+         */
+        BotMetadata.prototype.promptTemplateMetadata = null;
+
+        /**
          * BotMetadata internalMetadata.
          * @member {Uint8Array|null|undefined} internalMetadata
          * @memberof AICommon.BotMetadata
@@ -9706,6 +9724,18 @@ $root.AICommon = (function() {
         });
 
         // Virtual OneOf for proto3 optional field
+        Object.defineProperty(BotMetadata.prototype, "_responsePartMetadata", {
+            get: $util.oneOfGetter($oneOfFields = ["responsePartMetadata"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(BotMetadata.prototype, "_promptTemplateMetadata", {
+            get: $util.oneOfGetter($oneOfFields = ["promptTemplateMetadata"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
         Object.defineProperty(BotMetadata.prototype, "_internalMetadata", {
             get: $util.oneOfGetter($oneOfFields = ["internalMetadata"]),
             set: $util.oneOfSetter($oneOfFields)
@@ -9823,6 +9853,10 @@ $root.AICommon = (function() {
                 writer.uint32(/* id 44, wireType 0 =*/352).bool(message.responseStoppedByUser);
             if (message.interjectionMetadata != null && Object.hasOwnProperty.call(message, "interjectionMetadata"))
                 $root.AICommon.BotInterjectionMetadata.encode(message.interjectionMetadata, writer.uint32(/* id 45, wireType 2 =*/362).fork()).ldelim();
+            if (message.responsePartMetadata != null && Object.hasOwnProperty.call(message, "responsePartMetadata"))
+                $root.AICommon.BotResponsePartMetadata.encode(message.responsePartMetadata, writer.uint32(/* id 46, wireType 2 =*/370).fork()).ldelim();
+            if (message.promptTemplateMetadata != null && Object.hasOwnProperty.call(message, "promptTemplateMetadata"))
+                $root.AICommon.BotPromptTemplateMetadata.encode(message.promptTemplateMetadata, writer.uint32(/* id 47, wireType 2 =*/378).fork()).ldelim();
             if (message.internalMetadata != null && Object.hasOwnProperty.call(message, "internalMetadata"))
                 writer.uint32(/* id 999, wireType 2 =*/7994).bytes(message.internalMetadata);
             return writer;
@@ -10035,6 +10069,14 @@ $root.AICommon = (function() {
                     }
                 case 45: {
                         message.interjectionMetadata = $root.AICommon.BotInterjectionMetadata.decode(reader, reader.uint32());
+                        break;
+                    }
+                case 46: {
+                        message.responsePartMetadata = $root.AICommon.BotResponsePartMetadata.decode(reader, reader.uint32());
+                        break;
+                    }
+                case 47: {
+                        message.promptTemplateMetadata = $root.AICommon.BotPromptTemplateMetadata.decode(reader, reader.uint32());
                         break;
                     }
                 case 999: {
@@ -10405,6 +10447,22 @@ $root.AICommon = (function() {
                         return "interjectionMetadata." + error;
                 }
             }
+            if (message.responsePartMetadata != null && message.hasOwnProperty("responsePartMetadata")) {
+                properties._responsePartMetadata = 1;
+                {
+                    var error = $root.AICommon.BotResponsePartMetadata.verify(message.responsePartMetadata);
+                    if (error)
+                        return "responsePartMetadata." + error;
+                }
+            }
+            if (message.promptTemplateMetadata != null && message.hasOwnProperty("promptTemplateMetadata")) {
+                properties._promptTemplateMetadata = 1;
+                {
+                    var error = $root.AICommon.BotPromptTemplateMetadata.verify(message.promptTemplateMetadata);
+                    if (error)
+                        return "promptTemplateMetadata." + error;
+                }
+            }
             if (message.internalMetadata != null && message.hasOwnProperty("internalMetadata")) {
                 properties._internalMetadata = 1;
                 if (!(message.internalMetadata && typeof message.internalMetadata.length === "number" || $util.isString(message.internalMetadata)))
@@ -10623,6 +10681,16 @@ $root.AICommon = (function() {
                 if (typeof object.interjectionMetadata !== "object")
                     throw TypeError(".AICommon.BotMetadata.interjectionMetadata: object expected");
                 message.interjectionMetadata = $root.AICommon.BotInterjectionMetadata.fromObject(object.interjectionMetadata);
+            }
+            if (object.responsePartMetadata != null) {
+                if (typeof object.responsePartMetadata !== "object")
+                    throw TypeError(".AICommon.BotMetadata.responsePartMetadata: object expected");
+                message.responsePartMetadata = $root.AICommon.BotResponsePartMetadata.fromObject(object.responsePartMetadata);
+            }
+            if (object.promptTemplateMetadata != null) {
+                if (typeof object.promptTemplateMetadata !== "object")
+                    throw TypeError(".AICommon.BotMetadata.promptTemplateMetadata: object expected");
+                message.promptTemplateMetadata = $root.AICommon.BotPromptTemplateMetadata.fromObject(object.promptTemplateMetadata);
             }
             if (object.internalMetadata != null)
                 if (typeof object.internalMetadata === "string")
@@ -10865,6 +10933,16 @@ $root.AICommon = (function() {
                 if (options.oneofs)
                     object._interjectionMetadata = "interjectionMetadata";
             }
+            if (message.responsePartMetadata != null && message.hasOwnProperty("responsePartMetadata")) {
+                object.responsePartMetadata = $root.AICommon.BotResponsePartMetadata.toObject(message.responsePartMetadata, options);
+                if (options.oneofs)
+                    object._responsePartMetadata = "responsePartMetadata";
+            }
+            if (message.promptTemplateMetadata != null && message.hasOwnProperty("promptTemplateMetadata")) {
+                object.promptTemplateMetadata = $root.AICommon.BotPromptTemplateMetadata.toObject(message.promptTemplateMetadata, options);
+                if (options.oneofs)
+                    object._promptTemplateMetadata = "promptTemplateMetadata";
+            }
             if (message.internalMetadata != null && message.hasOwnProperty("internalMetadata")) {
                 object.internalMetadata = options.bytes === String ? $util.base64.encode(message.internalMetadata, 0, message.internalMetadata.length) : options.bytes === Array ? Array.prototype.slice.call(message.internalMetadata) : message.internalMetadata;
                 if (options.oneofs)
@@ -10900,6 +10978,442 @@ $root.AICommon = (function() {
         };
 
         return BotMetadata;
+    })();
+
+    AICommon.BotPromptTemplateMetadata = (function() {
+
+        /**
+         * Properties of a BotPromptTemplateMetadata.
+         * @memberof AICommon
+         * @interface IBotPromptTemplateMetadata
+         * @property {string|null} [promptKey] BotPromptTemplateMetadata promptKey
+         */
+
+        /**
+         * Constructs a new BotPromptTemplateMetadata.
+         * @memberof AICommon
+         * @classdesc Represents a BotPromptTemplateMetadata.
+         * @implements IBotPromptTemplateMetadata
+         * @constructor
+         * @param {AICommon.IBotPromptTemplateMetadata=} [properties] Properties to set
+         */
+        function BotPromptTemplateMetadata(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * BotPromptTemplateMetadata promptKey.
+         * @member {string|null|undefined} promptKey
+         * @memberof AICommon.BotPromptTemplateMetadata
+         * @instance
+         */
+        BotPromptTemplateMetadata.prototype.promptKey = null;
+
+        // OneOf field names bound to virtual getters and setters
+        var $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(BotPromptTemplateMetadata.prototype, "_promptKey", {
+            get: $util.oneOfGetter($oneOfFields = ["promptKey"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        /**
+         * Creates a new BotPromptTemplateMetadata instance using the specified properties.
+         * @function create
+         * @memberof AICommon.BotPromptTemplateMetadata
+         * @static
+         * @param {AICommon.IBotPromptTemplateMetadata=} [properties] Properties to set
+         * @returns {AICommon.BotPromptTemplateMetadata} BotPromptTemplateMetadata instance
+         */
+        BotPromptTemplateMetadata.create = function create(properties) {
+            return new BotPromptTemplateMetadata(properties);
+        };
+
+        /**
+         * Encodes the specified BotPromptTemplateMetadata message. Does not implicitly {@link AICommon.BotPromptTemplateMetadata.verify|verify} messages.
+         * @function encode
+         * @memberof AICommon.BotPromptTemplateMetadata
+         * @static
+         * @param {AICommon.IBotPromptTemplateMetadata} message BotPromptTemplateMetadata message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        BotPromptTemplateMetadata.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.promptKey != null && Object.hasOwnProperty.call(message, "promptKey"))
+                writer.uint32(/* id 1, wireType 2 =*/10).string(message.promptKey);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified BotPromptTemplateMetadata message, length delimited. Does not implicitly {@link AICommon.BotPromptTemplateMetadata.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof AICommon.BotPromptTemplateMetadata
+         * @static
+         * @param {AICommon.IBotPromptTemplateMetadata} message BotPromptTemplateMetadata message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        BotPromptTemplateMetadata.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a BotPromptTemplateMetadata message from the specified reader or buffer.
+         * @function decode
+         * @memberof AICommon.BotPromptTemplateMetadata
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {AICommon.BotPromptTemplateMetadata} BotPromptTemplateMetadata
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        BotPromptTemplateMetadata.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.AICommon.BotPromptTemplateMetadata();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.promptKey = reader.string();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a BotPromptTemplateMetadata message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof AICommon.BotPromptTemplateMetadata
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {AICommon.BotPromptTemplateMetadata} BotPromptTemplateMetadata
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        BotPromptTemplateMetadata.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a BotPromptTemplateMetadata message.
+         * @function verify
+         * @memberof AICommon.BotPromptTemplateMetadata
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        BotPromptTemplateMetadata.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            var properties = {};
+            if (message.promptKey != null && message.hasOwnProperty("promptKey")) {
+                properties._promptKey = 1;
+                if (!$util.isString(message.promptKey))
+                    return "promptKey: string expected";
+            }
+            return null;
+        };
+
+        /**
+         * Creates a BotPromptTemplateMetadata message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof AICommon.BotPromptTemplateMetadata
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {AICommon.BotPromptTemplateMetadata} BotPromptTemplateMetadata
+         */
+        BotPromptTemplateMetadata.fromObject = function fromObject(object) {
+            if (object instanceof $root.AICommon.BotPromptTemplateMetadata)
+                return object;
+            var message = new $root.AICommon.BotPromptTemplateMetadata();
+            if (object.promptKey != null)
+                message.promptKey = String(object.promptKey);
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a BotPromptTemplateMetadata message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof AICommon.BotPromptTemplateMetadata
+         * @static
+         * @param {AICommon.BotPromptTemplateMetadata} message BotPromptTemplateMetadata
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        BotPromptTemplateMetadata.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (message.promptKey != null && message.hasOwnProperty("promptKey")) {
+                object.promptKey = message.promptKey;
+                if (options.oneofs)
+                    object._promptKey = "promptKey";
+            }
+            return object;
+        };
+
+        /**
+         * Converts this BotPromptTemplateMetadata to JSON.
+         * @function toJSON
+         * @memberof AICommon.BotPromptTemplateMetadata
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        BotPromptTemplateMetadata.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for BotPromptTemplateMetadata
+         * @function getTypeUrl
+         * @memberof AICommon.BotPromptTemplateMetadata
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        BotPromptTemplateMetadata.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/AICommon.BotPromptTemplateMetadata";
+        };
+
+        return BotPromptTemplateMetadata;
+    })();
+
+    AICommon.BotResponsePartMetadata = (function() {
+
+        /**
+         * Properties of a BotResponsePartMetadata.
+         * @memberof AICommon
+         * @interface IBotResponsePartMetadata
+         * @property {boolean|null} [morePartsExpected] BotResponsePartMetadata morePartsExpected
+         */
+
+        /**
+         * Constructs a new BotResponsePartMetadata.
+         * @memberof AICommon
+         * @classdesc Represents a BotResponsePartMetadata.
+         * @implements IBotResponsePartMetadata
+         * @constructor
+         * @param {AICommon.IBotResponsePartMetadata=} [properties] Properties to set
+         */
+        function BotResponsePartMetadata(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * BotResponsePartMetadata morePartsExpected.
+         * @member {boolean|null|undefined} morePartsExpected
+         * @memberof AICommon.BotResponsePartMetadata
+         * @instance
+         */
+        BotResponsePartMetadata.prototype.morePartsExpected = null;
+
+        // OneOf field names bound to virtual getters and setters
+        var $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(BotResponsePartMetadata.prototype, "_morePartsExpected", {
+            get: $util.oneOfGetter($oneOfFields = ["morePartsExpected"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        /**
+         * Creates a new BotResponsePartMetadata instance using the specified properties.
+         * @function create
+         * @memberof AICommon.BotResponsePartMetadata
+         * @static
+         * @param {AICommon.IBotResponsePartMetadata=} [properties] Properties to set
+         * @returns {AICommon.BotResponsePartMetadata} BotResponsePartMetadata instance
+         */
+        BotResponsePartMetadata.create = function create(properties) {
+            return new BotResponsePartMetadata(properties);
+        };
+
+        /**
+         * Encodes the specified BotResponsePartMetadata message. Does not implicitly {@link AICommon.BotResponsePartMetadata.verify|verify} messages.
+         * @function encode
+         * @memberof AICommon.BotResponsePartMetadata
+         * @static
+         * @param {AICommon.IBotResponsePartMetadata} message BotResponsePartMetadata message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        BotResponsePartMetadata.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.morePartsExpected != null && Object.hasOwnProperty.call(message, "morePartsExpected"))
+                writer.uint32(/* id 1, wireType 0 =*/8).bool(message.morePartsExpected);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified BotResponsePartMetadata message, length delimited. Does not implicitly {@link AICommon.BotResponsePartMetadata.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof AICommon.BotResponsePartMetadata
+         * @static
+         * @param {AICommon.IBotResponsePartMetadata} message BotResponsePartMetadata message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        BotResponsePartMetadata.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a BotResponsePartMetadata message from the specified reader or buffer.
+         * @function decode
+         * @memberof AICommon.BotResponsePartMetadata
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {AICommon.BotResponsePartMetadata} BotResponsePartMetadata
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        BotResponsePartMetadata.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.AICommon.BotResponsePartMetadata();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.morePartsExpected = reader.bool();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a BotResponsePartMetadata message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof AICommon.BotResponsePartMetadata
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {AICommon.BotResponsePartMetadata} BotResponsePartMetadata
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        BotResponsePartMetadata.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a BotResponsePartMetadata message.
+         * @function verify
+         * @memberof AICommon.BotResponsePartMetadata
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        BotResponsePartMetadata.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            var properties = {};
+            if (message.morePartsExpected != null && message.hasOwnProperty("morePartsExpected")) {
+                properties._morePartsExpected = 1;
+                if (typeof message.morePartsExpected !== "boolean")
+                    return "morePartsExpected: boolean expected";
+            }
+            return null;
+        };
+
+        /**
+         * Creates a BotResponsePartMetadata message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof AICommon.BotResponsePartMetadata
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {AICommon.BotResponsePartMetadata} BotResponsePartMetadata
+         */
+        BotResponsePartMetadata.fromObject = function fromObject(object) {
+            if (object instanceof $root.AICommon.BotResponsePartMetadata)
+                return object;
+            var message = new $root.AICommon.BotResponsePartMetadata();
+            if (object.morePartsExpected != null)
+                message.morePartsExpected = Boolean(object.morePartsExpected);
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a BotResponsePartMetadata message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof AICommon.BotResponsePartMetadata
+         * @static
+         * @param {AICommon.BotResponsePartMetadata} message BotResponsePartMetadata
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        BotResponsePartMetadata.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (message.morePartsExpected != null && message.hasOwnProperty("morePartsExpected")) {
+                object.morePartsExpected = message.morePartsExpected;
+                if (options.oneofs)
+                    object._morePartsExpected = "morePartsExpected";
+            }
+            return object;
+        };
+
+        /**
+         * Converts this BotResponsePartMetadata to JSON.
+         * @function toJSON
+         * @memberof AICommon.BotResponsePartMetadata
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        BotResponsePartMetadata.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for BotResponsePartMetadata
+         * @function getTypeUrl
+         * @memberof AICommon.BotResponsePartMetadata
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        BotResponsePartMetadata.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/AICommon.BotResponsePartMetadata";
+        };
+
+        return BotResponsePartMetadata;
     })();
 
     AICommon.BotInterjectionMetadata = (function() {
@@ -19184,6 +19698,9 @@ $root.AICommon = (function() {
                     case 94:
                     case 95:
                     case 96:
+                    case 97:
+                    case 98:
+                    case 99:
                         break;
                     }
             }
@@ -19601,6 +20118,18 @@ $root.AICommon = (function() {
                     case 96:
                         message.capabilities[i] = 96;
                         break;
+                    case "RICH_RESPONSE_SIDE_BY_SIDE_PARALLEL_STREAMING":
+                    case 97:
+                        message.capabilities[i] = 97;
+                        break;
+                    case "AI_MUSE_WALLET_SETUP_UR_ENABLED":
+                    case 98:
+                        message.capabilities[i] = 98;
+                        break;
+                    case "AI_MUSE_WALLET_SETUP_ADD_CARD_ENABLED":
+                    case 99:
+                        message.capabilities[i] = 99;
+                        break;
                     }
             }
             return message;
@@ -19756,6 +20285,9 @@ $root.AICommon = (function() {
          * @property {number} AI_RICH_RESPONSE_A2UI_CARDS_ENABLED=94 AI_RICH_RESPONSE_A2UI_CARDS_ENABLED value
          * @property {number} AI_RICH_RESPONSE_READ_ALOUD_LENGTH_APPROXIMATION_ENABLED=95 AI_RICH_RESPONSE_READ_ALOUD_LENGTH_APPROXIMATION_ENABLED value
          * @property {number} AI_RICH_RESPONSE_READ_ALOUD_ACTION_TRAY_ENABLED=96 AI_RICH_RESPONSE_READ_ALOUD_ACTION_TRAY_ENABLED value
+         * @property {number} RICH_RESPONSE_SIDE_BY_SIDE_PARALLEL_STREAMING=97 RICH_RESPONSE_SIDE_BY_SIDE_PARALLEL_STREAMING value
+         * @property {number} AI_MUSE_WALLET_SETUP_UR_ENABLED=98 AI_MUSE_WALLET_SETUP_UR_ENABLED value
+         * @property {number} AI_MUSE_WALLET_SETUP_ADD_CARD_ENABLED=99 AI_MUSE_WALLET_SETUP_ADD_CARD_ENABLED value
          */
         BotCapabilityMetadata.BotCapabilityType = (function() {
             var valuesById = {}, values = Object.create(valuesById);
@@ -19856,6 +20388,9 @@ $root.AICommon = (function() {
             values[valuesById[94] = "AI_RICH_RESPONSE_A2UI_CARDS_ENABLED"] = 94;
             values[valuesById[95] = "AI_RICH_RESPONSE_READ_ALOUD_LENGTH_APPROXIMATION_ENABLED"] = 95;
             values[valuesById[96] = "AI_RICH_RESPONSE_READ_ALOUD_ACTION_TRAY_ENABLED"] = 96;
+            values[valuesById[97] = "RICH_RESPONSE_SIDE_BY_SIDE_PARALLEL_STREAMING"] = 97;
+            values[valuesById[98] = "AI_MUSE_WALLET_SETUP_UR_ENABLED"] = 98;
+            values[valuesById[99] = "AI_MUSE_WALLET_SETUP_ADD_CARD_ENABLED"] = 99;
             return values;
         })();
 

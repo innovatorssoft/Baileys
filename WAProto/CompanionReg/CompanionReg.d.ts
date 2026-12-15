@@ -148,6 +148,272 @@ export namespace CompanionReg {
         public static getTypeUrl(typeUrlPrefix?: string): string;
     }
 
+    /** Properties of a CompanionRecoverySessionSigned. */
+    interface ICompanionRecoverySessionSigned {
+
+        /** CompanionRecoverySessionSigned companionRecoverySession */
+        companionRecoverySession?: (Uint8Array|null);
+
+        /** CompanionRecoverySessionSigned sessionSignature */
+        sessionSignature?: (Uint8Array|null);
+
+        /** CompanionRecoverySessionSigned delegationSignature */
+        delegationSignature?: (Uint8Array|null);
+
+        /** CompanionRecoverySessionSigned companionRecoveryPubKey */
+        companionRecoveryPubKey?: (Uint8Array|null);
+
+        /** CompanionRecoverySessionSigned companionRecoveryTimestamp */
+        companionRecoveryTimestamp?: (number|Long|null);
+
+        /** CompanionRecoverySessionSigned companionRecoveryKeyOriginalSig */
+        companionRecoveryKeyOriginalSig?: (Uint8Array|null);
+
+        /** CompanionRecoverySessionSigned companionRecoveryKeyNewSig */
+        companionRecoveryKeyNewSig?: (Uint8Array|null);
+
+        /** CompanionRecoverySessionSigned companionIdentityPubKey */
+        companionIdentityPubKey?: (Uint8Array|null);
+
+        /** CompanionRecoverySessionSigned companionKemCiphertext */
+        companionKemCiphertext?: (Uint8Array|null);
+    }
+
+    /** Represents a CompanionRecoverySessionSigned. */
+    class CompanionRecoverySessionSigned implements ICompanionRecoverySessionSigned {
+
+        /**
+         * Constructs a new CompanionRecoverySessionSigned.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: CompanionReg.ICompanionRecoverySessionSigned);
+
+        /** CompanionRecoverySessionSigned companionRecoverySession. */
+        public companionRecoverySession?: (Uint8Array|null);
+
+        /** CompanionRecoverySessionSigned sessionSignature. */
+        public sessionSignature?: (Uint8Array|null);
+
+        /** CompanionRecoverySessionSigned delegationSignature. */
+        public delegationSignature?: (Uint8Array|null);
+
+        /** CompanionRecoverySessionSigned companionRecoveryPubKey. */
+        public companionRecoveryPubKey?: (Uint8Array|null);
+
+        /** CompanionRecoverySessionSigned companionRecoveryTimestamp. */
+        public companionRecoveryTimestamp?: (number|Long|null);
+
+        /** CompanionRecoverySessionSigned companionRecoveryKeyOriginalSig. */
+        public companionRecoveryKeyOriginalSig?: (Uint8Array|null);
+
+        /** CompanionRecoverySessionSigned companionRecoveryKeyNewSig. */
+        public companionRecoveryKeyNewSig?: (Uint8Array|null);
+
+        /** CompanionRecoverySessionSigned companionIdentityPubKey. */
+        public companionIdentityPubKey?: (Uint8Array|null);
+
+        /** CompanionRecoverySessionSigned companionKemCiphertext. */
+        public companionKemCiphertext?: (Uint8Array|null);
+
+        /**
+         * Creates a new CompanionRecoverySessionSigned instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns CompanionRecoverySessionSigned instance
+         */
+        public static create(properties?: CompanionReg.ICompanionRecoverySessionSigned): CompanionReg.CompanionRecoverySessionSigned;
+
+        /**
+         * Encodes the specified CompanionRecoverySessionSigned message. Does not implicitly {@link CompanionReg.CompanionRecoverySessionSigned.verify|verify} messages.
+         * @param message CompanionRecoverySessionSigned message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: CompanionReg.ICompanionRecoverySessionSigned, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified CompanionRecoverySessionSigned message, length delimited. Does not implicitly {@link CompanionReg.CompanionRecoverySessionSigned.verify|verify} messages.
+         * @param message CompanionRecoverySessionSigned message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: CompanionReg.ICompanionRecoverySessionSigned, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a CompanionRecoverySessionSigned message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns CompanionRecoverySessionSigned
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): CompanionReg.CompanionRecoverySessionSigned;
+
+        /**
+         * Decodes a CompanionRecoverySessionSigned message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns CompanionRecoverySessionSigned
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): CompanionReg.CompanionRecoverySessionSigned;
+
+        /**
+         * Verifies a CompanionRecoverySessionSigned message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a CompanionRecoverySessionSigned message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns CompanionRecoverySessionSigned
+         */
+        public static fromObject(object: { [k: string]: any }): CompanionReg.CompanionRecoverySessionSigned;
+
+        /**
+         * Creates a plain object from a CompanionRecoverySessionSigned message. Also converts values to other types if specified.
+         * @param message CompanionRecoverySessionSigned
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: CompanionReg.CompanionRecoverySessionSigned, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this CompanionRecoverySessionSigned to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for CompanionRecoverySessionSigned
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a CompanionRecoverySession. */
+    interface ICompanionRecoverySession {
+
+        /** CompanionRecoverySession recoverySessionPubKey */
+        recoverySessionPubKey?: (Uint8Array|null);
+
+        /** CompanionRecoverySession timestamp */
+        timestamp?: (number|Long|null);
+
+        /** CompanionRecoverySession primaryRecoveryPubKey */
+        primaryRecoveryPubKey?: (Uint8Array|null);
+
+        /** CompanionRecoverySession primaryIdentityPubKey */
+        primaryIdentityPubKey?: (Uint8Array|null);
+
+        /** CompanionRecoverySession originalCompanionIdentityPubKey */
+        originalCompanionIdentityPubKey?: (Uint8Array|null);
+    }
+
+    /** Represents a CompanionRecoverySession. */
+    class CompanionRecoverySession implements ICompanionRecoverySession {
+
+        /**
+         * Constructs a new CompanionRecoverySession.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: CompanionReg.ICompanionRecoverySession);
+
+        /** CompanionRecoverySession recoverySessionPubKey. */
+        public recoverySessionPubKey?: (Uint8Array|null);
+
+        /** CompanionRecoverySession timestamp. */
+        public timestamp?: (number|Long|null);
+
+        /** CompanionRecoverySession primaryRecoveryPubKey. */
+        public primaryRecoveryPubKey?: (Uint8Array|null);
+
+        /** CompanionRecoverySession primaryIdentityPubKey. */
+        public primaryIdentityPubKey?: (Uint8Array|null);
+
+        /** CompanionRecoverySession originalCompanionIdentityPubKey. */
+        public originalCompanionIdentityPubKey?: (Uint8Array|null);
+
+        /**
+         * Creates a new CompanionRecoverySession instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns CompanionRecoverySession instance
+         */
+        public static create(properties?: CompanionReg.ICompanionRecoverySession): CompanionReg.CompanionRecoverySession;
+
+        /**
+         * Encodes the specified CompanionRecoverySession message. Does not implicitly {@link CompanionReg.CompanionRecoverySession.verify|verify} messages.
+         * @param message CompanionRecoverySession message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: CompanionReg.ICompanionRecoverySession, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified CompanionRecoverySession message, length delimited. Does not implicitly {@link CompanionReg.CompanionRecoverySession.verify|verify} messages.
+         * @param message CompanionRecoverySession message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: CompanionReg.ICompanionRecoverySession, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a CompanionRecoverySession message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns CompanionRecoverySession
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): CompanionReg.CompanionRecoverySession;
+
+        /**
+         * Decodes a CompanionRecoverySession message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns CompanionRecoverySession
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): CompanionReg.CompanionRecoverySession;
+
+        /**
+         * Verifies a CompanionRecoverySession message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a CompanionRecoverySession message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns CompanionRecoverySession
+         */
+        public static fromObject(object: { [k: string]: any }): CompanionReg.CompanionRecoverySession;
+
+        /**
+         * Creates a plain object from a CompanionRecoverySession message. Also converts values to other types if specified.
+         * @param message CompanionRecoverySession
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: CompanionReg.CompanionRecoverySession, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this CompanionRecoverySession to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for CompanionRecoverySession
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
     /** Properties of an EncryptedPairingRequest. */
     interface IEncryptedPairingRequest {
 
@@ -360,6 +626,109 @@ export namespace CompanionReg {
         public static getTypeUrl(typeUrlPrefix?: string): string;
     }
 
+    /** Properties of a PrimaryPayload. */
+    interface IPrimaryPayload {
+
+        /** PrimaryPayload primaryEphemeralIdentity */
+        primaryEphemeralIdentity?: (Uint8Array|null);
+
+        /** PrimaryPayload shortcakeMessage2 */
+        shortcakeMessage2?: (Uint8Array|null);
+    }
+
+    /** Represents a PrimaryPayload. */
+    class PrimaryPayload implements IPrimaryPayload {
+
+        /**
+         * Constructs a new PrimaryPayload.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: CompanionReg.IPrimaryPayload);
+
+        /** PrimaryPayload primaryEphemeralIdentity. */
+        public primaryEphemeralIdentity?: (Uint8Array|null);
+
+        /** PrimaryPayload shortcakeMessage2. */
+        public shortcakeMessage2?: (Uint8Array|null);
+
+        /**
+         * Creates a new PrimaryPayload instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns PrimaryPayload instance
+         */
+        public static create(properties?: CompanionReg.IPrimaryPayload): CompanionReg.PrimaryPayload;
+
+        /**
+         * Encodes the specified PrimaryPayload message. Does not implicitly {@link CompanionReg.PrimaryPayload.verify|verify} messages.
+         * @param message PrimaryPayload message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: CompanionReg.IPrimaryPayload, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified PrimaryPayload message, length delimited. Does not implicitly {@link CompanionReg.PrimaryPayload.verify|verify} messages.
+         * @param message PrimaryPayload message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: CompanionReg.IPrimaryPayload, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a PrimaryPayload message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns PrimaryPayload
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): CompanionReg.PrimaryPayload;
+
+        /**
+         * Decodes a PrimaryPayload message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns PrimaryPayload
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): CompanionReg.PrimaryPayload;
+
+        /**
+         * Verifies a PrimaryPayload message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a PrimaryPayload message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns PrimaryPayload
+         */
+        public static fromObject(object: { [k: string]: any }): CompanionReg.PrimaryPayload;
+
+        /**
+         * Creates a plain object from a PrimaryPayload message. Also converts values to other types if specified.
+         * @param message PrimaryPayload
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: CompanionReg.PrimaryPayload, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this PrimaryPayload to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for PrimaryPayload
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
     /** Properties of a PrimaryEphemeralIdentity. */
     interface IPrimaryEphemeralIdentity {
 
@@ -368,6 +737,12 @@ export namespace CompanionReg {
 
         /** PrimaryEphemeralIdentity nonce */
         nonce?: (Uint8Array|null);
+
+        /** PrimaryEphemeralIdentity selectedSuite */
+        selectedSuite?: (CompanionReg.ShortcakeSuite|null);
+
+        /** PrimaryEphemeralIdentity handoffSkip */
+        handoffSkip?: (boolean|null);
     }
 
     /** Represents a PrimaryEphemeralIdentity. */
@@ -384,6 +759,12 @@ export namespace CompanionReg {
 
         /** PrimaryEphemeralIdentity nonce. */
         public nonce?: (Uint8Array|null);
+
+        /** PrimaryEphemeralIdentity selectedSuite. */
+        public selectedSuite?: (CompanionReg.ShortcakeSuite|null);
+
+        /** PrimaryEphemeralIdentity handoffSkip. */
+        public handoffSkip?: (boolean|null);
 
         /**
          * Creates a new PrimaryEphemeralIdentity instance using the specified properties.
@@ -471,6 +852,9 @@ export namespace CompanionReg {
 
         /** ProloguePayload commitment */
         commitment?: (CompanionReg.ICompanionCommitment|null);
+
+        /** ProloguePayload shortcakeMessage1 */
+        shortcakeMessage1?: (Uint8Array|null);
     }
 
     /** Represents a ProloguePayload. */
@@ -487,6 +871,9 @@ export namespace CompanionReg {
 
         /** ProloguePayload commitment. */
         public commitment?: (CompanionReg.ICompanionCommitment|null);
+
+        /** ProloguePayload shortcakeMessage1. */
+        public shortcakeMessage1?: (Uint8Array|null);
 
         /**
          * Creates a new ProloguePayload instance using the specified properties.
@@ -674,6 +1061,9 @@ export namespace CompanionReg {
 
         /** CompanionEphemeralIdentity ref */
         ref?: (string|null);
+
+        /** CompanionEphemeralIdentity offeredSuite */
+        offeredSuite?: (CompanionReg.ShortcakeSuite|null);
     }
 
     /** Represents a CompanionEphemeralIdentity. */
@@ -693,6 +1083,9 @@ export namespace CompanionReg {
 
         /** CompanionEphemeralIdentity ref. */
         public ref?: (string|null);
+
+        /** CompanionEphemeralIdentity offeredSuite. */
+        public offeredSuite?: (CompanionReg.ShortcakeSuite|null);
 
         /**
          * Creates a new CompanionEphemeralIdentity instance using the specified properties.
@@ -1315,5 +1708,10 @@ export namespace CompanionReg {
             WAIL_ALEXA = 29,
             AUTOMOTIVE = 30
         }
+    }
+
+    /** ShortcakeSuite enum. */
+    enum ShortcakeSuite {
+        XWING = 1
     }
 }

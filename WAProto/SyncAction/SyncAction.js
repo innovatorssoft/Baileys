@@ -1115,6 +1115,8 @@ $root.SyncAction = (function() {
          * @property {SyncAction.SyncActionValue.ISharedDeviceSecretAction|null} [sharedDeviceSecretAction] SyncActionValue sharedDeviceSecretAction
          * @property {SyncAction.SyncActionValue.IHatchCVMSecretAction|null} [hatchCvmSecretAction] SyncActionValue hatchCvmSecretAction
          * @property {SyncAction.SyncActionValue.IBusinessFolderChatPreferenceAction|null} [businessFolderChatPreferenceAction] SyncActionValue businessFolderChatPreferenceAction
+         * @property {SyncAction.SyncActionValue.ITeeClusterAssignmentAction|null} [teeClusterAssignmentAction] SyncActionValue teeClusterAssignmentAction
+         * @property {SyncAction.SyncActionValue.IChannelsFolderChatPreferenceAction|null} [channelsFolderChatPreferenceAction] SyncActionValue channelsFolderChatPreferenceAction
          */
 
         /**
@@ -1876,6 +1878,22 @@ $root.SyncAction = (function() {
          */
         SyncActionValue.prototype.businessFolderChatPreferenceAction = null;
 
+        /**
+         * SyncActionValue teeClusterAssignmentAction.
+         * @member {SyncAction.SyncActionValue.ITeeClusterAssignmentAction|null|undefined} teeClusterAssignmentAction
+         * @memberof SyncAction.SyncActionValue
+         * @instance
+         */
+        SyncActionValue.prototype.teeClusterAssignmentAction = null;
+
+        /**
+         * SyncActionValue channelsFolderChatPreferenceAction.
+         * @member {SyncAction.SyncActionValue.IChannelsFolderChatPreferenceAction|null|undefined} channelsFolderChatPreferenceAction
+         * @memberof SyncAction.SyncActionValue
+         * @instance
+         */
+        SyncActionValue.prototype.channelsFolderChatPreferenceAction = null;
+
         // OneOf field names bound to virtual getters and setters
         var $oneOfFields;
 
@@ -2437,6 +2455,18 @@ $root.SyncAction = (function() {
             set: $util.oneOfSetter($oneOfFields)
         });
 
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(SyncActionValue.prototype, "_teeClusterAssignmentAction", {
+            get: $util.oneOfGetter($oneOfFields = ["teeClusterAssignmentAction"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(SyncActionValue.prototype, "_channelsFolderChatPreferenceAction", {
+            get: $util.oneOfGetter($oneOfFields = ["channelsFolderChatPreferenceAction"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
         /**
          * Creates a new SyncActionValue instance using the specified properties.
          * @function create
@@ -2647,6 +2677,10 @@ $root.SyncAction = (function() {
                 $root.SyncAction.SyncActionValue.HatchCVMSecretAction.encode(message.hatchCvmSecretAction, writer.uint32(/* id 101, wireType 2 =*/810).fork()).ldelim();
             if (message.businessFolderChatPreferenceAction != null && Object.hasOwnProperty.call(message, "businessFolderChatPreferenceAction"))
                 $root.SyncAction.SyncActionValue.BusinessFolderChatPreferenceAction.encode(message.businessFolderChatPreferenceAction, writer.uint32(/* id 102, wireType 2 =*/818).fork()).ldelim();
+            if (message.teeClusterAssignmentAction != null && Object.hasOwnProperty.call(message, "teeClusterAssignmentAction"))
+                $root.SyncAction.SyncActionValue.TeeClusterAssignmentAction.encode(message.teeClusterAssignmentAction, writer.uint32(/* id 103, wireType 2 =*/826).fork()).ldelim();
+            if (message.channelsFolderChatPreferenceAction != null && Object.hasOwnProperty.call(message, "channelsFolderChatPreferenceAction"))
+                $root.SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction.encode(message.channelsFolderChatPreferenceAction, writer.uint32(/* id 104, wireType 2 =*/834).fork()).ldelim();
             return writer;
         };
 
@@ -3053,6 +3087,14 @@ $root.SyncAction = (function() {
                     }
                 case 102: {
                         message.businessFolderChatPreferenceAction = $root.SyncAction.SyncActionValue.BusinessFolderChatPreferenceAction.decode(reader, reader.uint32());
+                        break;
+                    }
+                case 103: {
+                        message.teeClusterAssignmentAction = $root.SyncAction.SyncActionValue.TeeClusterAssignmentAction.decode(reader, reader.uint32());
+                        break;
+                    }
+                case 104: {
+                        message.channelsFolderChatPreferenceAction = $root.SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction.decode(reader, reader.uint32());
                         break;
                     }
                 default:
@@ -3832,6 +3874,22 @@ $root.SyncAction = (function() {
                         return "businessFolderChatPreferenceAction." + error;
                 }
             }
+            if (message.teeClusterAssignmentAction != null && message.hasOwnProperty("teeClusterAssignmentAction")) {
+                properties._teeClusterAssignmentAction = 1;
+                {
+                    var error = $root.SyncAction.SyncActionValue.TeeClusterAssignmentAction.verify(message.teeClusterAssignmentAction);
+                    if (error)
+                        return "teeClusterAssignmentAction." + error;
+                }
+            }
+            if (message.channelsFolderChatPreferenceAction != null && message.hasOwnProperty("channelsFolderChatPreferenceAction")) {
+                properties._channelsFolderChatPreferenceAction = 1;
+                {
+                    var error = $root.SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction.verify(message.channelsFolderChatPreferenceAction);
+                    if (error)
+                        return "channelsFolderChatPreferenceAction." + error;
+                }
+            }
             return null;
         };
 
@@ -4316,6 +4374,16 @@ $root.SyncAction = (function() {
                     throw TypeError(".SyncAction.SyncActionValue.businessFolderChatPreferenceAction: object expected");
                 message.businessFolderChatPreferenceAction = $root.SyncAction.SyncActionValue.BusinessFolderChatPreferenceAction.fromObject(object.businessFolderChatPreferenceAction);
             }
+            if (object.teeClusterAssignmentAction != null) {
+                if (typeof object.teeClusterAssignmentAction !== "object")
+                    throw TypeError(".SyncAction.SyncActionValue.teeClusterAssignmentAction: object expected");
+                message.teeClusterAssignmentAction = $root.SyncAction.SyncActionValue.TeeClusterAssignmentAction.fromObject(object.teeClusterAssignmentAction);
+            }
+            if (object.channelsFolderChatPreferenceAction != null) {
+                if (typeof object.channelsFolderChatPreferenceAction !== "object")
+                    throw TypeError(".SyncAction.SyncActionValue.channelsFolderChatPreferenceAction: object expected");
+                message.channelsFolderChatPreferenceAction = $root.SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction.fromObject(object.channelsFolderChatPreferenceAction);
+            }
             return message;
         };
 
@@ -4799,6 +4867,16 @@ $root.SyncAction = (function() {
                 object.businessFolderChatPreferenceAction = $root.SyncAction.SyncActionValue.BusinessFolderChatPreferenceAction.toObject(message.businessFolderChatPreferenceAction, options);
                 if (options.oneofs)
                     object._businessFolderChatPreferenceAction = "businessFolderChatPreferenceAction";
+            }
+            if (message.teeClusterAssignmentAction != null && message.hasOwnProperty("teeClusterAssignmentAction")) {
+                object.teeClusterAssignmentAction = $root.SyncAction.SyncActionValue.TeeClusterAssignmentAction.toObject(message.teeClusterAssignmentAction, options);
+                if (options.oneofs)
+                    object._teeClusterAssignmentAction = "teeClusterAssignmentAction";
+            }
+            if (message.channelsFolderChatPreferenceAction != null && message.hasOwnProperty("channelsFolderChatPreferenceAction")) {
+                object.channelsFolderChatPreferenceAction = $root.SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction.toObject(message.channelsFolderChatPreferenceAction, options);
+                if (options.oneofs)
+                    object._channelsFolderChatPreferenceAction = "channelsFolderChatPreferenceAction";
             }
             return object;
         };
@@ -9684,7 +9762,7 @@ $root.SyncAction = (function() {
                 case 0:
                     message.preference = 0;
                     break;
-                case "BUSINESS_FOLDER_CHAT_PREFERENCE_AUTOMATIC":
+                case "BUSINESS_FOLDER_CHAT_PREFERENCE_NONE":
                 case 1:
                     message.preference = 1;
                     break;
@@ -9752,14 +9830,14 @@ $root.SyncAction = (function() {
              * @name SyncAction.SyncActionValue.BusinessFolderChatPreferenceAction.BusinessFolderChatPreference
              * @enum {number}
              * @property {number} BUSINESS_FOLDER_CHAT_PREFERENCE_UNKNOWN=0 BUSINESS_FOLDER_CHAT_PREFERENCE_UNKNOWN value
-             * @property {number} BUSINESS_FOLDER_CHAT_PREFERENCE_AUTOMATIC=1 BUSINESS_FOLDER_CHAT_PREFERENCE_AUTOMATIC value
+             * @property {number} BUSINESS_FOLDER_CHAT_PREFERENCE_NONE=1 BUSINESS_FOLDER_CHAT_PREFERENCE_NONE value
              * @property {number} BUSINESS_FOLDER_CHAT_PREFERENCE_INBOX=2 BUSINESS_FOLDER_CHAT_PREFERENCE_INBOX value
              * @property {number} BUSINESS_FOLDER_CHAT_PREFERENCE_BUSINESS=3 BUSINESS_FOLDER_CHAT_PREFERENCE_BUSINESS value
              */
             BusinessFolderChatPreferenceAction.BusinessFolderChatPreference = (function() {
                 var valuesById = {}, values = Object.create(valuesById);
                 values[valuesById[0] = "BUSINESS_FOLDER_CHAT_PREFERENCE_UNKNOWN"] = 0;
-                values[valuesById[1] = "BUSINESS_FOLDER_CHAT_PREFERENCE_AUTOMATIC"] = 1;
+                values[valuesById[1] = "BUSINESS_FOLDER_CHAT_PREFERENCE_NONE"] = 1;
                 values[valuesById[2] = "BUSINESS_FOLDER_CHAT_PREFERENCE_INBOX"] = 2;
                 values[valuesById[3] = "BUSINESS_FOLDER_CHAT_PREFERENCE_BUSINESS"] = 3;
                 return values;
@@ -9990,6 +10068,264 @@ $root.SyncAction = (function() {
             };
 
             return CallLogAction;
+        })();
+
+        SyncActionValue.ChannelsFolderChatPreferenceAction = (function() {
+
+            /**
+             * Properties of a ChannelsFolderChatPreferenceAction.
+             * @memberof SyncAction.SyncActionValue
+             * @interface IChannelsFolderChatPreferenceAction
+             * @property {SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction.ChannelsFolderChatPreference|null} [preference] ChannelsFolderChatPreferenceAction preference
+             */
+
+            /**
+             * Constructs a new ChannelsFolderChatPreferenceAction.
+             * @memberof SyncAction.SyncActionValue
+             * @classdesc Represents a ChannelsFolderChatPreferenceAction.
+             * @implements IChannelsFolderChatPreferenceAction
+             * @constructor
+             * @param {SyncAction.SyncActionValue.IChannelsFolderChatPreferenceAction=} [properties] Properties to set
+             */
+            function ChannelsFolderChatPreferenceAction(properties) {
+                if (properties)
+                    for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                        if (properties[keys[i]] != null)
+                            this[keys[i]] = properties[keys[i]];
+            }
+
+            /**
+             * ChannelsFolderChatPreferenceAction preference.
+             * @member {SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction.ChannelsFolderChatPreference|null|undefined} preference
+             * @memberof SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction
+             * @instance
+             */
+            ChannelsFolderChatPreferenceAction.prototype.preference = null;
+
+            // OneOf field names bound to virtual getters and setters
+            var $oneOfFields;
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(ChannelsFolderChatPreferenceAction.prototype, "_preference", {
+                get: $util.oneOfGetter($oneOfFields = ["preference"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            /**
+             * Creates a new ChannelsFolderChatPreferenceAction instance using the specified properties.
+             * @function create
+             * @memberof SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction
+             * @static
+             * @param {SyncAction.SyncActionValue.IChannelsFolderChatPreferenceAction=} [properties] Properties to set
+             * @returns {SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction} ChannelsFolderChatPreferenceAction instance
+             */
+            ChannelsFolderChatPreferenceAction.create = function create(properties) {
+                return new ChannelsFolderChatPreferenceAction(properties);
+            };
+
+            /**
+             * Encodes the specified ChannelsFolderChatPreferenceAction message. Does not implicitly {@link SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction.verify|verify} messages.
+             * @function encode
+             * @memberof SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction
+             * @static
+             * @param {SyncAction.SyncActionValue.IChannelsFolderChatPreferenceAction} message ChannelsFolderChatPreferenceAction message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            ChannelsFolderChatPreferenceAction.encode = function encode(message, writer) {
+                if (!writer)
+                    writer = $Writer.create();
+                if (message.preference != null && Object.hasOwnProperty.call(message, "preference"))
+                    writer.uint32(/* id 1, wireType 0 =*/8).int32(message.preference);
+                return writer;
+            };
+
+            /**
+             * Encodes the specified ChannelsFolderChatPreferenceAction message, length delimited. Does not implicitly {@link SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction.verify|verify} messages.
+             * @function encodeDelimited
+             * @memberof SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction
+             * @static
+             * @param {SyncAction.SyncActionValue.IChannelsFolderChatPreferenceAction} message ChannelsFolderChatPreferenceAction message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            ChannelsFolderChatPreferenceAction.encodeDelimited = function encodeDelimited(message, writer) {
+                return this.encode(message, writer).ldelim();
+            };
+
+            /**
+             * Decodes a ChannelsFolderChatPreferenceAction message from the specified reader or buffer.
+             * @function decode
+             * @memberof SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @param {number} [length] Message length if known beforehand
+             * @returns {SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction} ChannelsFolderChatPreferenceAction
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            ChannelsFolderChatPreferenceAction.decode = function decode(reader, length, error) {
+                if (!(reader instanceof $Reader))
+                    reader = $Reader.create(reader);
+                var end = length === undefined ? reader.len : reader.pos + length, message = new $root.SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction();
+                while (reader.pos < end) {
+                    var tag = reader.uint32();
+                    if (tag === error)
+                        break;
+                    switch (tag >>> 3) {
+                    case 1: {
+                            message.preference = reader.int32();
+                            break;
+                        }
+                    default:
+                        reader.skipType(tag & 7);
+                        break;
+                    }
+                }
+                return message;
+            };
+
+            /**
+             * Decodes a ChannelsFolderChatPreferenceAction message from the specified reader or buffer, length delimited.
+             * @function decodeDelimited
+             * @memberof SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @returns {SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction} ChannelsFolderChatPreferenceAction
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            ChannelsFolderChatPreferenceAction.decodeDelimited = function decodeDelimited(reader) {
+                if (!(reader instanceof $Reader))
+                    reader = new $Reader(reader);
+                return this.decode(reader, reader.uint32());
+            };
+
+            /**
+             * Verifies a ChannelsFolderChatPreferenceAction message.
+             * @function verify
+             * @memberof SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction
+             * @static
+             * @param {Object.<string,*>} message Plain object to verify
+             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+             */
+            ChannelsFolderChatPreferenceAction.verify = function verify(message) {
+                if (typeof message !== "object" || message === null)
+                    return "object expected";
+                var properties = {};
+                if (message.preference != null && message.hasOwnProperty("preference")) {
+                    properties._preference = 1;
+                    switch (message.preference) {
+                    default:
+                        return "preference: enum value expected";
+                    case 0:
+                    case 1:
+                    case 2:
+                        break;
+                    }
+                }
+                return null;
+            };
+
+            /**
+             * Creates a ChannelsFolderChatPreferenceAction message from a plain object. Also converts values to their respective internal types.
+             * @function fromObject
+             * @memberof SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction
+             * @static
+             * @param {Object.<string,*>} object Plain object
+             * @returns {SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction} ChannelsFolderChatPreferenceAction
+             */
+            ChannelsFolderChatPreferenceAction.fromObject = function fromObject(object) {
+                if (object instanceof $root.SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction)
+                    return object;
+                var message = new $root.SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction();
+                switch (object.preference) {
+                default:
+                    if (typeof object.preference === "number") {
+                        message.preference = object.preference;
+                        break;
+                    }
+                    break;
+                case "CHANNELS_FOLDER_CHAT_PREFERENCE_UNKNOWN":
+                case 0:
+                    message.preference = 0;
+                    break;
+                case "CHANNELS_FOLDER_CHAT_PREFERENCE_FOLDER_ONLY":
+                case 1:
+                    message.preference = 1;
+                    break;
+                case "CHANNELS_FOLDER_CHAT_PREFERENCE_ALL_CHATS":
+                case 2:
+                    message.preference = 2;
+                    break;
+                }
+                return message;
+            };
+
+            /**
+             * Creates a plain object from a ChannelsFolderChatPreferenceAction message. Also converts values to other types if specified.
+             * @function toObject
+             * @memberof SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction
+             * @static
+             * @param {SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction} message ChannelsFolderChatPreferenceAction
+             * @param {$protobuf.IConversionOptions} [options] Conversion options
+             * @returns {Object.<string,*>} Plain object
+             */
+            ChannelsFolderChatPreferenceAction.toObject = function toObject(message, options) {
+                if (!options)
+                    options = {};
+                var object = {};
+                if (message.preference != null && message.hasOwnProperty("preference")) {
+                    object.preference = options.enums === String ? $root.SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction.ChannelsFolderChatPreference[message.preference] === undefined ? message.preference : $root.SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction.ChannelsFolderChatPreference[message.preference] : message.preference;
+                    if (options.oneofs)
+                        object._preference = "preference";
+                }
+                return object;
+            };
+
+            /**
+             * Converts this ChannelsFolderChatPreferenceAction to JSON.
+             * @function toJSON
+             * @memberof SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction
+             * @instance
+             * @returns {Object.<string,*>} JSON object
+             */
+            ChannelsFolderChatPreferenceAction.prototype.toJSON = function toJSON() {
+                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            /**
+             * Gets the default type url for ChannelsFolderChatPreferenceAction
+             * @function getTypeUrl
+             * @memberof SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction
+             * @static
+             * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+             * @returns {string} The default type url
+             */
+            ChannelsFolderChatPreferenceAction.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                if (typeUrlPrefix === undefined) {
+                    typeUrlPrefix = "type.googleapis.com";
+                }
+                return typeUrlPrefix + "/SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction";
+            };
+
+            /**
+             * ChannelsFolderChatPreference enum.
+             * @name SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction.ChannelsFolderChatPreference
+             * @enum {number}
+             * @property {number} CHANNELS_FOLDER_CHAT_PREFERENCE_UNKNOWN=0 CHANNELS_FOLDER_CHAT_PREFERENCE_UNKNOWN value
+             * @property {number} CHANNELS_FOLDER_CHAT_PREFERENCE_FOLDER_ONLY=1 CHANNELS_FOLDER_CHAT_PREFERENCE_FOLDER_ONLY value
+             * @property {number} CHANNELS_FOLDER_CHAT_PREFERENCE_ALL_CHATS=2 CHANNELS_FOLDER_CHAT_PREFERENCE_ALL_CHATS value
+             */
+            ChannelsFolderChatPreferenceAction.ChannelsFolderChatPreference = (function() {
+                var valuesById = {}, values = Object.create(valuesById);
+                values[valuesById[0] = "CHANNELS_FOLDER_CHAT_PREFERENCE_UNKNOWN"] = 0;
+                values[valuesById[1] = "CHANNELS_FOLDER_CHAT_PREFERENCE_FOLDER_ONLY"] = 1;
+                values[valuesById[2] = "CHANNELS_FOLDER_CHAT_PREFERENCE_ALL_CHATS"] = 2;
+                return values;
+            })();
+
+            return ChannelsFolderChatPreferenceAction;
         })();
 
         SyncActionValue.ChatAssignmentAction = (function() {
@@ -28962,6 +29298,7 @@ $root.SyncAction = (function() {
              * @property {boolean|null} [isLottie] StickerAction isLottie
              * @property {string|null} [imageHash] StickerAction imageHash
              * @property {boolean|null} [isAvatarSticker] StickerAction isAvatarSticker
+             * @property {SyncAction.IStickerAudio|null} [audio] StickerAction audio
              */
 
             /**
@@ -29083,6 +29420,14 @@ $root.SyncAction = (function() {
              */
             StickerAction.prototype.isAvatarSticker = null;
 
+            /**
+             * StickerAction audio.
+             * @member {SyncAction.IStickerAudio|null|undefined} audio
+             * @memberof SyncAction.SyncActionValue.StickerAction
+             * @instance
+             */
+            StickerAction.prototype.audio = null;
+
             // OneOf field names bound to virtual getters and setters
             var $oneOfFields;
 
@@ -29164,6 +29509,12 @@ $root.SyncAction = (function() {
                 set: $util.oneOfSetter($oneOfFields)
             });
 
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(StickerAction.prototype, "_audio", {
+                get: $util.oneOfGetter($oneOfFields = ["audio"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
             /**
              * Creates a new StickerAction instance using the specified properties.
              * @function create
@@ -29214,6 +29565,8 @@ $root.SyncAction = (function() {
                     writer.uint32(/* id 12, wireType 2 =*/98).string(message.imageHash);
                 if (message.isAvatarSticker != null && Object.hasOwnProperty.call(message, "isAvatarSticker"))
                     writer.uint32(/* id 13, wireType 0 =*/104).bool(message.isAvatarSticker);
+                if (message.audio != null && Object.hasOwnProperty.call(message, "audio"))
+                    $root.SyncAction.StickerAudio.encode(message.audio, writer.uint32(/* id 14, wireType 2 =*/114).fork()).ldelim();
                 return writer;
             };
 
@@ -29300,6 +29653,10 @@ $root.SyncAction = (function() {
                         }
                     case 13: {
                             message.isAvatarSticker = reader.bool();
+                            break;
+                        }
+                    case 14: {
+                            message.audio = $root.SyncAction.StickerAudio.decode(reader, reader.uint32());
                             break;
                         }
                     default:
@@ -29403,6 +29760,14 @@ $root.SyncAction = (function() {
                     if (typeof message.isAvatarSticker !== "boolean")
                         return "isAvatarSticker: boolean expected";
                 }
+                if (message.audio != null && message.hasOwnProperty("audio")) {
+                    properties._audio = 1;
+                    {
+                        var error = $root.SyncAction.StickerAudio.verify(message.audio);
+                        if (error)
+                            return "audio." + error;
+                    }
+                }
                 return null;
             };
 
@@ -29457,6 +29822,11 @@ $root.SyncAction = (function() {
                     message.imageHash = String(object.imageHash);
                 if (object.isAvatarSticker != null)
                     message.isAvatarSticker = Boolean(object.isAvatarSticker);
+                if (object.audio != null) {
+                    if (typeof object.audio !== "object")
+                        throw TypeError(".SyncAction.SyncActionValue.StickerAction.audio: object expected");
+                    message.audio = $root.SyncAction.StickerAudio.fromObject(object.audio);
+                }
                 return message;
             };
 
@@ -29540,6 +29910,11 @@ $root.SyncAction = (function() {
                     object.isAvatarSticker = message.isAvatarSticker;
                     if (options.oneofs)
                         object._isAvatarSticker = "isAvatarSticker";
+                }
+                if (message.audio != null && message.hasOwnProperty("audio")) {
+                    object.audio = $root.SyncAction.StickerAudio.toObject(message.audio, options);
+                    if (options.oneofs)
+                        object._audio = "audio";
                 }
                 return object;
             };
@@ -31525,6 +31900,296 @@ $root.SyncAction = (function() {
             };
 
             return SyncActionMessageRange;
+        })();
+
+        SyncActionValue.TeeClusterAssignmentAction = (function() {
+
+            /**
+             * Properties of a TeeClusterAssignmentAction.
+             * @memberof SyncAction.SyncActionValue
+             * @interface ITeeClusterAssignmentAction
+             * @property {Uint8Array|null} [clusterId] TeeClusterAssignmentAction clusterId
+             * @property {Uint8Array|null} [membershipPublicKey] TeeClusterAssignmentAction membershipPublicKey
+             * @property {string|null} [tier] TeeClusterAssignmentAction tier
+             */
+
+            /**
+             * Constructs a new TeeClusterAssignmentAction.
+             * @memberof SyncAction.SyncActionValue
+             * @classdesc Represents a TeeClusterAssignmentAction.
+             * @implements ITeeClusterAssignmentAction
+             * @constructor
+             * @param {SyncAction.SyncActionValue.ITeeClusterAssignmentAction=} [properties] Properties to set
+             */
+            function TeeClusterAssignmentAction(properties) {
+                if (properties)
+                    for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                        if (properties[keys[i]] != null)
+                            this[keys[i]] = properties[keys[i]];
+            }
+
+            /**
+             * TeeClusterAssignmentAction clusterId.
+             * @member {Uint8Array|null|undefined} clusterId
+             * @memberof SyncAction.SyncActionValue.TeeClusterAssignmentAction
+             * @instance
+             */
+            TeeClusterAssignmentAction.prototype.clusterId = null;
+
+            /**
+             * TeeClusterAssignmentAction membershipPublicKey.
+             * @member {Uint8Array|null|undefined} membershipPublicKey
+             * @memberof SyncAction.SyncActionValue.TeeClusterAssignmentAction
+             * @instance
+             */
+            TeeClusterAssignmentAction.prototype.membershipPublicKey = null;
+
+            /**
+             * TeeClusterAssignmentAction tier.
+             * @member {string|null|undefined} tier
+             * @memberof SyncAction.SyncActionValue.TeeClusterAssignmentAction
+             * @instance
+             */
+            TeeClusterAssignmentAction.prototype.tier = null;
+
+            // OneOf field names bound to virtual getters and setters
+            var $oneOfFields;
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(TeeClusterAssignmentAction.prototype, "_clusterId", {
+                get: $util.oneOfGetter($oneOfFields = ["clusterId"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(TeeClusterAssignmentAction.prototype, "_membershipPublicKey", {
+                get: $util.oneOfGetter($oneOfFields = ["membershipPublicKey"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(TeeClusterAssignmentAction.prototype, "_tier", {
+                get: $util.oneOfGetter($oneOfFields = ["tier"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            /**
+             * Creates a new TeeClusterAssignmentAction instance using the specified properties.
+             * @function create
+             * @memberof SyncAction.SyncActionValue.TeeClusterAssignmentAction
+             * @static
+             * @param {SyncAction.SyncActionValue.ITeeClusterAssignmentAction=} [properties] Properties to set
+             * @returns {SyncAction.SyncActionValue.TeeClusterAssignmentAction} TeeClusterAssignmentAction instance
+             */
+            TeeClusterAssignmentAction.create = function create(properties) {
+                return new TeeClusterAssignmentAction(properties);
+            };
+
+            /**
+             * Encodes the specified TeeClusterAssignmentAction message. Does not implicitly {@link SyncAction.SyncActionValue.TeeClusterAssignmentAction.verify|verify} messages.
+             * @function encode
+             * @memberof SyncAction.SyncActionValue.TeeClusterAssignmentAction
+             * @static
+             * @param {SyncAction.SyncActionValue.ITeeClusterAssignmentAction} message TeeClusterAssignmentAction message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            TeeClusterAssignmentAction.encode = function encode(message, writer) {
+                if (!writer)
+                    writer = $Writer.create();
+                if (message.clusterId != null && Object.hasOwnProperty.call(message, "clusterId"))
+                    writer.uint32(/* id 1, wireType 2 =*/10).bytes(message.clusterId);
+                if (message.membershipPublicKey != null && Object.hasOwnProperty.call(message, "membershipPublicKey"))
+                    writer.uint32(/* id 2, wireType 2 =*/18).bytes(message.membershipPublicKey);
+                if (message.tier != null && Object.hasOwnProperty.call(message, "tier"))
+                    writer.uint32(/* id 3, wireType 2 =*/26).string(message.tier);
+                return writer;
+            };
+
+            /**
+             * Encodes the specified TeeClusterAssignmentAction message, length delimited. Does not implicitly {@link SyncAction.SyncActionValue.TeeClusterAssignmentAction.verify|verify} messages.
+             * @function encodeDelimited
+             * @memberof SyncAction.SyncActionValue.TeeClusterAssignmentAction
+             * @static
+             * @param {SyncAction.SyncActionValue.ITeeClusterAssignmentAction} message TeeClusterAssignmentAction message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            TeeClusterAssignmentAction.encodeDelimited = function encodeDelimited(message, writer) {
+                return this.encode(message, writer).ldelim();
+            };
+
+            /**
+             * Decodes a TeeClusterAssignmentAction message from the specified reader or buffer.
+             * @function decode
+             * @memberof SyncAction.SyncActionValue.TeeClusterAssignmentAction
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @param {number} [length] Message length if known beforehand
+             * @returns {SyncAction.SyncActionValue.TeeClusterAssignmentAction} TeeClusterAssignmentAction
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            TeeClusterAssignmentAction.decode = function decode(reader, length, error) {
+                if (!(reader instanceof $Reader))
+                    reader = $Reader.create(reader);
+                var end = length === undefined ? reader.len : reader.pos + length, message = new $root.SyncAction.SyncActionValue.TeeClusterAssignmentAction();
+                while (reader.pos < end) {
+                    var tag = reader.uint32();
+                    if (tag === error)
+                        break;
+                    switch (tag >>> 3) {
+                    case 1: {
+                            message.clusterId = reader.bytes();
+                            break;
+                        }
+                    case 2: {
+                            message.membershipPublicKey = reader.bytes();
+                            break;
+                        }
+                    case 3: {
+                            message.tier = reader.string();
+                            break;
+                        }
+                    default:
+                        reader.skipType(tag & 7);
+                        break;
+                    }
+                }
+                return message;
+            };
+
+            /**
+             * Decodes a TeeClusterAssignmentAction message from the specified reader or buffer, length delimited.
+             * @function decodeDelimited
+             * @memberof SyncAction.SyncActionValue.TeeClusterAssignmentAction
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @returns {SyncAction.SyncActionValue.TeeClusterAssignmentAction} TeeClusterAssignmentAction
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            TeeClusterAssignmentAction.decodeDelimited = function decodeDelimited(reader) {
+                if (!(reader instanceof $Reader))
+                    reader = new $Reader(reader);
+                return this.decode(reader, reader.uint32());
+            };
+
+            /**
+             * Verifies a TeeClusterAssignmentAction message.
+             * @function verify
+             * @memberof SyncAction.SyncActionValue.TeeClusterAssignmentAction
+             * @static
+             * @param {Object.<string,*>} message Plain object to verify
+             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+             */
+            TeeClusterAssignmentAction.verify = function verify(message) {
+                if (typeof message !== "object" || message === null)
+                    return "object expected";
+                var properties = {};
+                if (message.clusterId != null && message.hasOwnProperty("clusterId")) {
+                    properties._clusterId = 1;
+                    if (!(message.clusterId && typeof message.clusterId.length === "number" || $util.isString(message.clusterId)))
+                        return "clusterId: buffer expected";
+                }
+                if (message.membershipPublicKey != null && message.hasOwnProperty("membershipPublicKey")) {
+                    properties._membershipPublicKey = 1;
+                    if (!(message.membershipPublicKey && typeof message.membershipPublicKey.length === "number" || $util.isString(message.membershipPublicKey)))
+                        return "membershipPublicKey: buffer expected";
+                }
+                if (message.tier != null && message.hasOwnProperty("tier")) {
+                    properties._tier = 1;
+                    if (!$util.isString(message.tier))
+                        return "tier: string expected";
+                }
+                return null;
+            };
+
+            /**
+             * Creates a TeeClusterAssignmentAction message from a plain object. Also converts values to their respective internal types.
+             * @function fromObject
+             * @memberof SyncAction.SyncActionValue.TeeClusterAssignmentAction
+             * @static
+             * @param {Object.<string,*>} object Plain object
+             * @returns {SyncAction.SyncActionValue.TeeClusterAssignmentAction} TeeClusterAssignmentAction
+             */
+            TeeClusterAssignmentAction.fromObject = function fromObject(object) {
+                if (object instanceof $root.SyncAction.SyncActionValue.TeeClusterAssignmentAction)
+                    return object;
+                var message = new $root.SyncAction.SyncActionValue.TeeClusterAssignmentAction();
+                if (object.clusterId != null)
+                    if (typeof object.clusterId === "string")
+                        $util.base64.decode(object.clusterId, message.clusterId = $util.newBuffer($util.base64.length(object.clusterId)), 0);
+                    else if (object.clusterId.length >= 0)
+                        message.clusterId = object.clusterId;
+                if (object.membershipPublicKey != null)
+                    if (typeof object.membershipPublicKey === "string")
+                        $util.base64.decode(object.membershipPublicKey, message.membershipPublicKey = $util.newBuffer($util.base64.length(object.membershipPublicKey)), 0);
+                    else if (object.membershipPublicKey.length >= 0)
+                        message.membershipPublicKey = object.membershipPublicKey;
+                if (object.tier != null)
+                    message.tier = String(object.tier);
+                return message;
+            };
+
+            /**
+             * Creates a plain object from a TeeClusterAssignmentAction message. Also converts values to other types if specified.
+             * @function toObject
+             * @memberof SyncAction.SyncActionValue.TeeClusterAssignmentAction
+             * @static
+             * @param {SyncAction.SyncActionValue.TeeClusterAssignmentAction} message TeeClusterAssignmentAction
+             * @param {$protobuf.IConversionOptions} [options] Conversion options
+             * @returns {Object.<string,*>} Plain object
+             */
+            TeeClusterAssignmentAction.toObject = function toObject(message, options) {
+                if (!options)
+                    options = {};
+                var object = {};
+                if (message.clusterId != null && message.hasOwnProperty("clusterId")) {
+                    object.clusterId = options.bytes === String ? $util.base64.encode(message.clusterId, 0, message.clusterId.length) : options.bytes === Array ? Array.prototype.slice.call(message.clusterId) : message.clusterId;
+                    if (options.oneofs)
+                        object._clusterId = "clusterId";
+                }
+                if (message.membershipPublicKey != null && message.hasOwnProperty("membershipPublicKey")) {
+                    object.membershipPublicKey = options.bytes === String ? $util.base64.encode(message.membershipPublicKey, 0, message.membershipPublicKey.length) : options.bytes === Array ? Array.prototype.slice.call(message.membershipPublicKey) : message.membershipPublicKey;
+                    if (options.oneofs)
+                        object._membershipPublicKey = "membershipPublicKey";
+                }
+                if (message.tier != null && message.hasOwnProperty("tier")) {
+                    object.tier = message.tier;
+                    if (options.oneofs)
+                        object._tier = "tier";
+                }
+                return object;
+            };
+
+            /**
+             * Converts this TeeClusterAssignmentAction to JSON.
+             * @function toJSON
+             * @memberof SyncAction.SyncActionValue.TeeClusterAssignmentAction
+             * @instance
+             * @returns {Object.<string,*>} JSON object
+             */
+            TeeClusterAssignmentAction.prototype.toJSON = function toJSON() {
+                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            /**
+             * Gets the default type url for TeeClusterAssignmentAction
+             * @function getTypeUrl
+             * @memberof SyncAction.SyncActionValue.TeeClusterAssignmentAction
+             * @static
+             * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+             * @returns {string} The default type url
+             */
+            TeeClusterAssignmentAction.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                if (typeUrlPrefix === undefined) {
+                    typeUrlPrefix = "type.googleapis.com";
+                }
+                return typeUrlPrefix + "/SyncAction.SyncActionValue.TeeClusterAssignmentAction";
+            };
+
+            return TeeClusterAssignmentAction;
         })();
 
         SyncActionValue.ThreadPinAction = (function() {
@@ -35439,6 +36104,553 @@ $root.SyncAction = (function() {
         return CallLogRecord;
     })();
 
+    SyncAction.StickerAudio = (function() {
+
+        /**
+         * Properties of a StickerAudio.
+         * @memberof SyncAction
+         * @interface IStickerAudio
+         * @property {string|null} [url] StickerAudio url
+         * @property {string|null} [mimetype] StickerAudio mimetype
+         * @property {Uint8Array|null} [fileSha256] StickerAudio fileSha256
+         * @property {number|Long|null} [fileLength] StickerAudio fileLength
+         * @property {number|null} [seconds] StickerAudio seconds
+         * @property {Uint8Array|null} [mediaKey] StickerAudio mediaKey
+         * @property {Uint8Array|null} [fileEncSha256] StickerAudio fileEncSha256
+         * @property {string|null} [directPath] StickerAudio directPath
+         * @property {number|Long|null} [mediaKeyTimestamp] StickerAudio mediaKeyTimestamp
+         * @property {Uint8Array|null} [waveform] StickerAudio waveform
+         */
+
+        /**
+         * Constructs a new StickerAudio.
+         * @memberof SyncAction
+         * @classdesc Represents a StickerAudio.
+         * @implements IStickerAudio
+         * @constructor
+         * @param {SyncAction.IStickerAudio=} [properties] Properties to set
+         */
+        function StickerAudio(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * StickerAudio url.
+         * @member {string|null|undefined} url
+         * @memberof SyncAction.StickerAudio
+         * @instance
+         */
+        StickerAudio.prototype.url = null;
+
+        /**
+         * StickerAudio mimetype.
+         * @member {string|null|undefined} mimetype
+         * @memberof SyncAction.StickerAudio
+         * @instance
+         */
+        StickerAudio.prototype.mimetype = null;
+
+        /**
+         * StickerAudio fileSha256.
+         * @member {Uint8Array|null|undefined} fileSha256
+         * @memberof SyncAction.StickerAudio
+         * @instance
+         */
+        StickerAudio.prototype.fileSha256 = null;
+
+        /**
+         * StickerAudio fileLength.
+         * @member {number|Long|null|undefined} fileLength
+         * @memberof SyncAction.StickerAudio
+         * @instance
+         */
+        StickerAudio.prototype.fileLength = null;
+
+        /**
+         * StickerAudio seconds.
+         * @member {number|null|undefined} seconds
+         * @memberof SyncAction.StickerAudio
+         * @instance
+         */
+        StickerAudio.prototype.seconds = null;
+
+        /**
+         * StickerAudio mediaKey.
+         * @member {Uint8Array|null|undefined} mediaKey
+         * @memberof SyncAction.StickerAudio
+         * @instance
+         */
+        StickerAudio.prototype.mediaKey = null;
+
+        /**
+         * StickerAudio fileEncSha256.
+         * @member {Uint8Array|null|undefined} fileEncSha256
+         * @memberof SyncAction.StickerAudio
+         * @instance
+         */
+        StickerAudio.prototype.fileEncSha256 = null;
+
+        /**
+         * StickerAudio directPath.
+         * @member {string|null|undefined} directPath
+         * @memberof SyncAction.StickerAudio
+         * @instance
+         */
+        StickerAudio.prototype.directPath = null;
+
+        /**
+         * StickerAudio mediaKeyTimestamp.
+         * @member {number|Long|null|undefined} mediaKeyTimestamp
+         * @memberof SyncAction.StickerAudio
+         * @instance
+         */
+        StickerAudio.prototype.mediaKeyTimestamp = null;
+
+        /**
+         * StickerAudio waveform.
+         * @member {Uint8Array|null|undefined} waveform
+         * @memberof SyncAction.StickerAudio
+         * @instance
+         */
+        StickerAudio.prototype.waveform = null;
+
+        // OneOf field names bound to virtual getters and setters
+        var $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(StickerAudio.prototype, "_url", {
+            get: $util.oneOfGetter($oneOfFields = ["url"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(StickerAudio.prototype, "_mimetype", {
+            get: $util.oneOfGetter($oneOfFields = ["mimetype"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(StickerAudio.prototype, "_fileSha256", {
+            get: $util.oneOfGetter($oneOfFields = ["fileSha256"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(StickerAudio.prototype, "_fileLength", {
+            get: $util.oneOfGetter($oneOfFields = ["fileLength"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(StickerAudio.prototype, "_seconds", {
+            get: $util.oneOfGetter($oneOfFields = ["seconds"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(StickerAudio.prototype, "_mediaKey", {
+            get: $util.oneOfGetter($oneOfFields = ["mediaKey"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(StickerAudio.prototype, "_fileEncSha256", {
+            get: $util.oneOfGetter($oneOfFields = ["fileEncSha256"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(StickerAudio.prototype, "_directPath", {
+            get: $util.oneOfGetter($oneOfFields = ["directPath"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(StickerAudio.prototype, "_mediaKeyTimestamp", {
+            get: $util.oneOfGetter($oneOfFields = ["mediaKeyTimestamp"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(StickerAudio.prototype, "_waveform", {
+            get: $util.oneOfGetter($oneOfFields = ["waveform"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        /**
+         * Creates a new StickerAudio instance using the specified properties.
+         * @function create
+         * @memberof SyncAction.StickerAudio
+         * @static
+         * @param {SyncAction.IStickerAudio=} [properties] Properties to set
+         * @returns {SyncAction.StickerAudio} StickerAudio instance
+         */
+        StickerAudio.create = function create(properties) {
+            return new StickerAudio(properties);
+        };
+
+        /**
+         * Encodes the specified StickerAudio message. Does not implicitly {@link SyncAction.StickerAudio.verify|verify} messages.
+         * @function encode
+         * @memberof SyncAction.StickerAudio
+         * @static
+         * @param {SyncAction.IStickerAudio} message StickerAudio message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        StickerAudio.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.url != null && Object.hasOwnProperty.call(message, "url"))
+                writer.uint32(/* id 1, wireType 2 =*/10).string(message.url);
+            if (message.mimetype != null && Object.hasOwnProperty.call(message, "mimetype"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.mimetype);
+            if (message.fileSha256 != null && Object.hasOwnProperty.call(message, "fileSha256"))
+                writer.uint32(/* id 3, wireType 2 =*/26).bytes(message.fileSha256);
+            if (message.fileLength != null && Object.hasOwnProperty.call(message, "fileLength"))
+                writer.uint32(/* id 4, wireType 0 =*/32).uint64(message.fileLength);
+            if (message.seconds != null && Object.hasOwnProperty.call(message, "seconds"))
+                writer.uint32(/* id 5, wireType 0 =*/40).uint32(message.seconds);
+            if (message.mediaKey != null && Object.hasOwnProperty.call(message, "mediaKey"))
+                writer.uint32(/* id 7, wireType 2 =*/58).bytes(message.mediaKey);
+            if (message.fileEncSha256 != null && Object.hasOwnProperty.call(message, "fileEncSha256"))
+                writer.uint32(/* id 8, wireType 2 =*/66).bytes(message.fileEncSha256);
+            if (message.directPath != null && Object.hasOwnProperty.call(message, "directPath"))
+                writer.uint32(/* id 9, wireType 2 =*/74).string(message.directPath);
+            if (message.mediaKeyTimestamp != null && Object.hasOwnProperty.call(message, "mediaKeyTimestamp"))
+                writer.uint32(/* id 10, wireType 0 =*/80).int64(message.mediaKeyTimestamp);
+            if (message.waveform != null && Object.hasOwnProperty.call(message, "waveform"))
+                writer.uint32(/* id 19, wireType 2 =*/154).bytes(message.waveform);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified StickerAudio message, length delimited. Does not implicitly {@link SyncAction.StickerAudio.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof SyncAction.StickerAudio
+         * @static
+         * @param {SyncAction.IStickerAudio} message StickerAudio message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        StickerAudio.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a StickerAudio message from the specified reader or buffer.
+         * @function decode
+         * @memberof SyncAction.StickerAudio
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {SyncAction.StickerAudio} StickerAudio
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        StickerAudio.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.SyncAction.StickerAudio();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.url = reader.string();
+                        break;
+                    }
+                case 2: {
+                        message.mimetype = reader.string();
+                        break;
+                    }
+                case 3: {
+                        message.fileSha256 = reader.bytes();
+                        break;
+                    }
+                case 4: {
+                        message.fileLength = reader.uint64();
+                        break;
+                    }
+                case 5: {
+                        message.seconds = reader.uint32();
+                        break;
+                    }
+                case 7: {
+                        message.mediaKey = reader.bytes();
+                        break;
+                    }
+                case 8: {
+                        message.fileEncSha256 = reader.bytes();
+                        break;
+                    }
+                case 9: {
+                        message.directPath = reader.string();
+                        break;
+                    }
+                case 10: {
+                        message.mediaKeyTimestamp = reader.int64();
+                        break;
+                    }
+                case 19: {
+                        message.waveform = reader.bytes();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a StickerAudio message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof SyncAction.StickerAudio
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {SyncAction.StickerAudio} StickerAudio
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        StickerAudio.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a StickerAudio message.
+         * @function verify
+         * @memberof SyncAction.StickerAudio
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        StickerAudio.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            var properties = {};
+            if (message.url != null && message.hasOwnProperty("url")) {
+                properties._url = 1;
+                if (!$util.isString(message.url))
+                    return "url: string expected";
+            }
+            if (message.mimetype != null && message.hasOwnProperty("mimetype")) {
+                properties._mimetype = 1;
+                if (!$util.isString(message.mimetype))
+                    return "mimetype: string expected";
+            }
+            if (message.fileSha256 != null && message.hasOwnProperty("fileSha256")) {
+                properties._fileSha256 = 1;
+                if (!(message.fileSha256 && typeof message.fileSha256.length === "number" || $util.isString(message.fileSha256)))
+                    return "fileSha256: buffer expected";
+            }
+            if (message.fileLength != null && message.hasOwnProperty("fileLength")) {
+                properties._fileLength = 1;
+                if (!$util.isInteger(message.fileLength) && !(message.fileLength && $util.isInteger(message.fileLength.low) && $util.isInteger(message.fileLength.high)))
+                    return "fileLength: integer|Long expected";
+            }
+            if (message.seconds != null && message.hasOwnProperty("seconds")) {
+                properties._seconds = 1;
+                if (!$util.isInteger(message.seconds))
+                    return "seconds: integer expected";
+            }
+            if (message.mediaKey != null && message.hasOwnProperty("mediaKey")) {
+                properties._mediaKey = 1;
+                if (!(message.mediaKey && typeof message.mediaKey.length === "number" || $util.isString(message.mediaKey)))
+                    return "mediaKey: buffer expected";
+            }
+            if (message.fileEncSha256 != null && message.hasOwnProperty("fileEncSha256")) {
+                properties._fileEncSha256 = 1;
+                if (!(message.fileEncSha256 && typeof message.fileEncSha256.length === "number" || $util.isString(message.fileEncSha256)))
+                    return "fileEncSha256: buffer expected";
+            }
+            if (message.directPath != null && message.hasOwnProperty("directPath")) {
+                properties._directPath = 1;
+                if (!$util.isString(message.directPath))
+                    return "directPath: string expected";
+            }
+            if (message.mediaKeyTimestamp != null && message.hasOwnProperty("mediaKeyTimestamp")) {
+                properties._mediaKeyTimestamp = 1;
+                if (!$util.isInteger(message.mediaKeyTimestamp) && !(message.mediaKeyTimestamp && $util.isInteger(message.mediaKeyTimestamp.low) && $util.isInteger(message.mediaKeyTimestamp.high)))
+                    return "mediaKeyTimestamp: integer|Long expected";
+            }
+            if (message.waveform != null && message.hasOwnProperty("waveform")) {
+                properties._waveform = 1;
+                if (!(message.waveform && typeof message.waveform.length === "number" || $util.isString(message.waveform)))
+                    return "waveform: buffer expected";
+            }
+            return null;
+        };
+
+        /**
+         * Creates a StickerAudio message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof SyncAction.StickerAudio
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {SyncAction.StickerAudio} StickerAudio
+         */
+        StickerAudio.fromObject = function fromObject(object) {
+            if (object instanceof $root.SyncAction.StickerAudio)
+                return object;
+            var message = new $root.SyncAction.StickerAudio();
+            if (object.url != null)
+                message.url = String(object.url);
+            if (object.mimetype != null)
+                message.mimetype = String(object.mimetype);
+            if (object.fileSha256 != null)
+                if (typeof object.fileSha256 === "string")
+                    $util.base64.decode(object.fileSha256, message.fileSha256 = $util.newBuffer($util.base64.length(object.fileSha256)), 0);
+                else if (object.fileSha256.length >= 0)
+                    message.fileSha256 = object.fileSha256;
+            if (object.fileLength != null)
+                if ($util.Long)
+                    (message.fileLength = $util.Long.fromValue(object.fileLength)).unsigned = true;
+                else if (typeof object.fileLength === "string")
+                    message.fileLength = parseInt(object.fileLength, 10);
+                else if (typeof object.fileLength === "number")
+                    message.fileLength = object.fileLength;
+                else if (typeof object.fileLength === "object")
+                    message.fileLength = new $util.LongBits(object.fileLength.low >>> 0, object.fileLength.high >>> 0).toNumber(true);
+            if (object.seconds != null)
+                message.seconds = object.seconds >>> 0;
+            if (object.mediaKey != null)
+                if (typeof object.mediaKey === "string")
+                    $util.base64.decode(object.mediaKey, message.mediaKey = $util.newBuffer($util.base64.length(object.mediaKey)), 0);
+                else if (object.mediaKey.length >= 0)
+                    message.mediaKey = object.mediaKey;
+            if (object.fileEncSha256 != null)
+                if (typeof object.fileEncSha256 === "string")
+                    $util.base64.decode(object.fileEncSha256, message.fileEncSha256 = $util.newBuffer($util.base64.length(object.fileEncSha256)), 0);
+                else if (object.fileEncSha256.length >= 0)
+                    message.fileEncSha256 = object.fileEncSha256;
+            if (object.directPath != null)
+                message.directPath = String(object.directPath);
+            if (object.mediaKeyTimestamp != null)
+                if ($util.Long)
+                    (message.mediaKeyTimestamp = $util.Long.fromValue(object.mediaKeyTimestamp)).unsigned = false;
+                else if (typeof object.mediaKeyTimestamp === "string")
+                    message.mediaKeyTimestamp = parseInt(object.mediaKeyTimestamp, 10);
+                else if (typeof object.mediaKeyTimestamp === "number")
+                    message.mediaKeyTimestamp = object.mediaKeyTimestamp;
+                else if (typeof object.mediaKeyTimestamp === "object")
+                    message.mediaKeyTimestamp = new $util.LongBits(object.mediaKeyTimestamp.low >>> 0, object.mediaKeyTimestamp.high >>> 0).toNumber();
+            if (object.waveform != null)
+                if (typeof object.waveform === "string")
+                    $util.base64.decode(object.waveform, message.waveform = $util.newBuffer($util.base64.length(object.waveform)), 0);
+                else if (object.waveform.length >= 0)
+                    message.waveform = object.waveform;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a StickerAudio message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof SyncAction.StickerAudio
+         * @static
+         * @param {SyncAction.StickerAudio} message StickerAudio
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        StickerAudio.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (message.url != null && message.hasOwnProperty("url")) {
+                object.url = message.url;
+                if (options.oneofs)
+                    object._url = "url";
+            }
+            if (message.mimetype != null && message.hasOwnProperty("mimetype")) {
+                object.mimetype = message.mimetype;
+                if (options.oneofs)
+                    object._mimetype = "mimetype";
+            }
+            if (message.fileSha256 != null && message.hasOwnProperty("fileSha256")) {
+                object.fileSha256 = options.bytes === String ? $util.base64.encode(message.fileSha256, 0, message.fileSha256.length) : options.bytes === Array ? Array.prototype.slice.call(message.fileSha256) : message.fileSha256;
+                if (options.oneofs)
+                    object._fileSha256 = "fileSha256";
+            }
+            if (message.fileLength != null && message.hasOwnProperty("fileLength")) {
+                if (typeof message.fileLength === "number")
+                    object.fileLength = options.longs === String ? String(message.fileLength) : message.fileLength;
+                else
+                    object.fileLength = options.longs === String ? $util.Long.prototype.toString.call(message.fileLength) : options.longs === Number ? new $util.LongBits(message.fileLength.low >>> 0, message.fileLength.high >>> 0).toNumber(true) : message.fileLength;
+                if (options.oneofs)
+                    object._fileLength = "fileLength";
+            }
+            if (message.seconds != null && message.hasOwnProperty("seconds")) {
+                object.seconds = message.seconds;
+                if (options.oneofs)
+                    object._seconds = "seconds";
+            }
+            if (message.mediaKey != null && message.hasOwnProperty("mediaKey")) {
+                object.mediaKey = options.bytes === String ? $util.base64.encode(message.mediaKey, 0, message.mediaKey.length) : options.bytes === Array ? Array.prototype.slice.call(message.mediaKey) : message.mediaKey;
+                if (options.oneofs)
+                    object._mediaKey = "mediaKey";
+            }
+            if (message.fileEncSha256 != null && message.hasOwnProperty("fileEncSha256")) {
+                object.fileEncSha256 = options.bytes === String ? $util.base64.encode(message.fileEncSha256, 0, message.fileEncSha256.length) : options.bytes === Array ? Array.prototype.slice.call(message.fileEncSha256) : message.fileEncSha256;
+                if (options.oneofs)
+                    object._fileEncSha256 = "fileEncSha256";
+            }
+            if (message.directPath != null && message.hasOwnProperty("directPath")) {
+                object.directPath = message.directPath;
+                if (options.oneofs)
+                    object._directPath = "directPath";
+            }
+            if (message.mediaKeyTimestamp != null && message.hasOwnProperty("mediaKeyTimestamp")) {
+                if (typeof message.mediaKeyTimestamp === "number")
+                    object.mediaKeyTimestamp = options.longs === String ? String(message.mediaKeyTimestamp) : message.mediaKeyTimestamp;
+                else
+                    object.mediaKeyTimestamp = options.longs === String ? $util.Long.prototype.toString.call(message.mediaKeyTimestamp) : options.longs === Number ? new $util.LongBits(message.mediaKeyTimestamp.low >>> 0, message.mediaKeyTimestamp.high >>> 0).toNumber() : message.mediaKeyTimestamp;
+                if (options.oneofs)
+                    object._mediaKeyTimestamp = "mediaKeyTimestamp";
+            }
+            if (message.waveform != null && message.hasOwnProperty("waveform")) {
+                object.waveform = options.bytes === String ? $util.base64.encode(message.waveform, 0, message.waveform.length) : options.bytes === Array ? Array.prototype.slice.call(message.waveform) : message.waveform;
+                if (options.oneofs)
+                    object._waveform = "waveform";
+            }
+            return object;
+        };
+
+        /**
+         * Converts this StickerAudio to JSON.
+         * @function toJSON
+         * @memberof SyncAction.StickerAudio
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        StickerAudio.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for StickerAudio
+         * @function getTypeUrl
+         * @memberof SyncAction.StickerAudio
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        StickerAudio.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/SyncAction.StickerAudio";
+        };
+
+        return StickerAudio;
+    })();
+
     SyncAction.RecentEmojiWeight = (function() {
 
         /**
@@ -35790,6 +37002,8 @@ $root.SyncAction = (function() {
      * @property {number} SHARED_DEVICE_SECRET_ACTION=100 SHARED_DEVICE_SECRET_ACTION value
      * @property {number} HATCH_CVM_SECRET_ACTION=101 HATCH_CVM_SECRET_ACTION value
      * @property {number} BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION=102 BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION value
+     * @property {number} TEE_CLUSTER_ASSIGNMENT_ACTION=103 TEE_CLUSTER_ASSIGNMENT_ACTION value
+     * @property {number} CHANNELS_FOLDER_CHAT_PREFERENCE_ACTION=104 CHANNELS_FOLDER_CHAT_PREFERENCE_ACTION value
      * @property {number} SHARE_OWN_PN=10001 SHARE_OWN_PN value
      * @property {number} BUSINESS_BROADCAST_ACTION=10002 BUSINESS_BROADCAST_ACTION value
      * @property {number} AI_THREAD_DELETE_ACTION=10003 AI_THREAD_DELETE_ACTION value
@@ -35892,6 +37106,8 @@ $root.SyncAction = (function() {
         values[valuesById[100] = "SHARED_DEVICE_SECRET_ACTION"] = 100;
         values[valuesById[101] = "HATCH_CVM_SECRET_ACTION"] = 101;
         values[valuesById[102] = "BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION"] = 102;
+        values[valuesById[103] = "TEE_CLUSTER_ASSIGNMENT_ACTION"] = 103;
+        values[valuesById[104] = "CHANNELS_FOLDER_CHAT_PREFERENCE_ACTION"] = 104;
         values[valuesById[10001] = "SHARE_OWN_PN"] = 10001;
         values[valuesById[10002] = "BUSINESS_BROADCAST_ACTION"] = 10002;
         values[valuesById[10003] = "AI_THREAD_DELETE_ACTION"] = 10003;
@@ -41552,6 +42768,7 @@ $root.DeviceCapabilities = (function() {
              * @property {boolean|null} [effectiveMigrated] NewsletterChatsMigration effectiveMigrated
              * @property {number|Long|null} [countdownEndsAt] NewsletterChatsMigration countdownEndsAt
              * @property {boolean|null} [rolledBack] NewsletterChatsMigration rolledBack
+             * @property {boolean|null} [channelsFolder] NewsletterChatsMigration channelsFolder
              */
 
             /**
@@ -41593,6 +42810,14 @@ $root.DeviceCapabilities = (function() {
              */
             NewsletterChatsMigration.prototype.rolledBack = null;
 
+            /**
+             * NewsletterChatsMigration channelsFolder.
+             * @member {boolean|null|undefined} channelsFolder
+             * @memberof DeviceCapabilities.DeviceCapabilities.NewsletterChatsMigration
+             * @instance
+             */
+            NewsletterChatsMigration.prototype.channelsFolder = null;
+
             // OneOf field names bound to virtual getters and setters
             var $oneOfFields;
 
@@ -41611,6 +42836,12 @@ $root.DeviceCapabilities = (function() {
             // Virtual OneOf for proto3 optional field
             Object.defineProperty(NewsletterChatsMigration.prototype, "_rolledBack", {
                 get: $util.oneOfGetter($oneOfFields = ["rolledBack"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(NewsletterChatsMigration.prototype, "_channelsFolder", {
+                get: $util.oneOfGetter($oneOfFields = ["channelsFolder"]),
                 set: $util.oneOfSetter($oneOfFields)
             });
 
@@ -41644,6 +42875,8 @@ $root.DeviceCapabilities = (function() {
                     writer.uint32(/* id 2, wireType 0 =*/16).int64(message.countdownEndsAt);
                 if (message.rolledBack != null && Object.hasOwnProperty.call(message, "rolledBack"))
                     writer.uint32(/* id 3, wireType 0 =*/24).bool(message.rolledBack);
+                if (message.channelsFolder != null && Object.hasOwnProperty.call(message, "channelsFolder"))
+                    writer.uint32(/* id 4, wireType 0 =*/32).bool(message.channelsFolder);
                 return writer;
             };
 
@@ -41690,6 +42923,10 @@ $root.DeviceCapabilities = (function() {
                         }
                     case 3: {
                             message.rolledBack = reader.bool();
+                            break;
+                        }
+                    case 4: {
+                            message.channelsFolder = reader.bool();
                             break;
                         }
                     default:
@@ -41743,6 +42980,11 @@ $root.DeviceCapabilities = (function() {
                     if (typeof message.rolledBack !== "boolean")
                         return "rolledBack: boolean expected";
                 }
+                if (message.channelsFolder != null && message.hasOwnProperty("channelsFolder")) {
+                    properties._channelsFolder = 1;
+                    if (typeof message.channelsFolder !== "boolean")
+                        return "channelsFolder: boolean expected";
+                }
                 return null;
             };
 
@@ -41771,6 +43013,8 @@ $root.DeviceCapabilities = (function() {
                         message.countdownEndsAt = new $util.LongBits(object.countdownEndsAt.low >>> 0, object.countdownEndsAt.high >>> 0).toNumber();
                 if (object.rolledBack != null)
                     message.rolledBack = Boolean(object.rolledBack);
+                if (object.channelsFolder != null)
+                    message.channelsFolder = Boolean(object.channelsFolder);
                 return message;
             };
 
@@ -41804,6 +43048,11 @@ $root.DeviceCapabilities = (function() {
                     object.rolledBack = message.rolledBack;
                     if (options.oneofs)
                         object._rolledBack = "rolledBack";
+                }
+                if (message.channelsFolder != null && message.hasOwnProperty("channelsFolder")) {
+                    object.channelsFolder = message.channelsFolder;
+                    if (options.oneofs)
+                        object._channelsFolder = "channelsFolder";
                 }
                 return object;
             };

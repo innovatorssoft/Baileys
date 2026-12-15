@@ -1239,6 +1239,9 @@ export namespace DeviceCapabilities {
 
             /** NewsletterChatsMigration rolledBack */
             rolledBack?: (boolean|null);
+
+            /** NewsletterChatsMigration channelsFolder */
+            channelsFolder?: (boolean|null);
         }
 
         /** Represents a NewsletterChatsMigration. */
@@ -1258,6 +1261,9 @@ export namespace DeviceCapabilities {
 
             /** NewsletterChatsMigration rolledBack. */
             public rolledBack?: (boolean|null);
+
+            /** NewsletterChatsMigration channelsFolder. */
+            public channelsFolder?: (boolean|null);
 
             /**
              * Creates a new NewsletterChatsMigration instance using the specified properties.
