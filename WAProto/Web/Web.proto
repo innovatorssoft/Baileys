@@ -718,5 +718,6 @@ message WebMessageInfo {
         POLL_ADDED_OPTION_REMOVED = 291;
         POLL_OPTION_ADDED = 292;
         GROUP_CUSTOM_REACTIONS = 293;
+        SCHEDULED_MESSAGE_DELETED = 294;
     }
 }

@@ -74,6 +74,7 @@ message DeviceCapabilities {
         optional bool effectiveMigrated = 1;
         optional int64 countdownEndsAt = 2;
         optional bool rolledBack = 3;
+        optional bool channelsFolder = 4;
     }
     message PhoneNumberSharing {
         optional bool phoneSharingSupported = 1;

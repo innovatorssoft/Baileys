@@ -5337,6 +5337,12 @@ export namespace AICommon {
         /** BotMetadata interjectionMetadata */
         interjectionMetadata?: (AICommon.IBotInterjectionMetadata|null);
 
+        /** BotMetadata responsePartMetadata */
+        responsePartMetadata?: (AICommon.IBotResponsePartMetadata|null);
+
+        /** BotMetadata promptTemplateMetadata */
+        promptTemplateMetadata?: (AICommon.IBotPromptTemplateMetadata|null);
+
         /** BotMetadata internalMetadata */
         internalMetadata?: (Uint8Array|null);
     }
@@ -5482,6 +5488,12 @@ export namespace AICommon {
         /** BotMetadata interjectionMetadata. */
         public interjectionMetadata?: (AICommon.IBotInterjectionMetadata|null);
 
+        /** BotMetadata responsePartMetadata. */
+        public responsePartMetadata?: (AICommon.IBotResponsePartMetadata|null);
+
+        /** BotMetadata promptTemplateMetadata. */
+        public promptTemplateMetadata?: (AICommon.IBotPromptTemplateMetadata|null);
+
         /** BotMetadata internalMetadata. */
         public internalMetadata?: (Uint8Array|null);
 
@@ -5557,6 +5569,200 @@ export namespace AICommon {
 
         /**
          * Gets the default type url for BotMetadata
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a BotPromptTemplateMetadata. */
+    interface IBotPromptTemplateMetadata {
+
+        /** BotPromptTemplateMetadata promptKey */
+        promptKey?: (string|null);
+    }
+
+    /** Represents a BotPromptTemplateMetadata. */
+    class BotPromptTemplateMetadata implements IBotPromptTemplateMetadata {
+
+        /**
+         * Constructs a new BotPromptTemplateMetadata.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: AICommon.IBotPromptTemplateMetadata);
+
+        /** BotPromptTemplateMetadata promptKey. */
+        public promptKey?: (string|null);
+
+        /**
+         * Creates a new BotPromptTemplateMetadata instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns BotPromptTemplateMetadata instance
+         */
+        public static create(properties?: AICommon.IBotPromptTemplateMetadata): AICommon.BotPromptTemplateMetadata;
+
+        /**
+         * Encodes the specified BotPromptTemplateMetadata message. Does not implicitly {@link AICommon.BotPromptTemplateMetadata.verify|verify} messages.
+         * @param message BotPromptTemplateMetadata message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: AICommon.IBotPromptTemplateMetadata, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified BotPromptTemplateMetadata message, length delimited. Does not implicitly {@link AICommon.BotPromptTemplateMetadata.verify|verify} messages.
+         * @param message BotPromptTemplateMetadata message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: AICommon.IBotPromptTemplateMetadata, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a BotPromptTemplateMetadata message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns BotPromptTemplateMetadata
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): AICommon.BotPromptTemplateMetadata;
+
+        /**
+         * Decodes a BotPromptTemplateMetadata message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns BotPromptTemplateMetadata
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): AICommon.BotPromptTemplateMetadata;
+
+        /**
+         * Verifies a BotPromptTemplateMetadata message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a BotPromptTemplateMetadata message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns BotPromptTemplateMetadata
+         */
+        public static fromObject(object: { [k: string]: any }): AICommon.BotPromptTemplateMetadata;
+
+        /**
+         * Creates a plain object from a BotPromptTemplateMetadata message. Also converts values to other types if specified.
+         * @param message BotPromptTemplateMetadata
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: AICommon.BotPromptTemplateMetadata, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this BotPromptTemplateMetadata to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for BotPromptTemplateMetadata
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a BotResponsePartMetadata. */
+    interface IBotResponsePartMetadata {
+
+        /** BotResponsePartMetadata morePartsExpected */
+        morePartsExpected?: (boolean|null);
+    }
+
+    /** Represents a BotResponsePartMetadata. */
+    class BotResponsePartMetadata implements IBotResponsePartMetadata {
+
+        /**
+         * Constructs a new BotResponsePartMetadata.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: AICommon.IBotResponsePartMetadata);
+
+        /** BotResponsePartMetadata morePartsExpected. */
+        public morePartsExpected?: (boolean|null);
+
+        /**
+         * Creates a new BotResponsePartMetadata instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns BotResponsePartMetadata instance
+         */
+        public static create(properties?: AICommon.IBotResponsePartMetadata): AICommon.BotResponsePartMetadata;
+
+        /**
+         * Encodes the specified BotResponsePartMetadata message. Does not implicitly {@link AICommon.BotResponsePartMetadata.verify|verify} messages.
+         * @param message BotResponsePartMetadata message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: AICommon.IBotResponsePartMetadata, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified BotResponsePartMetadata message, length delimited. Does not implicitly {@link AICommon.BotResponsePartMetadata.verify|verify} messages.
+         * @param message BotResponsePartMetadata message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: AICommon.IBotResponsePartMetadata, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a BotResponsePartMetadata message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns BotResponsePartMetadata
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): AICommon.BotResponsePartMetadata;
+
+        /**
+         * Decodes a BotResponsePartMetadata message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns BotResponsePartMetadata
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): AICommon.BotResponsePartMetadata;
+
+        /**
+         * Verifies a BotResponsePartMetadata message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a BotResponsePartMetadata message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns BotResponsePartMetadata
+         */
+        public static fromObject(object: { [k: string]: any }): AICommon.BotResponsePartMetadata;
+
+        /**
+         * Creates a plain object from a BotResponsePartMetadata message. Also converts values to other types if specified.
+         * @param message BotResponsePartMetadata
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: AICommon.BotResponsePartMetadata, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this BotResponsePartMetadata to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for BotResponsePartMetadata
          * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
          * @returns The default type url
          */
@@ -8772,7 +8978,10 @@ export namespace AICommon {
             AI_MUSE_JARVIS_PAYLOAD_GZIP_ENABLED = 93,
             AI_RICH_RESPONSE_A2UI_CARDS_ENABLED = 94,
             AI_RICH_RESPONSE_READ_ALOUD_LENGTH_APPROXIMATION_ENABLED = 95,
-            AI_RICH_RESPONSE_READ_ALOUD_ACTION_TRAY_ENABLED = 96
+            AI_RICH_RESPONSE_READ_ALOUD_ACTION_TRAY_ENABLED = 96,
+            RICH_RESPONSE_SIDE_BY_SIDE_PARALLEL_STREAMING = 97,
+            AI_MUSE_WALLET_SETUP_UR_ENABLED = 98,
+            AI_MUSE_WALLET_SETUP_ADD_CARD_ENABLED = 99
         }
     }
 

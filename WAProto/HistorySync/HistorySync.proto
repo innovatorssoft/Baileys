@@ -1,12 +1,12 @@
 syntax = "proto3";
 package HistorySync;
 
+import "../SyncAction/SyncAction.proto";
 import "../ChatLockSettings/ChatLockSettings.proto";
 import "../E2E/E2E.proto";
 import "../Web/Web.proto";
 import "../Protocol/Protocol.proto";
 import "../Aea/Aea.proto";
-import "../SyncAction/SyncAction.proto";
 
 message NotificationSettings {
     optional string messageVibrate = 1;
@@ -52,6 +52,7 @@ message StickerMetadata {
     optional bool isLottie = 12;
     optional string imageHash = 13;
     optional bool isAvatarSticker = 14;
+    optional SyncAction.StickerAudio audio = 15;
 }
 
 message AutoDownloadSettings {
@@ -141,6 +142,13 @@ message GroupRootKey {
     optional string keyId = 1;
     optional bytes rootKey = 2;
     optional bool isCurrent = 3;
+    optional int64 createdTimestampMs = 4;
+    optional KeySource keySource = 5;
+    enum KeySource {
+        UNKNOWN = 0;
+        TRUSTED = 1;
+        MEMBER = 2;
+    }
 }
 
 message ConversationDraft {
@@ -273,6 +281,7 @@ message HistorySync {
     repeated StickerMetadata favoriteStickers = 22;
     optional OmittedConversationMetadata omittedConversationMetadata = 25;
     optional string omittedConversationMetadataSnapshotId = 26;
+    optional bytes spieKey = 27;
     enum BotAIWaitListState {
         IN_WAITLIST = 0;
         AI_AVAILABLE = 1;

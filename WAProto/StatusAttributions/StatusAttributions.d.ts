@@ -723,7 +723,8 @@ export namespace StatusAttributions {
                 UNKNOWN = 0,
                 RAY_BAN_META_GLASSES = 1,
                 OAKLEY_META_GLASSES = 2,
-                HYPERNOVA_GLASSES = 3
+                HYPERNOVA_GLASSES = 3,
+                META_GLASSES = 4
             }
         }
 
@@ -968,6 +969,12 @@ export namespace StatusAttributions {
 
             /** StatusTemplate thumbnailUrl */
             thumbnailUrl?: (string|null);
+
+            /** StatusTemplate isAiGenerated */
+            isAiGenerated?: (boolean|null);
+
+            /** StatusTemplate categoryId */
+            categoryId?: (string|null);
         }
 
         /** Represents a StatusTemplate. */
@@ -987,6 +994,12 @@ export namespace StatusAttributions {
 
             /** StatusTemplate thumbnailUrl. */
             public thumbnailUrl?: (string|null);
+
+            /** StatusTemplate isAiGenerated. */
+            public isAiGenerated?: (boolean|null);
+
+            /** StatusTemplate categoryId. */
+            public categoryId?: (string|null);
 
             /**
              * Creates a new StatusTemplate instance using the specified properties.

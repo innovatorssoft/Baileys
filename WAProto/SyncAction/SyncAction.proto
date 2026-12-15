@@ -134,6 +134,8 @@ message SyncActionValue {
     optional SharedDeviceSecretAction sharedDeviceSecretAction = 100;
     optional HatchCVMSecretAction hatchCvmSecretAction = 101;
     optional BusinessFolderChatPreferenceAction businessFolderChatPreferenceAction = 102;
+    optional TeeClusterAssignmentAction teeClusterAssignmentAction = 103;
+    optional ChannelsFolderChatPreferenceAction channelsFolderChatPreferenceAction = 104;
     message AgentAction {
         optional string name = 1;
         optional int32 deviceId = 2;
@@ -245,13 +247,21 @@ message SyncActionValue {
         optional BusinessFolderChatPreference preference = 1;
         enum BusinessFolderChatPreference {
             BUSINESS_FOLDER_CHAT_PREFERENCE_UNKNOWN = 0;
-            BUSINESS_FOLDER_CHAT_PREFERENCE_AUTOMATIC = 1;
+            BUSINESS_FOLDER_CHAT_PREFERENCE_NONE = 1;
             BUSINESS_FOLDER_CHAT_PREFERENCE_INBOX = 2;
             BUSINESS_FOLDER_CHAT_PREFERENCE_BUSINESS = 3;
         }
     }
     message CallLogAction {
         optional CallLogRecord callLogRecord = 1;
+    }
+    message ChannelsFolderChatPreferenceAction {
+        optional ChannelsFolderChatPreference preference = 1;
+        enum ChannelsFolderChatPreference {
+            CHANNELS_FOLDER_CHAT_PREFERENCE_UNKNOWN = 0;
+            CHANNELS_FOLDER_CHAT_PREFERENCE_FOLDER_ONLY = 1;
+            CHANNELS_FOLDER_CHAT_PREFERENCE_ALL_CHATS = 2;
+        }
     }
     message ChatAssignmentAction {
         optional string deviceAgentId = 1;
@@ -465,7 +475,7 @@ message SyncActionValue {
     }
     message MusicUserIdAction {
         optional string musicUserId = 1;
-        map<string, string> music_user_id_map = 2;
+        map<string, string> musicUserIdMap = 2;
     }
     message MuteAction {
         optional bool muted = 1;
@@ -710,6 +720,7 @@ message SyncActionValue {
         optional bool isLottie = 11;
         optional string imageHash = 12;
         optional bool isAvatarSticker = 13;
+        optional StickerAudio audio = 14;
     }
     message SubscriptionAction {
         optional bool isDeactivated = 1;
@@ -744,6 +755,11 @@ message SyncActionValue {
         optional int64 lastMessageTimestamp = 1;
         optional int64 lastSystemMessageTimestamp = 2;
         repeated SyncActionValue.SyncActionMessage messages = 3;
+    }
+    message TeeClusterAssignmentAction {
+        optional bytes clusterId = 1;
+        optional bytes membershipPublicKey = 2;
+        optional string tier = 3;
     }
     message ThreadPinAction {
         optional bool pinned = 1;
@@ -842,6 +858,19 @@ message CallLogRecord {
         PRIVACY = 2;
         LIGHTWEIGHT = 3;
     }
+}
+
+message StickerAudio {
+    optional string url = 1;
+    optional string mimetype = 2;
+    optional bytes fileSha256 = 3;
+    optional uint64 fileLength = 4;
+    optional uint32 seconds = 5;
+    optional bytes mediaKey = 7;
+    optional bytes fileEncSha256 = 8;
+    optional string directPath = 9;
+    optional int64 mediaKeyTimestamp = 10;
+    optional bytes waveform = 19;
 }
 
 message RecentEmojiWeight {
@@ -946,6 +975,8 @@ enum MutationProps {
     SHARED_DEVICE_SECRET_ACTION = 100;
     HATCH_CVM_SECRET_ACTION = 101;
     BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION = 102;
+    TEE_CLUSTER_ASSIGNMENT_ACTION = 103;
+    CHANNELS_FOLDER_CHAT_PREFERENCE_ACTION = 104;
     SHARE_OWN_PN = 10001;
     BUSINESS_BROADCAST_ACTION = 10002;
     AI_THREAD_DELETE_ACTION = 10003;

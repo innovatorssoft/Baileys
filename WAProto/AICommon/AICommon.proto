@@ -263,7 +263,17 @@ message BotMetadata {
     optional BotHistoryShareMetadata botHistoryShareMetadata = 43;
     optional bool responseStoppedByUser = 44;
     optional BotInterjectionMetadata interjectionMetadata = 45;
+    optional BotResponsePartMetadata responsePartMetadata = 46;
+    optional BotPromptTemplateMetadata promptTemplateMetadata = 47;
     optional bytes internalMetadata = 999;
+}
+
+message BotPromptTemplateMetadata {
+    optional string promptKey = 1;
+}
+
+message BotResponsePartMetadata {
+    optional bool morePartsExpected = 1;
 }
 
 message BotInterjectionMetadata {
@@ -553,6 +563,9 @@ message BotCapabilityMetadata {
         AI_RICH_RESPONSE_A2UI_CARDS_ENABLED = 94;
         AI_RICH_RESPONSE_READ_ALOUD_LENGTH_APPROXIMATION_ENABLED = 95;
         AI_RICH_RESPONSE_READ_ALOUD_ACTION_TRAY_ENABLED = 96;
+        RICH_RESPONSE_SIDE_BY_SIDE_PARALLEL_STREAMING = 97;
+        AI_MUSE_WALLET_SETUP_UR_ENABLED = 98;
+        AI_MUSE_WALLET_SETUP_ADD_CARD_ENABLED = 99;
     }
 }
 

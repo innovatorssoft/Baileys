@@ -575,6 +575,12 @@ export namespace SyncAction {
 
         /** SyncActionValue businessFolderChatPreferenceAction */
         businessFolderChatPreferenceAction?: (SyncAction.SyncActionValue.IBusinessFolderChatPreferenceAction|null);
+
+        /** SyncActionValue teeClusterAssignmentAction */
+        teeClusterAssignmentAction?: (SyncAction.SyncActionValue.ITeeClusterAssignmentAction|null);
+
+        /** SyncActionValue channelsFolderChatPreferenceAction */
+        channelsFolderChatPreferenceAction?: (SyncAction.SyncActionValue.IChannelsFolderChatPreferenceAction|null);
     }
 
     /** Represents a SyncActionValue. */
@@ -864,6 +870,12 @@ export namespace SyncAction {
 
         /** SyncActionValue businessFolderChatPreferenceAction. */
         public businessFolderChatPreferenceAction?: (SyncAction.SyncActionValue.IBusinessFolderChatPreferenceAction|null);
+
+        /** SyncActionValue teeClusterAssignmentAction. */
+        public teeClusterAssignmentAction?: (SyncAction.SyncActionValue.ITeeClusterAssignmentAction|null);
+
+        /** SyncActionValue channelsFolderChatPreferenceAction. */
+        public channelsFolderChatPreferenceAction?: (SyncAction.SyncActionValue.IChannelsFolderChatPreferenceAction|null);
 
         /**
          * Creates a new SyncActionValue instance using the specified properties.
@@ -2802,7 +2814,7 @@ export namespace SyncAction {
             /** BusinessFolderChatPreference enum. */
             enum BusinessFolderChatPreference {
                 BUSINESS_FOLDER_CHAT_PREFERENCE_UNKNOWN = 0,
-                BUSINESS_FOLDER_CHAT_PREFERENCE_AUTOMATIC = 1,
+                BUSINESS_FOLDER_CHAT_PREFERENCE_NONE = 1,
                 BUSINESS_FOLDER_CHAT_PREFERENCE_INBOX = 2,
                 BUSINESS_FOLDER_CHAT_PREFERENCE_BUSINESS = 3
             }
@@ -2903,6 +2915,113 @@ export namespace SyncAction {
              * @returns The default type url
              */
             public static getTypeUrl(typeUrlPrefix?: string): string;
+        }
+
+        /** Properties of a ChannelsFolderChatPreferenceAction. */
+        interface IChannelsFolderChatPreferenceAction {
+
+            /** ChannelsFolderChatPreferenceAction preference */
+            preference?: (SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction.ChannelsFolderChatPreference|null);
+        }
+
+        /** Represents a ChannelsFolderChatPreferenceAction. */
+        class ChannelsFolderChatPreferenceAction implements IChannelsFolderChatPreferenceAction {
+
+            /**
+             * Constructs a new ChannelsFolderChatPreferenceAction.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: SyncAction.SyncActionValue.IChannelsFolderChatPreferenceAction);
+
+            /** ChannelsFolderChatPreferenceAction preference. */
+            public preference?: (SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction.ChannelsFolderChatPreference|null);
+
+            /**
+             * Creates a new ChannelsFolderChatPreferenceAction instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns ChannelsFolderChatPreferenceAction instance
+             */
+            public static create(properties?: SyncAction.SyncActionValue.IChannelsFolderChatPreferenceAction): SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction;
+
+            /**
+             * Encodes the specified ChannelsFolderChatPreferenceAction message. Does not implicitly {@link SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction.verify|verify} messages.
+             * @param message ChannelsFolderChatPreferenceAction message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encode(message: SyncAction.SyncActionValue.IChannelsFolderChatPreferenceAction, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified ChannelsFolderChatPreferenceAction message, length delimited. Does not implicitly {@link SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction.verify|verify} messages.
+             * @param message ChannelsFolderChatPreferenceAction message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encodeDelimited(message: SyncAction.SyncActionValue.IChannelsFolderChatPreferenceAction, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a ChannelsFolderChatPreferenceAction message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns ChannelsFolderChatPreferenceAction
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction;
+
+            /**
+             * Decodes a ChannelsFolderChatPreferenceAction message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns ChannelsFolderChatPreferenceAction
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction;
+
+            /**
+             * Verifies a ChannelsFolderChatPreferenceAction message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            public static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a ChannelsFolderChatPreferenceAction message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns ChannelsFolderChatPreferenceAction
+             */
+            public static fromObject(object: { [k: string]: any }): SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction;
+
+            /**
+             * Creates a plain object from a ChannelsFolderChatPreferenceAction message. Also converts values to other types if specified.
+             * @param message ChannelsFolderChatPreferenceAction
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            public static toObject(message: SyncAction.SyncActionValue.ChannelsFolderChatPreferenceAction, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this ChannelsFolderChatPreferenceAction to JSON.
+             * @returns JSON object
+             */
+            public toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the default type url for ChannelsFolderChatPreferenceAction
+             * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+             * @returns The default type url
+             */
+            public static getTypeUrl(typeUrlPrefix?: string): string;
+        }
+
+        namespace ChannelsFolderChatPreferenceAction {
+
+            /** ChannelsFolderChatPreference enum. */
+            enum ChannelsFolderChatPreference {
+                CHANNELS_FOLDER_CHAT_PREFERENCE_UNKNOWN = 0,
+                CHANNELS_FOLDER_CHAT_PREFERENCE_FOLDER_ONLY = 1,
+                CHANNELS_FOLDER_CHAT_PREFERENCE_ALL_CHATS = 2
+            }
         }
 
         /** Properties of a ChatAssignmentAction. */
@@ -10117,6 +10236,9 @@ export namespace SyncAction {
 
             /** StickerAction isAvatarSticker */
             isAvatarSticker?: (boolean|null);
+
+            /** StickerAction audio */
+            audio?: (SyncAction.IStickerAudio|null);
         }
 
         /** Represents a StickerAction. */
@@ -10166,6 +10288,9 @@ export namespace SyncAction {
 
             /** StickerAction isAvatarSticker. */
             public isAvatarSticker?: (boolean|null);
+
+            /** StickerAction audio. */
+            public audio?: (SyncAction.IStickerAudio|null);
 
             /**
              * Creates a new StickerAction instance using the specified properties.
@@ -10920,6 +11045,115 @@ export namespace SyncAction {
 
             /**
              * Gets the default type url for SyncActionMessageRange
+             * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+             * @returns The default type url
+             */
+            public static getTypeUrl(typeUrlPrefix?: string): string;
+        }
+
+        /** Properties of a TeeClusterAssignmentAction. */
+        interface ITeeClusterAssignmentAction {
+
+            /** TeeClusterAssignmentAction clusterId */
+            clusterId?: (Uint8Array|null);
+
+            /** TeeClusterAssignmentAction membershipPublicKey */
+            membershipPublicKey?: (Uint8Array|null);
+
+            /** TeeClusterAssignmentAction tier */
+            tier?: (string|null);
+        }
+
+        /** Represents a TeeClusterAssignmentAction. */
+        class TeeClusterAssignmentAction implements ITeeClusterAssignmentAction {
+
+            /**
+             * Constructs a new TeeClusterAssignmentAction.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: SyncAction.SyncActionValue.ITeeClusterAssignmentAction);
+
+            /** TeeClusterAssignmentAction clusterId. */
+            public clusterId?: (Uint8Array|null);
+
+            /** TeeClusterAssignmentAction membershipPublicKey. */
+            public membershipPublicKey?: (Uint8Array|null);
+
+            /** TeeClusterAssignmentAction tier. */
+            public tier?: (string|null);
+
+            /**
+             * Creates a new TeeClusterAssignmentAction instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns TeeClusterAssignmentAction instance
+             */
+            public static create(properties?: SyncAction.SyncActionValue.ITeeClusterAssignmentAction): SyncAction.SyncActionValue.TeeClusterAssignmentAction;
+
+            /**
+             * Encodes the specified TeeClusterAssignmentAction message. Does not implicitly {@link SyncAction.SyncActionValue.TeeClusterAssignmentAction.verify|verify} messages.
+             * @param message TeeClusterAssignmentAction message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encode(message: SyncAction.SyncActionValue.ITeeClusterAssignmentAction, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified TeeClusterAssignmentAction message, length delimited. Does not implicitly {@link SyncAction.SyncActionValue.TeeClusterAssignmentAction.verify|verify} messages.
+             * @param message TeeClusterAssignmentAction message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encodeDelimited(message: SyncAction.SyncActionValue.ITeeClusterAssignmentAction, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a TeeClusterAssignmentAction message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns TeeClusterAssignmentAction
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): SyncAction.SyncActionValue.TeeClusterAssignmentAction;
+
+            /**
+             * Decodes a TeeClusterAssignmentAction message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns TeeClusterAssignmentAction
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): SyncAction.SyncActionValue.TeeClusterAssignmentAction;
+
+            /**
+             * Verifies a TeeClusterAssignmentAction message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            public static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a TeeClusterAssignmentAction message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns TeeClusterAssignmentAction
+             */
+            public static fromObject(object: { [k: string]: any }): SyncAction.SyncActionValue.TeeClusterAssignmentAction;
+
+            /**
+             * Creates a plain object from a TeeClusterAssignmentAction message. Also converts values to other types if specified.
+             * @param message TeeClusterAssignmentAction
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            public static toObject(message: SyncAction.SyncActionValue.TeeClusterAssignmentAction, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this TeeClusterAssignmentAction to JSON.
+             * @returns JSON object
+             */
+            public toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the default type url for TeeClusterAssignmentAction
              * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
              * @returns The default type url
              */
@@ -12372,6 +12606,157 @@ export namespace SyncAction {
         }
     }
 
+    /** Properties of a StickerAudio. */
+    interface IStickerAudio {
+
+        /** StickerAudio url */
+        url?: (string|null);
+
+        /** StickerAudio mimetype */
+        mimetype?: (string|null);
+
+        /** StickerAudio fileSha256 */
+        fileSha256?: (Uint8Array|null);
+
+        /** StickerAudio fileLength */
+        fileLength?: (number|Long|null);
+
+        /** StickerAudio seconds */
+        seconds?: (number|null);
+
+        /** StickerAudio mediaKey */
+        mediaKey?: (Uint8Array|null);
+
+        /** StickerAudio fileEncSha256 */
+        fileEncSha256?: (Uint8Array|null);
+
+        /** StickerAudio directPath */
+        directPath?: (string|null);
+
+        /** StickerAudio mediaKeyTimestamp */
+        mediaKeyTimestamp?: (number|Long|null);
+
+        /** StickerAudio waveform */
+        waveform?: (Uint8Array|null);
+    }
+
+    /** Represents a StickerAudio. */
+    class StickerAudio implements IStickerAudio {
+
+        /**
+         * Constructs a new StickerAudio.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: SyncAction.IStickerAudio);
+
+        /** StickerAudio url. */
+        public url?: (string|null);
+
+        /** StickerAudio mimetype. */
+        public mimetype?: (string|null);
+
+        /** StickerAudio fileSha256. */
+        public fileSha256?: (Uint8Array|null);
+
+        /** StickerAudio fileLength. */
+        public fileLength?: (number|Long|null);
+
+        /** StickerAudio seconds. */
+        public seconds?: (number|null);
+
+        /** StickerAudio mediaKey. */
+        public mediaKey?: (Uint8Array|null);
+
+        /** StickerAudio fileEncSha256. */
+        public fileEncSha256?: (Uint8Array|null);
+
+        /** StickerAudio directPath. */
+        public directPath?: (string|null);
+
+        /** StickerAudio mediaKeyTimestamp. */
+        public mediaKeyTimestamp?: (number|Long|null);
+
+        /** StickerAudio waveform. */
+        public waveform?: (Uint8Array|null);
+
+        /**
+         * Creates a new StickerAudio instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns StickerAudio instance
+         */
+        public static create(properties?: SyncAction.IStickerAudio): SyncAction.StickerAudio;
+
+        /**
+         * Encodes the specified StickerAudio message. Does not implicitly {@link SyncAction.StickerAudio.verify|verify} messages.
+         * @param message StickerAudio message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: SyncAction.IStickerAudio, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified StickerAudio message, length delimited. Does not implicitly {@link SyncAction.StickerAudio.verify|verify} messages.
+         * @param message StickerAudio message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: SyncAction.IStickerAudio, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a StickerAudio message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns StickerAudio
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): SyncAction.StickerAudio;
+
+        /**
+         * Decodes a StickerAudio message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns StickerAudio
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): SyncAction.StickerAudio;
+
+        /**
+         * Verifies a StickerAudio message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a StickerAudio message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns StickerAudio
+         */
+        public static fromObject(object: { [k: string]: any }): SyncAction.StickerAudio;
+
+        /**
+         * Creates a plain object from a StickerAudio message. Also converts values to other types if specified.
+         * @param message StickerAudio
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: SyncAction.StickerAudio, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this StickerAudio to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for StickerAudio
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
     /** Properties of a RecentEmojiWeight. */
     interface IRecentEmojiWeight {
 
@@ -12573,6 +12958,8 @@ export namespace SyncAction {
         SHARED_DEVICE_SECRET_ACTION = 100,
         HATCH_CVM_SECRET_ACTION = 101,
         BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION = 102,
+        TEE_CLUSTER_ASSIGNMENT_ACTION = 103,
+        CHANNELS_FOLDER_CHAT_PREFERENCE_ACTION = 104,
         SHARE_OWN_PN = 10001,
         BUSINESS_BROADCAST_ACTION = 10002,
         AI_THREAD_DELETE_ACTION = 10003
@@ -14642,6 +15029,9 @@ export namespace DeviceCapabilities {
 
             /** NewsletterChatsMigration rolledBack */
             rolledBack?: (boolean|null);
+
+            /** NewsletterChatsMigration channelsFolder */
+            channelsFolder?: (boolean|null);
         }
 
         /** Represents a NewsletterChatsMigration. */
@@ -14661,6 +15051,9 @@ export namespace DeviceCapabilities {
 
             /** NewsletterChatsMigration rolledBack. */
             public rolledBack?: (boolean|null);
+
+            /** NewsletterChatsMigration channelsFolder. */
+            public channelsFolder?: (boolean|null);
 
             /**
              * Creates a new NewsletterChatsMigration instance using the specified properties.

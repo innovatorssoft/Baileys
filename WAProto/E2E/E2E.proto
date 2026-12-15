@@ -24,7 +24,6 @@ message MembershipFormKeyFingerprintVerification {
 message GroupRootKeyShareEntry {
     optional bytes groupRootKey = 1;
     optional string keyId = 2;
-    optional int64 expiryTimestampMs = 3;
     optional int64 createdTimestampMs = 4;
 }
 
@@ -171,6 +170,20 @@ message PaymentBackground {
     }
 }
 
+message PaymentGift {
+    optional uint32 version = 1;
+    optional string look = 2;
+    optional uint32 design = 3;
+    optional int64 seed = 4;
+    optional Occasion occasion = 5;
+    enum Occasion {
+        UNKNOWN = 0;
+        BIRTHDAY = 1;
+        NEW_YEAR = 2;
+        CHRISTMAS = 3;
+    }
+}
+
 message Money {
     optional int64 value = 1;
     optional uint32 offset = 2;
@@ -264,6 +277,7 @@ message InteractiveAnnotation {
         bool embeddedAction = 6;
         TapLinkAction tapAction = 7;
         StatusPixKey pixKey = 9;
+        Message.StickerMessage sticker = 10;
     }
     enum StatusLinkType {
         RASTERIZED_LINK_PREVIEW = 1;
@@ -339,6 +353,7 @@ message MessageContextInfo {
     optional bytes associatedPrimaryIdentityKey = 19;
     optional string teeContextAnchorMessageId = 20;
     optional Protocol.ACP2Setting acp2Setting = 21;
+    optional Message.ChatModeFutureProof chatModeFutureProof = 23;
     enum MessageAddonExpiryType {
         STATIC = 1;
         DEPENDENT_ON_PARENT = 2;
@@ -385,6 +400,8 @@ message MessageAssociation {
         STREAMED_HD_VIDEO_DUAL_UPLOAD = 22;
         ORIGINAL_VIDEO_DUAL_UPLOAD = 23;
         ORIGINAL_IMAGE_DUAL_UPLOAD = 24;
+        STREAMED_HEVC_VIDEO_DUAL_UPLOAD = 25;
+        AVIF_IMAGE_DUAL_UPLOAD = 26;
     }
 }
 
@@ -598,6 +615,7 @@ message ContextInfo {
         optional bool canRequestFeedback = 3;
         optional bool canBeReshared = 4;
         optional bool canReceiveMultiReact = 5;
+        optional bool canReceivePersonalizedQuickReplyEmojis = 6;
     }
     enum ForwardOrigin {
         UNKNOWN = 0;
@@ -639,6 +657,8 @@ message ContextInfo {
         STREAMED_VIDEO_CHILD = 12;
         ORIGINAL_VIDEO_CHILD = 13;
         ORIGINAL_IMAGE_CHILD = 14;
+        STREAMED_HEVC_VIDEO_CHILD = 15;
+        AVIF_IMAGE_CHILD = 16;
     }
     message PartiallySelectedContent {
         optional string text = 1;
@@ -811,6 +831,7 @@ message Message {
     optional VpcRequestMessage vpcRequestMessage = 139;
     optional VideoMessage instantVideoMessage = 140;
     optional PaymentDetailsMessage paymentDetailsMessage = 141;
+    optional FutureProofMessage audioStickerPackMessage = 142;
     message AlbumMessage {
         optional uint32 expectedImageCount = 2;
         optional uint32 expectedVideoCount = 3;
@@ -860,6 +881,7 @@ message Message {
         optional fixed32 backgroundArgb = 20;
         optional bool viewOnce = 21;
         optional string accessibilityLabel = 22;
+        optional string caption = 24;
     }
     message BCallMessage {
         optional string sessionId = 1;
@@ -943,6 +965,12 @@ message Message {
         optional MessageContextInfo messageContextInfo = 10;
         optional uint32 callEntryPoint = 11;
         optional string callReason = 12;
+        optional ReasonForCalling reasonForCalling = 13;
+        message ReasonForCalling {
+            optional string callId = 1;
+            optional uint32 revision = 2;
+            optional string reason = 3;
+        }
     }
     message CallLogMessage {
         optional bool isVideo = 1;
@@ -990,6 +1018,14 @@ message Message {
     }
     message ChatDefaultWallpaper {
         optional bool isDoodleEnabled = 1;
+    }
+    message ChatModeFutureProof {
+        optional ChatMode chatMode = 1;
+        enum ChatMode {
+            NOTIFIED = 0;
+            READ_ONLY = 1;
+            BLOCKED = 2;
+        }
     }
     message ChatSolidColorWallpaper {
         optional fixed32 backgroundLightArgb = 1;
@@ -1039,6 +1075,11 @@ message Message {
     message CommentMessage {
         optional Message message = 1;
         optional Protocol.MessageKey targetMessageKey = 2;
+    }
+    message CompanionRecoveryKeyDistribution {
+        optional bytes primaryRecoveryPubKey = 1;
+        optional int64 recoveryKeyDistributionTimestamp = 2;
+        optional bytes primaryRecoveryKemPubKey = 3;
     }
     message ConditionalRevealMessage {
         optional bytes encPayload = 1;
@@ -2047,6 +2088,7 @@ message Message {
         optional int64 endTime = 9;
         optional bool hideParticipantName = 10;
         optional bool allowAddOption = 11;
+        optional bool shuffleOptions = 12;
         message Option {
             optional string optionName = 1;
             optional string optionHash = 2;
@@ -2151,6 +2193,7 @@ message Message {
         optional GroupRootKeyShare groupRootKeyShare = 41;
         optional MessageEditDisplayType messageEditDisplayType = 42;
         optional DraftMessageSync draftMessageSync = 43;
+        optional Message.CompanionRecoveryKeyDistribution companionRecoveryKeyDistribution = 44;
         enum MessageEditDisplayType {
             DEFAULT = 0;
             LINK_PREVIEW_ONLY = 1;
@@ -2195,6 +2238,7 @@ message Message {
             MEMBERSHIP_FORM_KEY_FINGERPRINT_VERIFICATION = 43;
             GROUP_ROOT_KEY_SHARE = 44;
             DRAFT_MESSAGE_SYNC = 45;
+            COMPANION_RECOVERY_KEY_DISTRIBUTION = 46;
         }
     }
     message QuestionResponseMessage {
@@ -2235,6 +2279,7 @@ message Message {
         optional LocalChatState localChatState = 1;
         optional WelcomeTrigger welcomeTrigger = 2;
         optional AICommon.BotAgentMetadata botAgentMetadata = 3;
+        optional uint32 activationVariant = 4;
         enum LocalChatState {
             EMPTY = 0;
             NON_EMPTY = 1;
@@ -2242,6 +2287,7 @@ message Message {
         enum WelcomeTrigger {
             CHAT_OPEN = 0;
             COMPANION_PAIRING = 1;
+            NON_META_AI_ACTIVATION = 2;
         }
     }
     message RootSecretDistributeMessage {
@@ -2285,6 +2331,7 @@ message Message {
         optional Protocol.MessageKey requestMessageKey = 3;
         optional PaymentBackground background = 4;
         optional string transactionData = 5;
+        optional PaymentGift gift = 6;
     }
     message SenderKeyDistributionMessage {
         optional string groupId = 1;
