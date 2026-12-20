@@ -101,5 +101,7 @@ export declare const assertMediaContent: (content: proto.IMessage | null | undef
  * Don't know how it works, but it does for now
  */
 export declare const shouldIncludeBizBinaryNode: (message: proto.IMessage) => boolean
+export declare const normalizeNativeFlowButton: (button: proto.Message.InteractiveMessage.NativeFlowMessage.INativeFlowButton, index?: number) => proto.Message.InteractiveMessage.NativeFlowMessage.INativeFlowButton
+export declare const normalizeNativeFlowMessage: (nativeFlowMessage: proto.Message.InteractiveMessage.INativeFlowMessage) => proto.Message.InteractiveMessage.INativeFlowMessage
 
 export {}
