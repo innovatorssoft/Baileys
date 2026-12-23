@@ -24,12 +24,21 @@ const LID = "100000000000000@lid";
 describe("assertSessions", () => {
     let sock;
     let sessions;
+    let keys;
 
     beforeEach(() => {
         sessions = {};
         const stored = {
             session: sessions,
             "lid-mapping": { "5511999999999": "100000000000000" }
+        };
+        keys = {
+            get: jest.fn(async (type, ids) => {
+                const found = ids.map(String).filter((id) => stored[type]?.[id]);
+                return Object.fromEntries(found.map((id) => [id, stored[type][id]]));
+            }),
+            set: jest.fn(async () => {}),
+            transaction: jest.fn(async (cb) => cb())
         };
         sock = makeMessagesSocket({
             ...DEFAULT_CONNECTION_CONFIG,
@@ -38,14 +47,7 @@ describe("assertSessions", () => {
             placeholderResendCache: new Map(),
             auth: {
                 creds: { me: { id: "5511888888888:1@s.whatsapp.net", lid: "200000000000000:1@lid" } },
-                keys: {
-                    get: jest.fn(async (type, ids) => {
-                        const found = ids.map(String).filter((id) => stored[type]?.[id]);
-                        return Object.fromEntries(found.map((id) => [id, stored[type][id]]));
-                    }),
-                    set: jest.fn(async () => {}),
-                    transaction: jest.fn(async (cb) => cb())
-                }
+                keys
             }
         });
     });
@@ -61,6 +63,16 @@ describe("assertSessions", () => {
 
         await expect(sock.assertSessions([PN], false)).resolves.toBe(false);
         await expect(sock.assertSessions([LID], false)).resolves.toBe(false);
+    });
+
+    test("looks up every device of a recipient at once", async () => {
+        sessions["100000000000000_1.0"] = {};
+        sessions["100000000000000_1.3"] = {};
+
+        await expect(sock.assertSessions([PN, PN.replace("@", ":3@")], false)).resolves.toBe(false);
+
+        const lookups = keys.get.mock.calls.filter(([type]) => type === "session");
+        expect(lookups.map(([, ids]) => ids.length)).not.toContain(1);
     });
 
     test("fetches a session when neither the PN nor the LID has one", async () => {
