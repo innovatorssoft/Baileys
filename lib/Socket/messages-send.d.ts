@@ -17,7 +17,7 @@ export declare const makeMessagesSocket: (config: SocketConfig) => {
         [_: string]: string
     }>
     sendPeerDataOperationMessage: (pdoMessage: proto.Message.IPeerDataOperationRequestMessage) => Promise<string>
-    createParticipantNodes: (jids: string[], message: proto.IMessage, extraAttrs?: BinaryNode['attrs']) => Promise<{
+    createParticipantNodes: (jids: string[], message: proto.IMessage, extraAttrs?: BinaryNode['attrs'], dsmMessage?: proto.IMessage, patchInteractive?: boolean) => Promise<{
         nodes: BinaryNode[]
         shouldIncludeDeviceIdentity: boolean
     }>
