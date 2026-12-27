@@ -164,6 +164,7 @@ type Interactiveable = {
    offerCode?: string
    offerUrl?: string
    offerExpiration?: number
+   copyButtonFormat?: 'auto' | 'wrapped' | 'interactive'
    interactiveAsTemplate?: boolean
    title?: string
    subtitle?: string

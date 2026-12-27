@@ -1207,13 +1207,15 @@ async function startBot() {
                             }, { quoted: message });
                         }
                         else if (subcommand === 'copy') {
-                            // NOTE: WhatsApp's receiving client currently drops interactiveMessage.nativeFlowMessage
-                            // payloads containing cta_copy when sent from linked consumer (non-WABA) accounts,
-                            // even though the sender's own linked device renders it via deviceSentMessage.
+                            // Uses per-device hybrid patching (documentWithCaptionMessage on device === 0,
+                            // unwrapped interactiveMessage on linked devices > 0).
+                            // Including an image header enables rendering and native clipboard copy on
+                            // consumer Android, Business Android, iPhone, and WhatsApp Web.
                             await sock.sendMessage(normalizedJid, {
-                                text: 'Copy Code (cta_copy) native-flow test — code: INNOVATORS_PRO_50',
+                                image: { url: logoPath },
+                                caption: 'Copy Code (cta_copy) native-flow test — code: INNOVATORS_PRO_50',
                                 title: 'Copy Code Test',
-                                footer: 'Note: cta_copy may be dropped on non-WABA recipient accounts',
+                                footer: 'Tap the button below to copy',
                                 interactiveButtons: [
                                     {
                                         name: 'cta_copy',

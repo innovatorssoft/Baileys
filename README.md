@@ -2085,13 +2085,21 @@ await sock.sendMessage(
 )
 ```
 
-**Verified Client Compatibility & Protocol Limitations (Live Tested):**
-- **Payload & Protocol Conformance:** `@innovatorssoft/baileys` generates a `WAProto`-compliant `interactiveMessage.nativeFlowMessage` (`messageVersion: 1`, `messageParamsJson: '{}'`, and `buttonParamsJson` containing string `display_text`, `id`, and `copy_code`) with the `<biz><interactive type="native_flow" v="1"><native_flow v="9" name="mixed"/></interactive></biz>` stanza node.
-- **Recipient Delivery Restriction on Non-WABA / Linked Consumer Accounts:** Live two-account testing (`sender` → `recipient`) confirmed that while `cta_url`, `quick_reply`, and `limited_time_offer` inside `interactiveMessage.nativeFlowMessage` deliver and render on recipients in ~1s, **WhatsApp's receiving client currently rejects `interactiveMessage.nativeFlowMessage` payloads containing `cta_copy` (or `cta_call`) when sent from a linked consumer/non-WABA account**:
-  - The WhatsApp server returns a normal ACK (`status: 2`) and the sender's own linked devices display the message via `deviceSentMessage`, which can create a false positive on the sender side.
-  - The recipient client silently drops the message and never emits a delivery receipt (`status: 3`). Sending `<biz native_flow_name="cta_copy"/>` is explicitly rejected by the server with error `479`.
-  - Wrapping `cta_copy` inside legacy `buttonsMessage` (`type: NATIVE_FLOW` + `nativeFlowInfo`) delivers to the recipient and displays a visual button, **but tapping it does not execute the native clipboard copy action** because `ButtonsMessage` only handles `RESPONSE` and `single_select`.
-- **Recommendation:** Do not rely on sender-side rendering as proof of `cta_copy` delivery. For guaranteed delivery from linked consumer accounts, include the code directly in the message text (or use `limited_time_offer` / `cta_url` where appropriate), or use the official WhatsApp Business Cloud API for native `cta_copy` templates.
+**Device-Specific Delivery Architecture (`patchInteractiveMessageForDevice`):**
+
+`@innovatorssoft/baileys` applies automatic per-device patching in 1:1 sends and retries (ported from WhiskeySockets/Baileys #3241 with corrective commit `4635af4`):
+
+- **Primary phones (`device === 0`):** The genuine `interactiveMessage` is wrapped inside `documentWithCaptionMessage` (`documentWithCaptionMessage.message.interactiveMessage`). This preserves the real interactive native-flow message so the recipient client executes the native clipboard action.
+- **Linked devices (`device > 0`, e.g. WhatsApp Web / Desktop):** Receive the genuine **unwrapped** `interactiveMessage`, because WhatsApp Web drops `<biz>` info when unwrapping `documentWithCaptionMessage`.
+- **Same `<biz>` stanza for both:** `<biz><interactive type="native_flow" v="1"><native_flow v="9" name="mixed"/></interactive></biz>`. Never send `native_flow_name="cta_copy"` (rejected by WhatsApp servers).
+- **Why legacy `buttonsMessage` is NOT used:** Converting `cta_copy` to `buttonsMessage` renders a button on consumer Android whose tap handler is a silent no-op because Android parses `buttonsMessage` into non-interactive `FMessage` subclasses rather than `FMessageInteractive`.
+- **`copyButtonFormat` option:** `'auto'` (default, per-device patching as above), `'wrapped'` (wrap for every device), or `'interactive'` (leave unwrapped for every device). The legacy `'buttons'` mode is removed and rejected with HTTP 400.
+- **Groups & Carousels:** Not modified by 1:1 per-device patching. Custom per-recipient `patchMessageBeforeSending` arrays override automatic patching.
+
+**Client Compatibility & Known Limitations:**
+- **Header Media on Consumer Android:** Text-only `cta_copy` messages without header media may still be hidden on consumer Android in 1:1 chats from non-enterprise accounts. Attach header media (`image`, `video`, or `document`) or use a carousel for reliable rendering and clipboard copy on consumer Android, Business Android, iPhone, and WhatsApp Web.
+- **Fallback Recommendation:** Always include the actual code text inside the message body so recipients on unsupported or outdated clients can still read and copy it manually.
+- **Sender-Side Rendering Warning:** Sender linked devices receive a `deviceSentMessage` copy regardless of recipient acceptance. Always verify recipient delivery receipts (`status: 3`) and actual clipboard behavior on the recipient device.
 
 ```ts
 // If you want to use an image

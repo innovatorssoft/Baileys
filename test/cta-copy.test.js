@@ -4,7 +4,10 @@ const {
     shouldIncludeBizBinaryNode,
     patchMessageForMdIfRequired,
     normalizeNativeFlowButton,
-    normalizeNativeFlowMessage
+    normalizeNativeFlowMessage,
+    hasCopyButton,
+    hasInteractiveHeaderMedia,
+    patchInteractiveMessageForDevice
 } = require('../lib/Utils/messages')
 const {
     generateCopyCodeButton,
@@ -461,6 +464,277 @@ describe('cta_copy Native Flow Button', () => {
             })
             expect(nf.messageParamsJson).toBe('{}')
             expect(nf.messageVersion).toBe(1)
+        })
+    })
+
+    describe('Per-device cta_copy patching (WhiskeySockets/Baileys #3241 + 4635af4)', () => {
+        beforeEach(() => {
+            testLogger.warn.mockClear()
+        })
+
+        const buildCopyMsg = (extra = {}) => generateWAMessageContent({
+            text: 'Use code SAVE50',
+            footer: 'Promo',
+            interactiveButtons: [
+                {
+                    name: 'cta_copy',
+                    buttonParamsJson: JSON.stringify({
+                        display_text: 'Copy Code',
+                        id: 'copy_1',
+                        copy_code: 'SAVE50'
+                    })
+                }
+            ],
+            ...extra
+        }, { logger: testLogger })
+
+        test('wraps text-only cta_copy interactiveMessage in documentWithCaptionMessage for primary phone (device 0)', async () => {
+            const msg = await buildCopyMsg()
+            const patched = patchInteractiveMessageForDevice(msg, '923014434335@s.whatsapp.net')
+
+            expect(patched.buttonsMessage).toBeUndefined()
+            expect(patched.interactiveMessage).toBeUndefined()
+            expect(patched.documentWithCaptionMessage).toBeDefined()
+            expect(patched.documentWithCaptionMessage.message.interactiveMessage).toBeDefined()
+
+            const innerNf = patched.documentWithCaptionMessage.message.interactiveMessage.nativeFlowMessage
+            expect(innerNf.messageVersion).toBe(1)
+            expect(innerNf.messageParamsJson).toBe('{}')
+            expect(innerNf.buttons[0].name).toBe('cta_copy')
+            expect(JSON.parse(innerNf.buttons[0].buttonParamsJson)).toEqual({
+                display_text: 'Copy Code',
+                id: 'copy_1',
+                copy_code: 'SAVE50'
+            })
+        })
+
+        test('wraps cta_copy with explicit :0 device in documentWithCaptionMessage for both PN and LID', async () => {
+            const msg = await buildCopyMsg()
+            for (const jid of ['923014434335:0@s.whatsapp.net', '174281585643715:0@lid', '174281585643715@lid']) {
+                const patched = patchInteractiveMessageForDevice(msg, jid)
+                expect(patched.documentWithCaptionMessage?.message?.interactiveMessage).toBeDefined()
+                expect(patched.buttonsMessage).toBeUndefined()
+            }
+        })
+
+        test('wraps cta_copy with image, video, and document headers in documentWithCaptionMessage for primary phone', () => {
+            const mediaHeaders = [
+                { title: 'Img', hasMediaAttachment: true, imageMessage: { url: 'https://example.com/a.jpg', mimetype: 'image/jpeg' } },
+                { title: 'Vid', hasMediaAttachment: true, videoMessage: { url: 'https://example.com/a.mp4', mimetype: 'video/mp4' } },
+                { title: 'Doc', hasMediaAttachment: true, documentMessage: { url: 'https://example.com/a.pdf', mimetype: 'application/pdf' } }
+            ]
+
+            for (const header of mediaHeaders) {
+                expect(hasInteractiveHeaderMedia(header)).toBe(true)
+                const msg = proto.Message.fromObject({
+                    interactiveMessage: {
+                        header,
+                        body: { text: 'Code with media' },
+                        footer: { text: 'Footer' },
+                        nativeFlowMessage: {
+                            buttons: [
+                                {
+                                    name: 'cta_copy',
+                                    buttonParamsJson: JSON.stringify({ display_text: 'Copy', id: 'c1', copy_code: 'MEDIA50' })
+                                }
+                            ],
+                            messageParamsJson: '{}',
+                            messageVersion: 1
+                        }
+                    }
+                })
+
+                const primary = patchInteractiveMessageForDevice(msg, '923014434335@s.whatsapp.net')
+                expect(primary.documentWithCaptionMessage?.message?.interactiveMessage?.header).toEqual(msg.interactiveMessage.header)
+                expect(primary.buttonsMessage).toBeUndefined()
+
+                const linked = patchInteractiveMessageForDevice(msg, '923014434335:12@s.whatsapp.net')
+                expect(linked).toBe(msg)
+            }
+        })
+
+        test('wraps multi-button cta_copy messages in documentWithCaptionMessage for primary phone and preserves all buttons', async () => {
+            const msg = await generateWAMessageContent({
+                text: 'Multi buttons',
+                interactiveButtons: [
+                    {
+                        name: 'cta_url',
+                        buttonParamsJson: JSON.stringify({ display_text: 'Site', url: 'https://example.com' })
+                    },
+                    {
+                        name: 'cta_copy',
+                        buttonParamsJson: JSON.stringify({ display_text: 'Copy', id: 'copy_multi', copy_code: 'MULTI123' })
+                    }
+                ]
+            }, { logger: testLogger })
+
+            const patched = patchInteractiveMessageForDevice(msg, '923014434335@s.whatsapp.net')
+            expect(patched.documentWithCaptionMessage).toBeDefined()
+            expect(patched.buttonsMessage).toBeUndefined()
+            const buttons = patched.documentWithCaptionMessage.message.interactiveMessage.nativeFlowMessage.buttons
+            expect(buttons.map(b => b.name)).toEqual(['cta_url', 'cta_copy'])
+        })
+
+        test('keeps cta_copy unwrapped for linked devices (device > 0)', async () => {
+            const msg = await buildCopyMsg()
+            for (const jid of ['923014434335:1@s.whatsapp.net', '923014434335:70@s.whatsapp.net', '174281585643715:12@lid']) {
+                const patched = patchInteractiveMessageForDevice(msg, jid)
+                expect(patched).toBe(msg)
+                expect(patched.interactiveMessage).toBeDefined()
+                expect(patched.documentWithCaptionMessage).toBeFalsy()
+            }
+        })
+
+        test('preserves outer messageContextInfo outside documentWithCaptionMessage wrapper', () => {
+            const msg = {
+                messageContextInfo: { messageSecret: Buffer.alloc(32, 7) },
+                interactiveMessage: {
+                    body: { text: 'With context' },
+                    nativeFlowMessage: {
+                        buttons: [{ name: 'cta_copy', buttonParamsJson: JSON.stringify({ display_text: 'Copy', id: 'c', copy_code: 'CTX' }) }],
+                        messageParamsJson: '{}',
+                        messageVersion: 1
+                    }
+                }
+            }
+
+            const patched = patchInteractiveMessageForDevice(msg, '923014434335@s.whatsapp.net')
+            expect(patched.messageContextInfo).toEqual(msg.messageContextInfo)
+            expect(patched.documentWithCaptionMessage.message.messageContextInfo).toBeUndefined()
+            expect(patched.documentWithCaptionMessage.message.interactiveMessage).toEqual(msg.interactiveMessage)
+        })
+
+        test('patches deviceSentMessage inner payload per own device without double wrapping', async () => {
+            const inner = await buildCopyMsg()
+            const dsm = {
+                deviceSentMessage: {
+                    destinationJid: '174281585643715@lid',
+                    message: inner
+                },
+                messageContextInfo: { messageSecret: Buffer.alloc(32, 1) }
+            }
+
+            const forPrimaryPhone = patchInteractiveMessageForDevice(dsm, '169702865256530@lid')
+            expect(forPrimaryPhone.deviceSentMessage.destinationJid).toBe('174281585643715@lid')
+            expect(forPrimaryPhone.messageContextInfo).toEqual(dsm.messageContextInfo)
+            expect(forPrimaryPhone.deviceSentMessage.message.documentWithCaptionMessage?.message?.interactiveMessage).toBeDefined()
+
+            const forLinkedWeb = patchInteractiveMessageForDevice(dsm, '169702865256530:70@lid')
+            expect(forLinkedWeb).toBe(dsm)
+            expect(forLinkedWeb.deviceSentMessage.message.interactiveMessage).toBeDefined()
+            expect(forLinkedWeb.deviceSentMessage.message.documentWithCaptionMessage).toBeFalsy()
+
+            // Calling again on already-wrapped DSM must NOT double-wrap
+            const secondPass = patchInteractiveMessageForDevice(forPrimaryPhone, '169702865256530@lid')
+            expect(secondPass).toBe(forPrimaryPhone)
+            expect(secondPass.deviceSentMessage.message.documentWithCaptionMessage.message.documentWithCaptionMessage).toBeUndefined()
+        })
+
+        test('retry patching produces identical output to initial send without mutating source message', async () => {
+            const original = await buildCopyMsg()
+            const firstPrimary = patchInteractiveMessageForDevice(original, '923014434335@s.whatsapp.net')
+            const retryPrimary = patchInteractiveMessageForDevice(original, '923014434335@s.whatsapp.net')
+            const retryLinked = patchInteractiveMessageForDevice(original, '923014434335:12@s.whatsapp.net')
+
+            expect(original.interactiveMessage).toBeDefined()
+            expect(original.documentWithCaptionMessage).toBeFalsy()
+            expect(retryPrimary).toEqual(firstPrimary)
+            expect(retryLinked).toBe(original)
+        })
+
+        test('does not double-wrap already wrapped documentWithCaptionMessage', async () => {
+            const msg = await buildCopyMsg()
+            const once = patchInteractiveMessageForDevice(msg, '923014434335@s.whatsapp.net')
+            const twice = patchInteractiveMessageForDevice(once, '923014434335@s.whatsapp.net')
+            expect(twice).toBe(once)
+            expect(twice.documentWithCaptionMessage.message.documentWithCaptionMessage).toBeUndefined()
+        })
+
+        test('does not patch non-copy interactive messages, carousels, or carousel cta_copy', async () => {
+            const urlOnly = await generateWAMessageContent({
+                text: 'URL only',
+                interactiveButtons: [{ name: 'cta_url', buttonParamsJson: JSON.stringify({ display_text: 'Open', url: 'https://example.com' }) }]
+            }, { logger: testLogger })
+            expect(patchInteractiveMessageForDevice(urlOnly, '923014434335@s.whatsapp.net')).toBe(urlOnly)
+
+            const qrOnly = await generateWAMessageContent({
+                text: 'QR only',
+                interactiveButtons: [{ name: 'quick_reply', buttonParamsJson: JSON.stringify({ display_text: 'Tap', id: 'q1' }) }]
+            }, { logger: testLogger })
+            expect(patchInteractiveMessageForDevice(qrOnly, '923014434335@s.whatsapp.net')).toBe(qrOnly)
+
+            const callOnly = await generateWAMessageContent({
+                text: 'Call only',
+                interactiveButtons: [{ name: 'cta_call', buttonParamsJson: JSON.stringify({ display_text: 'Call', phone_number: '+1234567890' }) }]
+            }, { logger: testLogger })
+            expect(patchInteractiveMessageForDevice(callOnly, '923014434335@s.whatsapp.net')).toBe(callOnly)
+
+            const carouselWithCopy = proto.Message.fromObject({
+                interactiveMessage: {
+                    carouselMessage: {
+                        cards: [
+                            {
+                                nativeFlowMessage: {
+                                    buttons: [{ name: 'cta_copy', buttonParamsJson: JSON.stringify({ display_text: 'Copy', id: 'cc', copy_code: 'CAROUSEL' }) }]
+                                }
+                            }
+                        ]
+                    }
+                }
+            })
+            expect(hasCopyButton(carouselWithCopy.interactiveMessage)).toBe(false)
+            expect(patchInteractiveMessageForDevice(carouselWithCopy, '923014434335@s.whatsapp.net')).toBe(carouselWithCopy)
+        })
+
+        test('supports copyButtonFormat: "interactive", "wrapped", and rejects deprecated "buttons"', async () => {
+            const interactiveOnly = await buildCopyMsg({ copyButtonFormat: 'interactive' })
+            expect(interactiveOnly.interactiveMessage).toBeDefined()
+            expect(patchInteractiveMessageForDevice(interactiveOnly, '923014434335@s.whatsapp.net')).toBe(interactiveOnly)
+
+            const wrappedAll = await buildCopyMsg({ copyButtonFormat: 'wrapped' })
+            expect(wrappedAll.documentWithCaptionMessage?.message?.interactiveMessage).toBeDefined()
+            expect(patchInteractiveMessageForDevice(wrappedAll, '923014434335:12@s.whatsapp.net')).toBe(wrappedAll)
+
+            await expect(buildCopyMsg({ copyButtonFormat: 'buttons' }))
+                .rejects
+                .toThrow('copyButtonFormat "buttons" was removed')
+        })
+
+        test('warns when sending a text-only cta_copy message without header media', async () => {
+            await buildCopyMsg()
+            expect(testLogger.warn).toHaveBeenCalledWith(
+                expect.stringContaining('text-only cta_copy message is hidden on consumer Android')
+            )
+        })
+
+        test('wrapped documentWithCaptionMessage round-trips cleanly through WAProto and keeps mixed v9 biz node', async () => {
+            const msg = await buildCopyMsg()
+            const wrapped = patchInteractiveMessageForDevice(msg, '923014434335@s.whatsapp.net')
+
+            const encoded = proto.Message.encode(wrapped).finish()
+            const decoded = proto.Message.decode(encoded)
+
+            expect(decoded.documentWithCaptionMessage?.message?.interactiveMessage).toBeDefined()
+            const nf = decoded.documentWithCaptionMessage.message.interactiveMessage.nativeFlowMessage
+            expect(nf.messageVersion).toBe(1)
+            expect(nf.messageParamsJson).toBe('{}')
+            expect(nf.buttons[0].name).toBe('cta_copy')
+            expect(JSON.parse(nf.buttons[0].buttonParamsJson)).toEqual({
+                display_text: 'Copy Code',
+                id: 'copy_1',
+                copy_code: 'SAVE50'
+            })
+
+            const { normalizeMessageContent } = require('../lib/Utils/messages')
+            const normalized = normalizeMessageContent(decoded)
+            expect(shouldIncludeBizBinaryNode(normalized)).toBe(true)
+            const bizNode = getBizBinaryNode(normalized)
+            expect(bizNode.attrs.native_flow_name).toBeUndefined()
+            expect(bizNode.content.find(c => c.tag === 'interactive')).toEqual({
+                tag: 'interactive',
+                attrs: { type: 'native_flow', v: '1' },
+                content: [{ tag: 'native_flow', attrs: { v: '9', name: 'mixed' } }]
+            })
         })
     })
 })
