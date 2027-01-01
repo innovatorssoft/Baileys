@@ -4943,7 +4943,8 @@ export namespace Web {
             POLL_OPTIONS_REMOVED = 290,
             POLL_ADDED_OPTION_REMOVED = 291,
             POLL_OPTION_ADDED = 292,
-            GROUP_CUSTOM_REACTIONS = 293
+            GROUP_CUSTOM_REACTIONS = 293,
+            SCHEDULED_MESSAGE_DELETED = 294
         }
     }
 }
@@ -5166,9 +5167,6 @@ export namespace E2E {
         /** GroupRootKeyShareEntry keyId */
         keyId?: (string|null);
 
-        /** GroupRootKeyShareEntry expiryTimestampMs */
-        expiryTimestampMs?: (number|Long|null);
-
         /** GroupRootKeyShareEntry createdTimestampMs */
         createdTimestampMs?: (number|Long|null);
     }
@@ -5187,9 +5185,6 @@ export namespace E2E {
 
         /** GroupRootKeyShareEntry keyId. */
         public keyId?: (string|null);
-
-        /** GroupRootKeyShareEntry expiryTimestampMs. */
-        public expiryTimestampMs?: (number|Long|null);
 
         /** GroupRootKeyShareEntry createdTimestampMs. */
         public createdTimestampMs?: (number|Long|null);
@@ -7157,6 +7152,138 @@ export namespace E2E {
         }
     }
 
+    /** Properties of a PaymentGift. */
+    interface IPaymentGift {
+
+        /** PaymentGift version */
+        version?: (number|null);
+
+        /** PaymentGift look */
+        look?: (string|null);
+
+        /** PaymentGift design */
+        design?: (number|null);
+
+        /** PaymentGift seed */
+        seed?: (number|Long|null);
+
+        /** PaymentGift occasion */
+        occasion?: (E2E.PaymentGift.Occasion|null);
+    }
+
+    /** Represents a PaymentGift. */
+    class PaymentGift implements IPaymentGift {
+
+        /**
+         * Constructs a new PaymentGift.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: E2E.IPaymentGift);
+
+        /** PaymentGift version. */
+        public version?: (number|null);
+
+        /** PaymentGift look. */
+        public look?: (string|null);
+
+        /** PaymentGift design. */
+        public design?: (number|null);
+
+        /** PaymentGift seed. */
+        public seed?: (number|Long|null);
+
+        /** PaymentGift occasion. */
+        public occasion?: (E2E.PaymentGift.Occasion|null);
+
+        /**
+         * Creates a new PaymentGift instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns PaymentGift instance
+         */
+        public static create(properties?: E2E.IPaymentGift): E2E.PaymentGift;
+
+        /**
+         * Encodes the specified PaymentGift message. Does not implicitly {@link E2E.PaymentGift.verify|verify} messages.
+         * @param message PaymentGift message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: E2E.IPaymentGift, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified PaymentGift message, length delimited. Does not implicitly {@link E2E.PaymentGift.verify|verify} messages.
+         * @param message PaymentGift message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: E2E.IPaymentGift, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a PaymentGift message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns PaymentGift
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): E2E.PaymentGift;
+
+        /**
+         * Decodes a PaymentGift message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns PaymentGift
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): E2E.PaymentGift;
+
+        /**
+         * Verifies a PaymentGift message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a PaymentGift message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns PaymentGift
+         */
+        public static fromObject(object: { [k: string]: any }): E2E.PaymentGift;
+
+        /**
+         * Creates a plain object from a PaymentGift message. Also converts values to other types if specified.
+         * @param message PaymentGift
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: E2E.PaymentGift, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this PaymentGift to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for PaymentGift
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    namespace PaymentGift {
+
+        /** Occasion enum. */
+        enum Occasion {
+            UNKNOWN = 0,
+            BIRTHDAY = 1,
+            NEW_YEAR = 2,
+            CHRISTMAS = 3
+        }
+    }
+
     /** Properties of a Money. */
     interface IMoney {
 
@@ -8523,6 +8650,9 @@ export namespace E2E {
 
         /** InteractiveAnnotation pixKey */
         pixKey?: (E2E.IStatusPixKey|null);
+
+        /** InteractiveAnnotation sticker */
+        sticker?: (E2E.Message.IStickerMessage|null);
     }
 
     /** Represents an InteractiveAnnotation. */
@@ -8561,8 +8691,11 @@ export namespace E2E {
         /** InteractiveAnnotation pixKey. */
         public pixKey?: (E2E.IStatusPixKey|null);
 
+        /** InteractiveAnnotation sticker. */
+        public sticker?: (E2E.Message.IStickerMessage|null);
+
         /** InteractiveAnnotation action. */
-        public action?: ("location"|"newsletter"|"embeddedAction"|"tapAction"|"pixKey");
+        public action?: ("location"|"newsletter"|"embeddedAction"|"tapAction"|"pixKey"|"sticker");
 
         /**
          * Creates a new InteractiveAnnotation instance using the specified properties.
@@ -9343,6 +9476,9 @@ export namespace E2E {
 
         /** MessageContextInfo acp2Setting */
         acp2Setting?: (Protocol.IACP2Setting|null);
+
+        /** MessageContextInfo chatModeFutureProof */
+        chatModeFutureProof?: (E2E.Message.IChatModeFutureProof|null);
     }
 
     /** Represents a MessageContextInfo. */
@@ -9416,6 +9552,9 @@ export namespace E2E {
 
         /** MessageContextInfo acp2Setting. */
         public acp2Setting?: (Protocol.IACP2Setting|null);
+
+        /** MessageContextInfo chatModeFutureProof. */
+        public chatModeFutureProof?: (E2E.Message.IChatModeFutureProof|null);
 
         /**
          * Creates a new MessageContextInfo instance using the specified properties.
@@ -9754,7 +9893,9 @@ export namespace E2E {
             AV1_VIDEO_DUAL_UPLOAD = 21,
             STREAMED_HD_VIDEO_DUAL_UPLOAD = 22,
             ORIGINAL_VIDEO_DUAL_UPLOAD = 23,
-            ORIGINAL_IMAGE_DUAL_UPLOAD = 24
+            ORIGINAL_IMAGE_DUAL_UPLOAD = 24,
+            STREAMED_HEVC_VIDEO_DUAL_UPLOAD = 25,
+            AVIF_IMAGE_DUAL_UPLOAD = 26
         }
     }
 
@@ -10879,6 +11020,9 @@ export namespace E2E {
 
             /** BusinessMessageForwardInfo businessOwnerJid */
             businessOwnerJid?: (string|null);
+
+            /** BusinessMessageForwardInfo originalMessageId */
+            originalMessageId?: (string|null);
         }
 
         /** Represents a BusinessMessageForwardInfo. */
@@ -10892,6 +11036,9 @@ export namespace E2E {
 
             /** BusinessMessageForwardInfo businessOwnerJid. */
             public businessOwnerJid?: (string|null);
+
+            /** BusinessMessageForwardInfo originalMessageId. */
+            public originalMessageId?: (string|null);
 
             /**
              * Creates a new BusinessMessageForwardInfo instance using the specified properties.
@@ -11593,6 +11740,9 @@ export namespace E2E {
 
             /** FeatureEligibilities canReceiveMultiReact */
             canReceiveMultiReact?: (boolean|null);
+
+            /** FeatureEligibilities canReceivePersonalizedQuickReplyEmojis */
+            canReceivePersonalizedQuickReplyEmojis?: (boolean|null);
         }
 
         /** Represents a FeatureEligibilities. */
@@ -11618,6 +11768,9 @@ export namespace E2E {
 
             /** FeatureEligibilities canReceiveMultiReact. */
             public canReceiveMultiReact?: (boolean|null);
+
+            /** FeatureEligibilities canReceivePersonalizedQuickReplyEmojis. */
+            public canReceivePersonalizedQuickReplyEmojis?: (boolean|null);
 
             /**
              * Creates a new FeatureEligibilities instance using the specified properties.
@@ -11957,7 +12110,9 @@ export namespace E2E {
             STREAMED_VIDEO_PARENT = 11,
             STREAMED_VIDEO_CHILD = 12,
             ORIGINAL_VIDEO_CHILD = 13,
-            ORIGINAL_IMAGE_CHILD = 14
+            ORIGINAL_IMAGE_CHILD = 14,
+            STREAMED_HEVC_VIDEO_CHILD = 15,
+            AVIF_IMAGE_CHILD = 16
         }
 
         /** Properties of a PartiallySelectedContent. */
@@ -12886,6 +13041,15 @@ export namespace E2E {
 
         /** Message paymentDetailsMessage */
         paymentDetailsMessage?: (E2E.Message.IPaymentDetailsMessage|null);
+
+        /** Message audioStickerPackMessage */
+        audioStickerPackMessage?: (E2E.Message.IFutureProofMessage|null);
+
+        /** Message upiQrImageMessage */
+        upiQrImageMessage?: (E2E.Message.IUpiQrImageMessage|null);
+
+        /** Message forwardedInteractiveA2UiMessage */
+        forwardedInteractiveA2UiMessage?: (E2E.Message.IFutureProofMessage|null);
     }
 
     /** Represents a Message. */
@@ -13256,6 +13420,15 @@ export namespace E2E {
 
         /** Message paymentDetailsMessage. */
         public paymentDetailsMessage?: (E2E.Message.IPaymentDetailsMessage|null);
+
+        /** Message audioStickerPackMessage. */
+        public audioStickerPackMessage?: (E2E.Message.IFutureProofMessage|null);
+
+        /** Message upiQrImageMessage. */
+        public upiQrImageMessage?: (E2E.Message.IUpiQrImageMessage|null);
+
+        /** Message forwardedInteractiveA2UiMessage. */
+        public forwardedInteractiveA2UiMessage?: (E2E.Message.IFutureProofMessage|null);
 
         /**
          * Creates a new Message instance using the specified properties.
@@ -14211,6 +14384,9 @@ export namespace E2E {
 
             /** AudioMessage accessibilityLabel */
             accessibilityLabel?: (string|null);
+
+            /** AudioMessage caption */
+            caption?: (string|null);
         }
 
         /** Represents an AudioMessage. */
@@ -14269,6 +14445,9 @@ export namespace E2E {
 
             /** AudioMessage accessibilityLabel. */
             public accessibilityLabel?: (string|null);
+
+            /** AudioMessage caption. */
+            public caption?: (string|null);
 
             /**
              * Creates a new AudioMessage instance using the specified properties.
@@ -15240,6 +15419,12 @@ export namespace E2E {
 
             /** Call callReason */
             callReason?: (string|null);
+
+            /** Call reasonForCalling */
+            reasonForCalling?: (E2E.Message.Call.IReasonForCalling|null);
+
+            /** Call serviceCallContext */
+            serviceCallContext?: (E2E.Message.Call.IServiceCallContext|null);
         }
 
         /** Represents a Call. */
@@ -15286,6 +15471,12 @@ export namespace E2E {
 
             /** Call callReason. */
             public callReason?: (string|null);
+
+            /** Call reasonForCalling. */
+            public reasonForCalling?: (E2E.Message.Call.IReasonForCalling|null);
+
+            /** Call serviceCallContext. */
+            public serviceCallContext?: (E2E.Message.Call.IServiceCallContext|null);
 
             /**
              * Creates a new Call instance using the specified properties.
@@ -15363,6 +15554,233 @@ export namespace E2E {
              * @returns The default type url
              */
             public static getTypeUrl(typeUrlPrefix?: string): string;
+        }
+
+        namespace Call {
+
+            /** Properties of a ReasonForCalling. */
+            interface IReasonForCalling {
+
+                /** ReasonForCalling callId */
+                callId?: (string|null);
+
+                /** ReasonForCalling revision */
+                revision?: (number|null);
+
+                /** ReasonForCalling reason */
+                reason?: (string|null);
+            }
+
+            /** Represents a ReasonForCalling. */
+            class ReasonForCalling implements IReasonForCalling {
+
+                /**
+                 * Constructs a new ReasonForCalling.
+                 * @param [properties] Properties to set
+                 */
+                constructor(properties?: E2E.Message.Call.IReasonForCalling);
+
+                /** ReasonForCalling callId. */
+                public callId?: (string|null);
+
+                /** ReasonForCalling revision. */
+                public revision?: (number|null);
+
+                /** ReasonForCalling reason. */
+                public reason?: (string|null);
+
+                /**
+                 * Creates a new ReasonForCalling instance using the specified properties.
+                 * @param [properties] Properties to set
+                 * @returns ReasonForCalling instance
+                 */
+                public static create(properties?: E2E.Message.Call.IReasonForCalling): E2E.Message.Call.ReasonForCalling;
+
+                /**
+                 * Encodes the specified ReasonForCalling message. Does not implicitly {@link E2E.Message.Call.ReasonForCalling.verify|verify} messages.
+                 * @param message ReasonForCalling message or plain object to encode
+                 * @param [writer] Writer to encode to
+                 * @returns Writer
+                 */
+                public static encode(message: E2E.Message.Call.IReasonForCalling, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                /**
+                 * Encodes the specified ReasonForCalling message, length delimited. Does not implicitly {@link E2E.Message.Call.ReasonForCalling.verify|verify} messages.
+                 * @param message ReasonForCalling message or plain object to encode
+                 * @param [writer] Writer to encode to
+                 * @returns Writer
+                 */
+                public static encodeDelimited(message: E2E.Message.Call.IReasonForCalling, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                /**
+                 * Decodes a ReasonForCalling message from the specified reader or buffer.
+                 * @param reader Reader or buffer to decode from
+                 * @param [length] Message length if known beforehand
+                 * @returns ReasonForCalling
+                 * @throws {Error} If the payload is not a reader or valid buffer
+                 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                 */
+                public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): E2E.Message.Call.ReasonForCalling;
+
+                /**
+                 * Decodes a ReasonForCalling message from the specified reader or buffer, length delimited.
+                 * @param reader Reader or buffer to decode from
+                 * @returns ReasonForCalling
+                 * @throws {Error} If the payload is not a reader or valid buffer
+                 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                 */
+                public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): E2E.Message.Call.ReasonForCalling;
+
+                /**
+                 * Verifies a ReasonForCalling message.
+                 * @param message Plain object to verify
+                 * @returns `null` if valid, otherwise the reason why it is not
+                 */
+                public static verify(message: { [k: string]: any }): (string|null);
+
+                /**
+                 * Creates a ReasonForCalling message from a plain object. Also converts values to their respective internal types.
+                 * @param object Plain object
+                 * @returns ReasonForCalling
+                 */
+                public static fromObject(object: { [k: string]: any }): E2E.Message.Call.ReasonForCalling;
+
+                /**
+                 * Creates a plain object from a ReasonForCalling message. Also converts values to other types if specified.
+                 * @param message ReasonForCalling
+                 * @param [options] Conversion options
+                 * @returns Plain object
+                 */
+                public static toObject(message: E2E.Message.Call.ReasonForCalling, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                /**
+                 * Converts this ReasonForCalling to JSON.
+                 * @returns JSON object
+                 */
+                public toJSON(): { [k: string]: any };
+
+                /**
+                 * Gets the default type url for ReasonForCalling
+                 * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+                 * @returns The default type url
+                 */
+                public static getTypeUrl(typeUrlPrefix?: string): string;
+            }
+
+            /** Properties of a ServiceCallContext. */
+            interface IServiceCallContext {
+
+                /** ServiceCallContext version */
+                version?: (number|null);
+
+                /** ServiceCallContext businessLid */
+                businessLid?: (string|null);
+
+                /** ServiceCallContext callerDeviceJid */
+                callerDeviceJid?: (string|null);
+
+                /** ServiceCallContext nativeCallId */
+                nativeCallId?: (string|null);
+            }
+
+            /** Represents a ServiceCallContext. */
+            class ServiceCallContext implements IServiceCallContext {
+
+                /**
+                 * Constructs a new ServiceCallContext.
+                 * @param [properties] Properties to set
+                 */
+                constructor(properties?: E2E.Message.Call.IServiceCallContext);
+
+                /** ServiceCallContext version. */
+                public version?: (number|null);
+
+                /** ServiceCallContext businessLid. */
+                public businessLid?: (string|null);
+
+                /** ServiceCallContext callerDeviceJid. */
+                public callerDeviceJid?: (string|null);
+
+                /** ServiceCallContext nativeCallId. */
+                public nativeCallId?: (string|null);
+
+                /**
+                 * Creates a new ServiceCallContext instance using the specified properties.
+                 * @param [properties] Properties to set
+                 * @returns ServiceCallContext instance
+                 */
+                public static create(properties?: E2E.Message.Call.IServiceCallContext): E2E.Message.Call.ServiceCallContext;
+
+                /**
+                 * Encodes the specified ServiceCallContext message. Does not implicitly {@link E2E.Message.Call.ServiceCallContext.verify|verify} messages.
+                 * @param message ServiceCallContext message or plain object to encode
+                 * @param [writer] Writer to encode to
+                 * @returns Writer
+                 */
+                public static encode(message: E2E.Message.Call.IServiceCallContext, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                /**
+                 * Encodes the specified ServiceCallContext message, length delimited. Does not implicitly {@link E2E.Message.Call.ServiceCallContext.verify|verify} messages.
+                 * @param message ServiceCallContext message or plain object to encode
+                 * @param [writer] Writer to encode to
+                 * @returns Writer
+                 */
+                public static encodeDelimited(message: E2E.Message.Call.IServiceCallContext, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                /**
+                 * Decodes a ServiceCallContext message from the specified reader or buffer.
+                 * @param reader Reader or buffer to decode from
+                 * @param [length] Message length if known beforehand
+                 * @returns ServiceCallContext
+                 * @throws {Error} If the payload is not a reader or valid buffer
+                 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                 */
+                public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): E2E.Message.Call.ServiceCallContext;
+
+                /**
+                 * Decodes a ServiceCallContext message from the specified reader or buffer, length delimited.
+                 * @param reader Reader or buffer to decode from
+                 * @returns ServiceCallContext
+                 * @throws {Error} If the payload is not a reader or valid buffer
+                 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                 */
+                public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): E2E.Message.Call.ServiceCallContext;
+
+                /**
+                 * Verifies a ServiceCallContext message.
+                 * @param message Plain object to verify
+                 * @returns `null` if valid, otherwise the reason why it is not
+                 */
+                public static verify(message: { [k: string]: any }): (string|null);
+
+                /**
+                 * Creates a ServiceCallContext message from a plain object. Also converts values to their respective internal types.
+                 * @param object Plain object
+                 * @returns ServiceCallContext
+                 */
+                public static fromObject(object: { [k: string]: any }): E2E.Message.Call.ServiceCallContext;
+
+                /**
+                 * Creates a plain object from a ServiceCallContext message. Also converts values to other types if specified.
+                 * @param message ServiceCallContext
+                 * @param [options] Conversion options
+                 * @returns Plain object
+                 */
+                public static toObject(message: E2E.Message.Call.ServiceCallContext, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                /**
+                 * Converts this ServiceCallContext to JSON.
+                 * @returns JSON object
+                 */
+                public toJSON(): { [k: string]: any };
+
+                /**
+                 * Gets the default type url for ServiceCallContext
+                 * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+                 * @returns The default type url
+                 */
+                public static getTypeUrl(typeUrlPrefix?: string): string;
+            }
         }
 
         /** Properties of a CallLogMessage. */
@@ -16130,6 +16548,213 @@ export namespace E2E {
              * @returns The default type url
              */
             public static getTypeUrl(typeUrlPrefix?: string): string;
+        }
+
+        /** Properties of a ChatModeFutureProof. */
+        interface IChatModeFutureProof {
+
+            /** ChatModeFutureProof chatMode */
+            chatMode?: (E2E.Message.ChatModeFutureProof.ChatMode|null);
+
+            /** ChatModeFutureProof internalPilot */
+            internalPilot?: (E2E.Message.ChatModeFutureProof.IInternalPilotTrigger|null);
+        }
+
+        /** Represents a ChatModeFutureProof. */
+        class ChatModeFutureProof implements IChatModeFutureProof {
+
+            /**
+             * Constructs a new ChatModeFutureProof.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: E2E.Message.IChatModeFutureProof);
+
+            /** ChatModeFutureProof chatMode. */
+            public chatMode?: (E2E.Message.ChatModeFutureProof.ChatMode|null);
+
+            /** ChatModeFutureProof internalPilot. */
+            public internalPilot?: (E2E.Message.ChatModeFutureProof.IInternalPilotTrigger|null);
+
+            /** ChatModeFutureProof trigger. */
+            public trigger?: "internalPilot";
+
+            /**
+             * Creates a new ChatModeFutureProof instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns ChatModeFutureProof instance
+             */
+            public static create(properties?: E2E.Message.IChatModeFutureProof): E2E.Message.ChatModeFutureProof;
+
+            /**
+             * Encodes the specified ChatModeFutureProof message. Does not implicitly {@link E2E.Message.ChatModeFutureProof.verify|verify} messages.
+             * @param message ChatModeFutureProof message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encode(message: E2E.Message.IChatModeFutureProof, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified ChatModeFutureProof message, length delimited. Does not implicitly {@link E2E.Message.ChatModeFutureProof.verify|verify} messages.
+             * @param message ChatModeFutureProof message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encodeDelimited(message: E2E.Message.IChatModeFutureProof, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a ChatModeFutureProof message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns ChatModeFutureProof
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): E2E.Message.ChatModeFutureProof;
+
+            /**
+             * Decodes a ChatModeFutureProof message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns ChatModeFutureProof
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): E2E.Message.ChatModeFutureProof;
+
+            /**
+             * Verifies a ChatModeFutureProof message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            public static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a ChatModeFutureProof message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns ChatModeFutureProof
+             */
+            public static fromObject(object: { [k: string]: any }): E2E.Message.ChatModeFutureProof;
+
+            /**
+             * Creates a plain object from a ChatModeFutureProof message. Also converts values to other types if specified.
+             * @param message ChatModeFutureProof
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            public static toObject(message: E2E.Message.ChatModeFutureProof, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this ChatModeFutureProof to JSON.
+             * @returns JSON object
+             */
+            public toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the default type url for ChatModeFutureProof
+             * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+             * @returns The default type url
+             */
+            public static getTypeUrl(typeUrlPrefix?: string): string;
+        }
+
+        namespace ChatModeFutureProof {
+
+            /** ChatMode enum. */
+            enum ChatMode {
+                NOTIFIED = 0,
+                READ_ONLY = 1,
+                BLOCKED = 2
+            }
+
+            /** Properties of an InternalPilotTrigger. */
+            interface IInternalPilotTrigger {
+            }
+
+            /** Represents an InternalPilotTrigger. */
+            class InternalPilotTrigger implements IInternalPilotTrigger {
+
+                /**
+                 * Constructs a new InternalPilotTrigger.
+                 * @param [properties] Properties to set
+                 */
+                constructor(properties?: E2E.Message.ChatModeFutureProof.IInternalPilotTrigger);
+
+                /**
+                 * Creates a new InternalPilotTrigger instance using the specified properties.
+                 * @param [properties] Properties to set
+                 * @returns InternalPilotTrigger instance
+                 */
+                public static create(properties?: E2E.Message.ChatModeFutureProof.IInternalPilotTrigger): E2E.Message.ChatModeFutureProof.InternalPilotTrigger;
+
+                /**
+                 * Encodes the specified InternalPilotTrigger message. Does not implicitly {@link E2E.Message.ChatModeFutureProof.InternalPilotTrigger.verify|verify} messages.
+                 * @param message InternalPilotTrigger message or plain object to encode
+                 * @param [writer] Writer to encode to
+                 * @returns Writer
+                 */
+                public static encode(message: E2E.Message.ChatModeFutureProof.IInternalPilotTrigger, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                /**
+                 * Encodes the specified InternalPilotTrigger message, length delimited. Does not implicitly {@link E2E.Message.ChatModeFutureProof.InternalPilotTrigger.verify|verify} messages.
+                 * @param message InternalPilotTrigger message or plain object to encode
+                 * @param [writer] Writer to encode to
+                 * @returns Writer
+                 */
+                public static encodeDelimited(message: E2E.Message.ChatModeFutureProof.IInternalPilotTrigger, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                /**
+                 * Decodes an InternalPilotTrigger message from the specified reader or buffer.
+                 * @param reader Reader or buffer to decode from
+                 * @param [length] Message length if known beforehand
+                 * @returns InternalPilotTrigger
+                 * @throws {Error} If the payload is not a reader or valid buffer
+                 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                 */
+                public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): E2E.Message.ChatModeFutureProof.InternalPilotTrigger;
+
+                /**
+                 * Decodes an InternalPilotTrigger message from the specified reader or buffer, length delimited.
+                 * @param reader Reader or buffer to decode from
+                 * @returns InternalPilotTrigger
+                 * @throws {Error} If the payload is not a reader or valid buffer
+                 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                 */
+                public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): E2E.Message.ChatModeFutureProof.InternalPilotTrigger;
+
+                /**
+                 * Verifies an InternalPilotTrigger message.
+                 * @param message Plain object to verify
+                 * @returns `null` if valid, otherwise the reason why it is not
+                 */
+                public static verify(message: { [k: string]: any }): (string|null);
+
+                /**
+                 * Creates an InternalPilotTrigger message from a plain object. Also converts values to their respective internal types.
+                 * @param object Plain object
+                 * @returns InternalPilotTrigger
+                 */
+                public static fromObject(object: { [k: string]: any }): E2E.Message.ChatModeFutureProof.InternalPilotTrigger;
+
+                /**
+                 * Creates a plain object from an InternalPilotTrigger message. Also converts values to other types if specified.
+                 * @param message InternalPilotTrigger
+                 * @param [options] Conversion options
+                 * @returns Plain object
+                 */
+                public static toObject(message: E2E.Message.ChatModeFutureProof.InternalPilotTrigger, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                /**
+                 * Converts this InternalPilotTrigger to JSON.
+                 * @returns JSON object
+                 */
+                public toJSON(): { [k: string]: any };
+
+                /**
+                 * Gets the default type url for InternalPilotTrigger
+                 * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+                 * @returns The default type url
+                 */
+                public static getTypeUrl(typeUrlPrefix?: string): string;
+            }
         }
 
         /** Properties of a ChatSolidColorWallpaper. */
@@ -16939,6 +17564,115 @@ export namespace E2E {
 
             /**
              * Gets the default type url for CommentMessage
+             * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+             * @returns The default type url
+             */
+            public static getTypeUrl(typeUrlPrefix?: string): string;
+        }
+
+        /** Properties of a CompanionRecoveryKeyDistribution. */
+        interface ICompanionRecoveryKeyDistribution {
+
+            /** CompanionRecoveryKeyDistribution primaryRecoveryPubKey */
+            primaryRecoveryPubKey?: (Uint8Array|null);
+
+            /** CompanionRecoveryKeyDistribution recoveryKeyDistributionTimestamp */
+            recoveryKeyDistributionTimestamp?: (number|Long|null);
+
+            /** CompanionRecoveryKeyDistribution primaryRecoveryKemPubKey */
+            primaryRecoveryKemPubKey?: (Uint8Array|null);
+        }
+
+        /** Represents a CompanionRecoveryKeyDistribution. */
+        class CompanionRecoveryKeyDistribution implements ICompanionRecoveryKeyDistribution {
+
+            /**
+             * Constructs a new CompanionRecoveryKeyDistribution.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: E2E.Message.ICompanionRecoveryKeyDistribution);
+
+            /** CompanionRecoveryKeyDistribution primaryRecoveryPubKey. */
+            public primaryRecoveryPubKey?: (Uint8Array|null);
+
+            /** CompanionRecoveryKeyDistribution recoveryKeyDistributionTimestamp. */
+            public recoveryKeyDistributionTimestamp?: (number|Long|null);
+
+            /** CompanionRecoveryKeyDistribution primaryRecoveryKemPubKey. */
+            public primaryRecoveryKemPubKey?: (Uint8Array|null);
+
+            /**
+             * Creates a new CompanionRecoveryKeyDistribution instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns CompanionRecoveryKeyDistribution instance
+             */
+            public static create(properties?: E2E.Message.ICompanionRecoveryKeyDistribution): E2E.Message.CompanionRecoveryKeyDistribution;
+
+            /**
+             * Encodes the specified CompanionRecoveryKeyDistribution message. Does not implicitly {@link E2E.Message.CompanionRecoveryKeyDistribution.verify|verify} messages.
+             * @param message CompanionRecoveryKeyDistribution message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encode(message: E2E.Message.ICompanionRecoveryKeyDistribution, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified CompanionRecoveryKeyDistribution message, length delimited. Does not implicitly {@link E2E.Message.CompanionRecoveryKeyDistribution.verify|verify} messages.
+             * @param message CompanionRecoveryKeyDistribution message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encodeDelimited(message: E2E.Message.ICompanionRecoveryKeyDistribution, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a CompanionRecoveryKeyDistribution message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns CompanionRecoveryKeyDistribution
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): E2E.Message.CompanionRecoveryKeyDistribution;
+
+            /**
+             * Decodes a CompanionRecoveryKeyDistribution message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns CompanionRecoveryKeyDistribution
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): E2E.Message.CompanionRecoveryKeyDistribution;
+
+            /**
+             * Verifies a CompanionRecoveryKeyDistribution message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            public static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a CompanionRecoveryKeyDistribution message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns CompanionRecoveryKeyDistribution
+             */
+            public static fromObject(object: { [k: string]: any }): E2E.Message.CompanionRecoveryKeyDistribution;
+
+            /**
+             * Creates a plain object from a CompanionRecoveryKeyDistribution message. Also converts values to other types if specified.
+             * @param message CompanionRecoveryKeyDistribution
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            public static toObject(message: E2E.Message.CompanionRecoveryKeyDistribution, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this CompanionRecoveryKeyDistribution to JSON.
+             * @returns JSON object
+             */
+            public toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the default type url for CompanionRecoveryKeyDistribution
              * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
              * @returns The default type url
              */
@@ -18090,6 +18824,9 @@ export namespace E2E {
 
             /** EventInviteMessage status */
             status?: (E2E.Message.EventInviteMessage.EventStatus|null);
+
+            /** EventInviteMessage coverImageOrigin */
+            coverImageOrigin?: (E2E.Message.EventInviteMessage.CoverImageOrigin|null);
         }
 
         /** Represents an EventInviteMessage. */
@@ -18139,6 +18876,9 @@ export namespace E2E {
 
             /** EventInviteMessage status. */
             public status?: (E2E.Message.EventInviteMessage.EventStatus|null);
+
+            /** EventInviteMessage coverImageOrigin. */
+            public coverImageOrigin?: (E2E.Message.EventInviteMessage.CoverImageOrigin|null);
 
             /**
              * Creates a new EventInviteMessage instance using the specified properties.
@@ -18219,6 +18959,14 @@ export namespace E2E {
         }
 
         namespace EventInviteMessage {
+
+            /** CoverImageOrigin enum. */
+            enum CoverImageOrigin {
+                COVER_IMAGE_ORIGIN_UNKNOWN = 0,
+                COVER_IMAGE_ORIGIN_USER_IMAGE = 1,
+                COVER_IMAGE_ORIGIN_AI_GENERATED = 2,
+                COVER_IMAGE_ORIGIN_PRESET_LIBRARY = 3
+            }
 
             /** EventStatus enum. */
             enum EventStatus {
@@ -30384,6 +31132,9 @@ export namespace E2E {
 
             /** PollCreationMessage allowAddOption */
             allowAddOption?: (boolean|null);
+
+            /** PollCreationMessage shuffleOptions */
+            shuffleOptions?: (boolean|null);
         }
 
         /** Represents a PollCreationMessage. */
@@ -30427,6 +31178,9 @@ export namespace E2E {
 
             /** PollCreationMessage allowAddOption. */
             public allowAddOption?: (boolean|null);
+
+            /** PollCreationMessage shuffleOptions. */
+            public shuffleOptions?: (boolean|null);
 
             /**
              * Creates a new PollCreationMessage instance using the specified properties.
@@ -31784,6 +32538,12 @@ export namespace E2E {
 
             /** ProtocolMessage draftMessageSync */
             draftMessageSync?: (E2E.IDraftMessageSync|null);
+
+            /** ProtocolMessage companionRecoveryKeyDistribution */
+            companionRecoveryKeyDistribution?: (E2E.Message.ICompanionRecoveryKeyDistribution|null);
+
+            /** ProtocolMessage wasaPairingConfirm */
+            wasaPairingConfirm?: (AICommon.IWasaPairingConfirm|null);
         }
 
         /** Represents a ProtocolMessage. */
@@ -31912,6 +32672,12 @@ export namespace E2E {
             /** ProtocolMessage draftMessageSync. */
             public draftMessageSync?: (E2E.IDraftMessageSync|null);
 
+            /** ProtocolMessage companionRecoveryKeyDistribution. */
+            public companionRecoveryKeyDistribution?: (E2E.Message.ICompanionRecoveryKeyDistribution|null);
+
+            /** ProtocolMessage wasaPairingConfirm. */
+            public wasaPairingConfirm?: (AICommon.IWasaPairingConfirm|null);
+
             /**
              * Creates a new ProtocolMessage instance using the specified properties.
              * @param [properties] Properties to set
@@ -32038,7 +32804,9 @@ export namespace E2E {
                 GROUP_ROOT_KEY_REQUEST = 42,
                 MEMBERSHIP_FORM_KEY_FINGERPRINT_VERIFICATION = 43,
                 GROUP_ROOT_KEY_SHARE = 44,
-                DRAFT_MESSAGE_SYNC = 45
+                DRAFT_MESSAGE_SYNC = 45,
+                COMPANION_RECOVERY_KEY_DISTRIBUTION = 46,
+                WASA_PAIRING_CONFIRM = 47
             }
         }
 
@@ -32716,6 +33484,9 @@ export namespace E2E {
 
             /** RequestWelcomeMessageMetadata botAgentMetadata */
             botAgentMetadata?: (AICommon.IBotAgentMetadata|null);
+
+            /** RequestWelcomeMessageMetadata activationVariant */
+            activationVariant?: (number|null);
         }
 
         /** Represents a RequestWelcomeMessageMetadata. */
@@ -32735,6 +33506,9 @@ export namespace E2E {
 
             /** RequestWelcomeMessageMetadata botAgentMetadata. */
             public botAgentMetadata?: (AICommon.IBotAgentMetadata|null);
+
+            /** RequestWelcomeMessageMetadata activationVariant. */
+            public activationVariant?: (number|null);
 
             /**
              * Creates a new RequestWelcomeMessageMetadata instance using the specified properties.
@@ -32825,7 +33599,8 @@ export namespace E2E {
             /** WelcomeTrigger enum. */
             enum WelcomeTrigger {
                 CHAT_OPEN = 0,
-                COMPANION_PAIRING = 1
+                COMPANION_PAIRING = 1,
+                NON_META_AI_ACTIVATION = 2
             }
         }
 
@@ -33305,6 +34080,9 @@ export namespace E2E {
 
             /** SendPaymentMessage transactionData */
             transactionData?: (string|null);
+
+            /** SendPaymentMessage gift */
+            gift?: (E2E.IPaymentGift|null);
         }
 
         /** Represents a SendPaymentMessage. */
@@ -33327,6 +34105,9 @@ export namespace E2E {
 
             /** SendPaymentMessage transactionData. */
             public transactionData?: (string|null);
+
+            /** SendPaymentMessage gift. */
+            public gift?: (E2E.IPaymentGift|null);
 
             /**
              * Creates a new SendPaymentMessage instance using the specified properties.
@@ -36221,6 +37002,109 @@ export namespace E2E {
 
             /**
              * Gets the default type url for URLMetadata
+             * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+             * @returns The default type url
+             */
+            public static getTypeUrl(typeUrlPrefix?: string): string;
+        }
+
+        /** Properties of an UpiQrImageMessage. */
+        interface IUpiQrImageMessage {
+
+            /** UpiQrImageMessage imageMessage */
+            imageMessage?: (E2E.Message.IImageMessage|null);
+
+            /** UpiQrImageMessage isPaymentRequest */
+            isPaymentRequest?: (boolean|null);
+        }
+
+        /** Represents an UpiQrImageMessage. */
+        class UpiQrImageMessage implements IUpiQrImageMessage {
+
+            /**
+             * Constructs a new UpiQrImageMessage.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: E2E.Message.IUpiQrImageMessage);
+
+            /** UpiQrImageMessage imageMessage. */
+            public imageMessage?: (E2E.Message.IImageMessage|null);
+
+            /** UpiQrImageMessage isPaymentRequest. */
+            public isPaymentRequest?: (boolean|null);
+
+            /**
+             * Creates a new UpiQrImageMessage instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns UpiQrImageMessage instance
+             */
+            public static create(properties?: E2E.Message.IUpiQrImageMessage): E2E.Message.UpiQrImageMessage;
+
+            /**
+             * Encodes the specified UpiQrImageMessage message. Does not implicitly {@link E2E.Message.UpiQrImageMessage.verify|verify} messages.
+             * @param message UpiQrImageMessage message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encode(message: E2E.Message.IUpiQrImageMessage, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified UpiQrImageMessage message, length delimited. Does not implicitly {@link E2E.Message.UpiQrImageMessage.verify|verify} messages.
+             * @param message UpiQrImageMessage message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encodeDelimited(message: E2E.Message.IUpiQrImageMessage, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes an UpiQrImageMessage message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns UpiQrImageMessage
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): E2E.Message.UpiQrImageMessage;
+
+            /**
+             * Decodes an UpiQrImageMessage message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns UpiQrImageMessage
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): E2E.Message.UpiQrImageMessage;
+
+            /**
+             * Verifies an UpiQrImageMessage message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            public static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates an UpiQrImageMessage message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns UpiQrImageMessage
+             */
+            public static fromObject(object: { [k: string]: any }): E2E.Message.UpiQrImageMessage;
+
+            /**
+             * Creates a plain object from an UpiQrImageMessage message. Also converts values to other types if specified.
+             * @param message UpiQrImageMessage
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            public static toObject(message: E2E.Message.UpiQrImageMessage, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this UpiQrImageMessage to JSON.
+             * @returns JSON object
+             */
+            public toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the default type url for UpiQrImageMessage
              * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
              * @returns The default type url
              */
@@ -39575,6 +40459,12 @@ export namespace AICommon {
 
         /** BotAgentDeepLinkMetadata clientPublicKey */
         clientPublicKey?: (Uint8Array|null);
+
+        /** BotAgentDeepLinkMetadata pqPairingCiphertext */
+        pqPairingCiphertext?: (Uint8Array|null);
+
+        /** BotAgentDeepLinkMetadata pairingSuite */
+        pairingSuite?: (AICommon.WasaPairingSuite|null);
     }
 
     /** Represents a BotAgentDeepLinkMetadata. */
@@ -39591,6 +40481,12 @@ export namespace AICommon {
 
         /** BotAgentDeepLinkMetadata clientPublicKey. */
         public clientPublicKey?: (Uint8Array|null);
+
+        /** BotAgentDeepLinkMetadata pqPairingCiphertext. */
+        public pqPairingCiphertext?: (Uint8Array|null);
+
+        /** BotAgentDeepLinkMetadata pairingSuite. */
+        public pairingSuite?: (AICommon.WasaPairingSuite|null);
 
         /**
          * Creates a new BotAgentDeepLinkMetadata instance using the specified properties.
@@ -39664,6 +40560,345 @@ export namespace AICommon {
 
         /**
          * Gets the default type url for BotAgentDeepLinkMetadata
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a WasaPairingConfirm. */
+    interface IWasaPairingConfirm {
+
+        /** WasaPairingConfirm pairingSuite */
+        pairingSuite?: (AICommon.WasaPairingSuite|null);
+
+        /** WasaPairingConfirm pairingRoutingToken */
+        pairingRoutingToken?: (string|null);
+
+        /** WasaPairingConfirm offerDigest */
+        offerDigest?: (Uint8Array|null);
+
+        /** WasaPairingConfirm confirmTag */
+        confirmTag?: (Uint8Array|null);
+    }
+
+    /** Represents a WasaPairingConfirm. */
+    class WasaPairingConfirm implements IWasaPairingConfirm {
+
+        /**
+         * Constructs a new WasaPairingConfirm.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: AICommon.IWasaPairingConfirm);
+
+        /** WasaPairingConfirm pairingSuite. */
+        public pairingSuite?: (AICommon.WasaPairingSuite|null);
+
+        /** WasaPairingConfirm pairingRoutingToken. */
+        public pairingRoutingToken?: (string|null);
+
+        /** WasaPairingConfirm offerDigest. */
+        public offerDigest?: (Uint8Array|null);
+
+        /** WasaPairingConfirm confirmTag. */
+        public confirmTag?: (Uint8Array|null);
+
+        /**
+         * Creates a new WasaPairingConfirm instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns WasaPairingConfirm instance
+         */
+        public static create(properties?: AICommon.IWasaPairingConfirm): AICommon.WasaPairingConfirm;
+
+        /**
+         * Encodes the specified WasaPairingConfirm message. Does not implicitly {@link AICommon.WasaPairingConfirm.verify|verify} messages.
+         * @param message WasaPairingConfirm message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: AICommon.IWasaPairingConfirm, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified WasaPairingConfirm message, length delimited. Does not implicitly {@link AICommon.WasaPairingConfirm.verify|verify} messages.
+         * @param message WasaPairingConfirm message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: AICommon.IWasaPairingConfirm, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a WasaPairingConfirm message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns WasaPairingConfirm
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): AICommon.WasaPairingConfirm;
+
+        /**
+         * Decodes a WasaPairingConfirm message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns WasaPairingConfirm
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): AICommon.WasaPairingConfirm;
+
+        /**
+         * Verifies a WasaPairingConfirm message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a WasaPairingConfirm message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns WasaPairingConfirm
+         */
+        public static fromObject(object: { [k: string]: any }): AICommon.WasaPairingConfirm;
+
+        /**
+         * Creates a plain object from a WasaPairingConfirm message. Also converts values to other types if specified.
+         * @param message WasaPairingConfirm
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: AICommon.WasaPairingConfirm, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this WasaPairingConfirm to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for WasaPairingConfirm
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a WasaPairingOffer. */
+    interface IWasaPairingOffer {
+
+        /** WasaPairingOffer version */
+        version?: (number|null);
+
+        /** WasaPairingOffer pairingRoutingToken */
+        pairingRoutingToken?: (string|null);
+
+        /** WasaPairingOffer suites */
+        suites?: (AICommon.IWasaPairingSuiteOffer[]|null);
+    }
+
+    /** Represents a WasaPairingOffer. */
+    class WasaPairingOffer implements IWasaPairingOffer {
+
+        /**
+         * Constructs a new WasaPairingOffer.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: AICommon.IWasaPairingOffer);
+
+        /** WasaPairingOffer version. */
+        public version?: (number|null);
+
+        /** WasaPairingOffer pairingRoutingToken. */
+        public pairingRoutingToken?: (string|null);
+
+        /** WasaPairingOffer suites. */
+        public suites: AICommon.IWasaPairingSuiteOffer[];
+
+        /**
+         * Creates a new WasaPairingOffer instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns WasaPairingOffer instance
+         */
+        public static create(properties?: AICommon.IWasaPairingOffer): AICommon.WasaPairingOffer;
+
+        /**
+         * Encodes the specified WasaPairingOffer message. Does not implicitly {@link AICommon.WasaPairingOffer.verify|verify} messages.
+         * @param message WasaPairingOffer message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: AICommon.IWasaPairingOffer, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified WasaPairingOffer message, length delimited. Does not implicitly {@link AICommon.WasaPairingOffer.verify|verify} messages.
+         * @param message WasaPairingOffer message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: AICommon.IWasaPairingOffer, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a WasaPairingOffer message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns WasaPairingOffer
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): AICommon.WasaPairingOffer;
+
+        /**
+         * Decodes a WasaPairingOffer message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns WasaPairingOffer
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): AICommon.WasaPairingOffer;
+
+        /**
+         * Verifies a WasaPairingOffer message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a WasaPairingOffer message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns WasaPairingOffer
+         */
+        public static fromObject(object: { [k: string]: any }): AICommon.WasaPairingOffer;
+
+        /**
+         * Creates a plain object from a WasaPairingOffer message. Also converts values to other types if specified.
+         * @param message WasaPairingOffer
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: AICommon.WasaPairingOffer, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this WasaPairingOffer to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for WasaPairingOffer
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a WasaPairingSuiteOffer. */
+    interface IWasaPairingSuiteOffer {
+
+        /** WasaPairingSuiteOffer suite */
+        suite?: (AICommon.WasaPairingSuite|null);
+
+        /** WasaPairingSuiteOffer classicalPublicKey */
+        classicalPublicKey?: (Uint8Array|null);
+
+        /** WasaPairingSuiteOffer pqPublicKey */
+        pqPublicKey?: (Uint8Array|null);
+
+        /** WasaPairingSuiteOffer pqKeyHash */
+        pqKeyHash?: (Uint8Array|null);
+    }
+
+    /** Represents a WasaPairingSuiteOffer. */
+    class WasaPairingSuiteOffer implements IWasaPairingSuiteOffer {
+
+        /**
+         * Constructs a new WasaPairingSuiteOffer.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: AICommon.IWasaPairingSuiteOffer);
+
+        /** WasaPairingSuiteOffer suite. */
+        public suite?: (AICommon.WasaPairingSuite|null);
+
+        /** WasaPairingSuiteOffer classicalPublicKey. */
+        public classicalPublicKey?: (Uint8Array|null);
+
+        /** WasaPairingSuiteOffer pqPublicKey. */
+        public pqPublicKey?: (Uint8Array|null);
+
+        /** WasaPairingSuiteOffer pqKeyHash. */
+        public pqKeyHash?: (Uint8Array|null);
+
+        /**
+         * Creates a new WasaPairingSuiteOffer instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns WasaPairingSuiteOffer instance
+         */
+        public static create(properties?: AICommon.IWasaPairingSuiteOffer): AICommon.WasaPairingSuiteOffer;
+
+        /**
+         * Encodes the specified WasaPairingSuiteOffer message. Does not implicitly {@link AICommon.WasaPairingSuiteOffer.verify|verify} messages.
+         * @param message WasaPairingSuiteOffer message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: AICommon.IWasaPairingSuiteOffer, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified WasaPairingSuiteOffer message, length delimited. Does not implicitly {@link AICommon.WasaPairingSuiteOffer.verify|verify} messages.
+         * @param message WasaPairingSuiteOffer message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: AICommon.IWasaPairingSuiteOffer, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a WasaPairingSuiteOffer message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns WasaPairingSuiteOffer
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): AICommon.WasaPairingSuiteOffer;
+
+        /**
+         * Decodes a WasaPairingSuiteOffer message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns WasaPairingSuiteOffer
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): AICommon.WasaPairingSuiteOffer;
+
+        /**
+         * Verifies a WasaPairingSuiteOffer message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a WasaPairingSuiteOffer message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns WasaPairingSuiteOffer
+         */
+        public static fromObject(object: { [k: string]: any }): AICommon.WasaPairingSuiteOffer;
+
+        /**
+         * Creates a plain object from a WasaPairingSuiteOffer message. Also converts values to other types if specified.
+         * @param message WasaPairingSuiteOffer
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: AICommon.WasaPairingSuiteOffer, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this WasaPairingSuiteOffer to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for WasaPairingSuiteOffer
          * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
          * @returns The default type url
          */
@@ -42483,6 +43718,15 @@ export namespace AICommon {
         /** BotMetadata interjectionMetadata */
         interjectionMetadata?: (AICommon.IBotInterjectionMetadata|null);
 
+        /** BotMetadata responsePartMetadata */
+        responsePartMetadata?: (AICommon.IBotResponsePartMetadata|null);
+
+        /** BotMetadata promptTemplateMetadata */
+        promptTemplateMetadata?: (AICommon.IBotPromptTemplateMetadata|null);
+
+        /** BotMetadata streamPhase */
+        streamPhase?: (AICommon.BotMetadata.StreamPhase|null);
+
         /** BotMetadata internalMetadata */
         internalMetadata?: (Uint8Array|null);
     }
@@ -42628,6 +43872,15 @@ export namespace AICommon {
         /** BotMetadata interjectionMetadata. */
         public interjectionMetadata?: (AICommon.IBotInterjectionMetadata|null);
 
+        /** BotMetadata responsePartMetadata. */
+        public responsePartMetadata?: (AICommon.IBotResponsePartMetadata|null);
+
+        /** BotMetadata promptTemplateMetadata. */
+        public promptTemplateMetadata?: (AICommon.IBotPromptTemplateMetadata|null);
+
+        /** BotMetadata streamPhase. */
+        public streamPhase?: (AICommon.BotMetadata.StreamPhase|null);
+
         /** BotMetadata internalMetadata. */
         public internalMetadata?: (Uint8Array|null);
 
@@ -42703,6 +43956,211 @@ export namespace AICommon {
 
         /**
          * Gets the default type url for BotMetadata
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    namespace BotMetadata {
+
+        /** StreamPhase enum. */
+        enum StreamPhase {
+            UNSPECIFIED = 0,
+            FIRST = 1,
+            INNER = 2,
+            LAST = 3
+        }
+    }
+
+    /** Properties of a BotPromptTemplateMetadata. */
+    interface IBotPromptTemplateMetadata {
+
+        /** BotPromptTemplateMetadata promptKey */
+        promptKey?: (string|null);
+    }
+
+    /** Represents a BotPromptTemplateMetadata. */
+    class BotPromptTemplateMetadata implements IBotPromptTemplateMetadata {
+
+        /**
+         * Constructs a new BotPromptTemplateMetadata.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: AICommon.IBotPromptTemplateMetadata);
+
+        /** BotPromptTemplateMetadata promptKey. */
+        public promptKey?: (string|null);
+
+        /**
+         * Creates a new BotPromptTemplateMetadata instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns BotPromptTemplateMetadata instance
+         */
+        public static create(properties?: AICommon.IBotPromptTemplateMetadata): AICommon.BotPromptTemplateMetadata;
+
+        /**
+         * Encodes the specified BotPromptTemplateMetadata message. Does not implicitly {@link AICommon.BotPromptTemplateMetadata.verify|verify} messages.
+         * @param message BotPromptTemplateMetadata message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: AICommon.IBotPromptTemplateMetadata, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified BotPromptTemplateMetadata message, length delimited. Does not implicitly {@link AICommon.BotPromptTemplateMetadata.verify|verify} messages.
+         * @param message BotPromptTemplateMetadata message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: AICommon.IBotPromptTemplateMetadata, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a BotPromptTemplateMetadata message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns BotPromptTemplateMetadata
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): AICommon.BotPromptTemplateMetadata;
+
+        /**
+         * Decodes a BotPromptTemplateMetadata message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns BotPromptTemplateMetadata
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): AICommon.BotPromptTemplateMetadata;
+
+        /**
+         * Verifies a BotPromptTemplateMetadata message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a BotPromptTemplateMetadata message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns BotPromptTemplateMetadata
+         */
+        public static fromObject(object: { [k: string]: any }): AICommon.BotPromptTemplateMetadata;
+
+        /**
+         * Creates a plain object from a BotPromptTemplateMetadata message. Also converts values to other types if specified.
+         * @param message BotPromptTemplateMetadata
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: AICommon.BotPromptTemplateMetadata, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this BotPromptTemplateMetadata to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for BotPromptTemplateMetadata
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a BotResponsePartMetadata. */
+    interface IBotResponsePartMetadata {
+
+        /** BotResponsePartMetadata morePartsExpected */
+        morePartsExpected?: (boolean|null);
+    }
+
+    /** Represents a BotResponsePartMetadata. */
+    class BotResponsePartMetadata implements IBotResponsePartMetadata {
+
+        /**
+         * Constructs a new BotResponsePartMetadata.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: AICommon.IBotResponsePartMetadata);
+
+        /** BotResponsePartMetadata morePartsExpected. */
+        public morePartsExpected?: (boolean|null);
+
+        /**
+         * Creates a new BotResponsePartMetadata instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns BotResponsePartMetadata instance
+         */
+        public static create(properties?: AICommon.IBotResponsePartMetadata): AICommon.BotResponsePartMetadata;
+
+        /**
+         * Encodes the specified BotResponsePartMetadata message. Does not implicitly {@link AICommon.BotResponsePartMetadata.verify|verify} messages.
+         * @param message BotResponsePartMetadata message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: AICommon.IBotResponsePartMetadata, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified BotResponsePartMetadata message, length delimited. Does not implicitly {@link AICommon.BotResponsePartMetadata.verify|verify} messages.
+         * @param message BotResponsePartMetadata message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: AICommon.IBotResponsePartMetadata, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a BotResponsePartMetadata message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns BotResponsePartMetadata
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): AICommon.BotResponsePartMetadata;
+
+        /**
+         * Decodes a BotResponsePartMetadata message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns BotResponsePartMetadata
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): AICommon.BotResponsePartMetadata;
+
+        /**
+         * Verifies a BotResponsePartMetadata message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a BotResponsePartMetadata message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns BotResponsePartMetadata
+         */
+        public static fromObject(object: { [k: string]: any }): AICommon.BotResponsePartMetadata;
+
+        /**
+         * Creates a plain object from a BotResponsePartMetadata message. Also converts values to other types if specified.
+         * @param message BotResponsePartMetadata
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: AICommon.BotResponsePartMetadata, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this BotResponsePartMetadata to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for BotResponsePartMetadata
          * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
          * @returns The default type url
          */
@@ -45918,7 +47376,13 @@ export namespace AICommon {
             AI_MUSE_JARVIS_PAYLOAD_GZIP_ENABLED = 93,
             AI_RICH_RESPONSE_A2UI_CARDS_ENABLED = 94,
             AI_RICH_RESPONSE_READ_ALOUD_LENGTH_APPROXIMATION_ENABLED = 95,
-            AI_RICH_RESPONSE_READ_ALOUD_ACTION_TRAY_ENABLED = 96
+            AI_RICH_RESPONSE_READ_ALOUD_ACTION_TRAY_ENABLED = 96,
+            RICH_RESPONSE_SIDE_BY_SIDE_PARALLEL_STREAMING = 97,
+            AI_MUSE_WALLET_SETUP_UR_ENABLED = 98,
+            AI_MUSE_WALLET_SETUP_ADD_CARD_ENABLED = 99,
+            AI_MUSE_CONNECTOR_RECONNECT_CARD_ENABLED = 100,
+            HATCH_SECURE_CREDENTIAL_PROVIDERS_ENABLED = 101,
+            AI_MUSE_WALLET_CHECKOUT_APPROVAL_ENABLED = 102
         }
     }
 
@@ -47695,7 +49159,8 @@ export namespace AICommon {
             WA_TEE_BOT_MSG = 2,
             P2P_PILLS = 3,
             WA_WAFFLE = 4,
-            WA_FEATURE_PKI = 5
+            WA_FEATURE_PKI = 5,
+            WA_CAPI_CARD = 6
         }
 
         /** Properties of a CertificateSKI. */
@@ -48819,6 +50284,19 @@ export namespace AICommon {
             GOOGLE = 2,
             SUPPORT = 3
         }
+    }
+
+    /** WasaPairingSuite enum. */
+    enum WasaPairingSuite {
+        WASA_PAIRING_SUITE_UNSPECIFIED = 0,
+        WASA_PAIRING_SUITE_X25519 = 1,
+        WASA_PAIRING_SUITE_P384 = 2,
+        WASA_PAIRING_SUITE_MLKEM_768 = 3,
+        WASA_PAIRING_SUITE_MLKEM_1024 = 4,
+        WASA_PAIRING_SUITE_XWING_MLKEM768_X25519 = 5,
+        WASA_PAIRING_SUITE_MLKEM1024_P384 = 6,
+        WASA_PAIRING_SUITE_MLKEM768_P384 = 7,
+        WASA_PAIRING_SUITE_MLKEM1024_X25519 = 8
     }
 
     /** SessionTransparencyType enum. */
@@ -50333,7 +51811,8 @@ export namespace StatusAttributions {
                 UNKNOWN = 0,
                 RAY_BAN_META_GLASSES = 1,
                 OAKLEY_META_GLASSES = 2,
-                HYPERNOVA_GLASSES = 3
+                HYPERNOVA_GLASSES = 3,
+                META_GLASSES = 4
             }
         }
 
@@ -50578,6 +52057,12 @@ export namespace StatusAttributions {
 
             /** StatusTemplate thumbnailUrl */
             thumbnailUrl?: (string|null);
+
+            /** StatusTemplate isAiGenerated */
+            isAiGenerated?: (boolean|null);
+
+            /** StatusTemplate categoryId */
+            categoryId?: (string|null);
         }
 
         /** Represents a StatusTemplate. */
@@ -50597,6 +52082,12 @@ export namespace StatusAttributions {
 
             /** StatusTemplate thumbnailUrl. */
             public thumbnailUrl?: (string|null);
+
+            /** StatusTemplate isAiGenerated. */
+            public isAiGenerated?: (boolean|null);
+
+            /** StatusTemplate categoryId. */
+            public categoryId?: (string|null);
 
             /**
              * Creates a new StatusTemplate instance using the specified properties.
@@ -52362,6 +53853,272 @@ export namespace CompanionReg {
         public static getTypeUrl(typeUrlPrefix?: string): string;
     }
 
+    /** Properties of a CompanionRecoverySessionSigned. */
+    interface ICompanionRecoverySessionSigned {
+
+        /** CompanionRecoverySessionSigned companionRecoverySession */
+        companionRecoverySession?: (Uint8Array|null);
+
+        /** CompanionRecoverySessionSigned sessionSignature */
+        sessionSignature?: (Uint8Array|null);
+
+        /** CompanionRecoverySessionSigned delegationSignature */
+        delegationSignature?: (Uint8Array|null);
+
+        /** CompanionRecoverySessionSigned companionRecoveryPubKey */
+        companionRecoveryPubKey?: (Uint8Array|null);
+
+        /** CompanionRecoverySessionSigned companionRecoveryTimestamp */
+        companionRecoveryTimestamp?: (number|Long|null);
+
+        /** CompanionRecoverySessionSigned companionRecoveryKeyOriginalSig */
+        companionRecoveryKeyOriginalSig?: (Uint8Array|null);
+
+        /** CompanionRecoverySessionSigned companionRecoveryKeyNewSig */
+        companionRecoveryKeyNewSig?: (Uint8Array|null);
+
+        /** CompanionRecoverySessionSigned companionIdentityPubKey */
+        companionIdentityPubKey?: (Uint8Array|null);
+
+        /** CompanionRecoverySessionSigned companionKemCiphertext */
+        companionKemCiphertext?: (Uint8Array|null);
+    }
+
+    /** Represents a CompanionRecoverySessionSigned. */
+    class CompanionRecoverySessionSigned implements ICompanionRecoverySessionSigned {
+
+        /**
+         * Constructs a new CompanionRecoverySessionSigned.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: CompanionReg.ICompanionRecoverySessionSigned);
+
+        /** CompanionRecoverySessionSigned companionRecoverySession. */
+        public companionRecoverySession?: (Uint8Array|null);
+
+        /** CompanionRecoverySessionSigned sessionSignature. */
+        public sessionSignature?: (Uint8Array|null);
+
+        /** CompanionRecoverySessionSigned delegationSignature. */
+        public delegationSignature?: (Uint8Array|null);
+
+        /** CompanionRecoverySessionSigned companionRecoveryPubKey. */
+        public companionRecoveryPubKey?: (Uint8Array|null);
+
+        /** CompanionRecoverySessionSigned companionRecoveryTimestamp. */
+        public companionRecoveryTimestamp?: (number|Long|null);
+
+        /** CompanionRecoverySessionSigned companionRecoveryKeyOriginalSig. */
+        public companionRecoveryKeyOriginalSig?: (Uint8Array|null);
+
+        /** CompanionRecoverySessionSigned companionRecoveryKeyNewSig. */
+        public companionRecoveryKeyNewSig?: (Uint8Array|null);
+
+        /** CompanionRecoverySessionSigned companionIdentityPubKey. */
+        public companionIdentityPubKey?: (Uint8Array|null);
+
+        /** CompanionRecoverySessionSigned companionKemCiphertext. */
+        public companionKemCiphertext?: (Uint8Array|null);
+
+        /**
+         * Creates a new CompanionRecoverySessionSigned instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns CompanionRecoverySessionSigned instance
+         */
+        public static create(properties?: CompanionReg.ICompanionRecoverySessionSigned): CompanionReg.CompanionRecoverySessionSigned;
+
+        /**
+         * Encodes the specified CompanionRecoverySessionSigned message. Does not implicitly {@link CompanionReg.CompanionRecoverySessionSigned.verify|verify} messages.
+         * @param message CompanionRecoverySessionSigned message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: CompanionReg.ICompanionRecoverySessionSigned, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified CompanionRecoverySessionSigned message, length delimited. Does not implicitly {@link CompanionReg.CompanionRecoverySessionSigned.verify|verify} messages.
+         * @param message CompanionRecoverySessionSigned message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: CompanionReg.ICompanionRecoverySessionSigned, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a CompanionRecoverySessionSigned message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns CompanionRecoverySessionSigned
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): CompanionReg.CompanionRecoverySessionSigned;
+
+        /**
+         * Decodes a CompanionRecoverySessionSigned message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns CompanionRecoverySessionSigned
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): CompanionReg.CompanionRecoverySessionSigned;
+
+        /**
+         * Verifies a CompanionRecoverySessionSigned message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a CompanionRecoverySessionSigned message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns CompanionRecoverySessionSigned
+         */
+        public static fromObject(object: { [k: string]: any }): CompanionReg.CompanionRecoverySessionSigned;
+
+        /**
+         * Creates a plain object from a CompanionRecoverySessionSigned message. Also converts values to other types if specified.
+         * @param message CompanionRecoverySessionSigned
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: CompanionReg.CompanionRecoverySessionSigned, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this CompanionRecoverySessionSigned to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for CompanionRecoverySessionSigned
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a CompanionRecoverySession. */
+    interface ICompanionRecoverySession {
+
+        /** CompanionRecoverySession recoverySessionPubKey */
+        recoverySessionPubKey?: (Uint8Array|null);
+
+        /** CompanionRecoverySession timestamp */
+        timestamp?: (number|Long|null);
+
+        /** CompanionRecoverySession primaryRecoveryPubKey */
+        primaryRecoveryPubKey?: (Uint8Array|null);
+
+        /** CompanionRecoverySession primaryIdentityPubKey */
+        primaryIdentityPubKey?: (Uint8Array|null);
+
+        /** CompanionRecoverySession originalCompanionIdentityPubKey */
+        originalCompanionIdentityPubKey?: (Uint8Array|null);
+    }
+
+    /** Represents a CompanionRecoverySession. */
+    class CompanionRecoverySession implements ICompanionRecoverySession {
+
+        /**
+         * Constructs a new CompanionRecoverySession.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: CompanionReg.ICompanionRecoverySession);
+
+        /** CompanionRecoverySession recoverySessionPubKey. */
+        public recoverySessionPubKey?: (Uint8Array|null);
+
+        /** CompanionRecoverySession timestamp. */
+        public timestamp?: (number|Long|null);
+
+        /** CompanionRecoverySession primaryRecoveryPubKey. */
+        public primaryRecoveryPubKey?: (Uint8Array|null);
+
+        /** CompanionRecoverySession primaryIdentityPubKey. */
+        public primaryIdentityPubKey?: (Uint8Array|null);
+
+        /** CompanionRecoverySession originalCompanionIdentityPubKey. */
+        public originalCompanionIdentityPubKey?: (Uint8Array|null);
+
+        /**
+         * Creates a new CompanionRecoverySession instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns CompanionRecoverySession instance
+         */
+        public static create(properties?: CompanionReg.ICompanionRecoverySession): CompanionReg.CompanionRecoverySession;
+
+        /**
+         * Encodes the specified CompanionRecoverySession message. Does not implicitly {@link CompanionReg.CompanionRecoverySession.verify|verify} messages.
+         * @param message CompanionRecoverySession message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: CompanionReg.ICompanionRecoverySession, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified CompanionRecoverySession message, length delimited. Does not implicitly {@link CompanionReg.CompanionRecoverySession.verify|verify} messages.
+         * @param message CompanionRecoverySession message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: CompanionReg.ICompanionRecoverySession, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a CompanionRecoverySession message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns CompanionRecoverySession
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): CompanionReg.CompanionRecoverySession;
+
+        /**
+         * Decodes a CompanionRecoverySession message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns CompanionRecoverySession
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): CompanionReg.CompanionRecoverySession;
+
+        /**
+         * Verifies a CompanionRecoverySession message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a CompanionRecoverySession message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns CompanionRecoverySession
+         */
+        public static fromObject(object: { [k: string]: any }): CompanionReg.CompanionRecoverySession;
+
+        /**
+         * Creates a plain object from a CompanionRecoverySession message. Also converts values to other types if specified.
+         * @param message CompanionRecoverySession
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: CompanionReg.CompanionRecoverySession, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this CompanionRecoverySession to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for CompanionRecoverySession
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
     /** Properties of an EncryptedPairingRequest. */
     interface IEncryptedPairingRequest {
 
@@ -52574,6 +54331,109 @@ export namespace CompanionReg {
         public static getTypeUrl(typeUrlPrefix?: string): string;
     }
 
+    /** Properties of a PrimaryPayload. */
+    interface IPrimaryPayload {
+
+        /** PrimaryPayload primaryEphemeralIdentity */
+        primaryEphemeralIdentity?: (Uint8Array|null);
+
+        /** PrimaryPayload shortcakeMessage2 */
+        shortcakeMessage2?: (Uint8Array|null);
+    }
+
+    /** Represents a PrimaryPayload. */
+    class PrimaryPayload implements IPrimaryPayload {
+
+        /**
+         * Constructs a new PrimaryPayload.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: CompanionReg.IPrimaryPayload);
+
+        /** PrimaryPayload primaryEphemeralIdentity. */
+        public primaryEphemeralIdentity?: (Uint8Array|null);
+
+        /** PrimaryPayload shortcakeMessage2. */
+        public shortcakeMessage2?: (Uint8Array|null);
+
+        /**
+         * Creates a new PrimaryPayload instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns PrimaryPayload instance
+         */
+        public static create(properties?: CompanionReg.IPrimaryPayload): CompanionReg.PrimaryPayload;
+
+        /**
+         * Encodes the specified PrimaryPayload message. Does not implicitly {@link CompanionReg.PrimaryPayload.verify|verify} messages.
+         * @param message PrimaryPayload message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: CompanionReg.IPrimaryPayload, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified PrimaryPayload message, length delimited. Does not implicitly {@link CompanionReg.PrimaryPayload.verify|verify} messages.
+         * @param message PrimaryPayload message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: CompanionReg.IPrimaryPayload, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a PrimaryPayload message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns PrimaryPayload
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): CompanionReg.PrimaryPayload;
+
+        /**
+         * Decodes a PrimaryPayload message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns PrimaryPayload
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): CompanionReg.PrimaryPayload;
+
+        /**
+         * Verifies a PrimaryPayload message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a PrimaryPayload message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns PrimaryPayload
+         */
+        public static fromObject(object: { [k: string]: any }): CompanionReg.PrimaryPayload;
+
+        /**
+         * Creates a plain object from a PrimaryPayload message. Also converts values to other types if specified.
+         * @param message PrimaryPayload
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: CompanionReg.PrimaryPayload, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this PrimaryPayload to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for PrimaryPayload
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
     /** Properties of a PrimaryEphemeralIdentity. */
     interface IPrimaryEphemeralIdentity {
 
@@ -52582,6 +54442,12 @@ export namespace CompanionReg {
 
         /** PrimaryEphemeralIdentity nonce */
         nonce?: (Uint8Array|null);
+
+        /** PrimaryEphemeralIdentity selectedSuite */
+        selectedSuite?: (CompanionReg.ShortcakeSuite|null);
+
+        /** PrimaryEphemeralIdentity handoffSkip */
+        handoffSkip?: (boolean|null);
     }
 
     /** Represents a PrimaryEphemeralIdentity. */
@@ -52598,6 +54464,12 @@ export namespace CompanionReg {
 
         /** PrimaryEphemeralIdentity nonce. */
         public nonce?: (Uint8Array|null);
+
+        /** PrimaryEphemeralIdentity selectedSuite. */
+        public selectedSuite?: (CompanionReg.ShortcakeSuite|null);
+
+        /** PrimaryEphemeralIdentity handoffSkip. */
+        public handoffSkip?: (boolean|null);
 
         /**
          * Creates a new PrimaryEphemeralIdentity instance using the specified properties.
@@ -52685,6 +54557,9 @@ export namespace CompanionReg {
 
         /** ProloguePayload commitment */
         commitment?: (CompanionReg.ICompanionCommitment|null);
+
+        /** ProloguePayload shortcakeMessage1 */
+        shortcakeMessage1?: (Uint8Array|null);
     }
 
     /** Represents a ProloguePayload. */
@@ -52701,6 +54576,9 @@ export namespace CompanionReg {
 
         /** ProloguePayload commitment. */
         public commitment?: (CompanionReg.ICompanionCommitment|null);
+
+        /** ProloguePayload shortcakeMessage1. */
+        public shortcakeMessage1?: (Uint8Array|null);
 
         /**
          * Creates a new ProloguePayload instance using the specified properties.
@@ -52888,6 +54766,9 @@ export namespace CompanionReg {
 
         /** CompanionEphemeralIdentity ref */
         ref?: (string|null);
+
+        /** CompanionEphemeralIdentity offeredSuite */
+        offeredSuite?: (CompanionReg.ShortcakeSuite|null);
     }
 
     /** Represents a CompanionEphemeralIdentity. */
@@ -52907,6 +54788,9 @@ export namespace CompanionReg {
 
         /** CompanionEphemeralIdentity ref. */
         public ref?: (string|null);
+
+        /** CompanionEphemeralIdentity offeredSuite. */
+        public offeredSuite?: (CompanionReg.ShortcakeSuite|null);
 
         /**
          * Creates a new CompanionEphemeralIdentity instance using the specified properties.
@@ -53529,6 +55413,11 @@ export namespace CompanionReg {
             WAIL_ALEXA = 29,
             AUTOMOTIVE = 30
         }
+    }
+
+    /** ShortcakeSuite enum. */
+    enum ShortcakeSuite {
+        XWING = 1
     }
 }
 

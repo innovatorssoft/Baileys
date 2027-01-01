@@ -1288,6 +1288,8 @@ $root.AICommon = (function() {
          * @interface IBotAgentDeepLinkMetadata
          * @property {string|null} [token] BotAgentDeepLinkMetadata token
          * @property {Uint8Array|null} [clientPublicKey] BotAgentDeepLinkMetadata clientPublicKey
+         * @property {Uint8Array|null} [pqPairingCiphertext] BotAgentDeepLinkMetadata pqPairingCiphertext
+         * @property {AICommon.WasaPairingSuite|null} [pairingSuite] BotAgentDeepLinkMetadata pairingSuite
          */
 
         /**
@@ -1321,6 +1323,22 @@ $root.AICommon = (function() {
          */
         BotAgentDeepLinkMetadata.prototype.clientPublicKey = null;
 
+        /**
+         * BotAgentDeepLinkMetadata pqPairingCiphertext.
+         * @member {Uint8Array|null|undefined} pqPairingCiphertext
+         * @memberof AICommon.BotAgentDeepLinkMetadata
+         * @instance
+         */
+        BotAgentDeepLinkMetadata.prototype.pqPairingCiphertext = null;
+
+        /**
+         * BotAgentDeepLinkMetadata pairingSuite.
+         * @member {AICommon.WasaPairingSuite|null|undefined} pairingSuite
+         * @memberof AICommon.BotAgentDeepLinkMetadata
+         * @instance
+         */
+        BotAgentDeepLinkMetadata.prototype.pairingSuite = null;
+
         // OneOf field names bound to virtual getters and setters
         var $oneOfFields;
 
@@ -1333,6 +1351,18 @@ $root.AICommon = (function() {
         // Virtual OneOf for proto3 optional field
         Object.defineProperty(BotAgentDeepLinkMetadata.prototype, "_clientPublicKey", {
             get: $util.oneOfGetter($oneOfFields = ["clientPublicKey"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(BotAgentDeepLinkMetadata.prototype, "_pqPairingCiphertext", {
+            get: $util.oneOfGetter($oneOfFields = ["pqPairingCiphertext"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(BotAgentDeepLinkMetadata.prototype, "_pairingSuite", {
+            get: $util.oneOfGetter($oneOfFields = ["pairingSuite"]),
             set: $util.oneOfSetter($oneOfFields)
         });
 
@@ -1364,6 +1394,10 @@ $root.AICommon = (function() {
                 writer.uint32(/* id 1, wireType 2 =*/10).string(message.token);
             if (message.clientPublicKey != null && Object.hasOwnProperty.call(message, "clientPublicKey"))
                 writer.uint32(/* id 2, wireType 2 =*/18).bytes(message.clientPublicKey);
+            if (message.pqPairingCiphertext != null && Object.hasOwnProperty.call(message, "pqPairingCiphertext"))
+                writer.uint32(/* id 5, wireType 2 =*/42).bytes(message.pqPairingCiphertext);
+            if (message.pairingSuite != null && Object.hasOwnProperty.call(message, "pairingSuite"))
+                writer.uint32(/* id 6, wireType 0 =*/48).int32(message.pairingSuite);
             return writer;
         };
 
@@ -1406,6 +1440,14 @@ $root.AICommon = (function() {
                     }
                 case 2: {
                         message.clientPublicKey = reader.bytes();
+                        break;
+                    }
+                case 5: {
+                        message.pqPairingCiphertext = reader.bytes();
+                        break;
+                    }
+                case 6: {
+                        message.pairingSuite = reader.int32();
                         break;
                     }
                 default:
@@ -1454,6 +1496,28 @@ $root.AICommon = (function() {
                 if (!(message.clientPublicKey && typeof message.clientPublicKey.length === "number" || $util.isString(message.clientPublicKey)))
                     return "clientPublicKey: buffer expected";
             }
+            if (message.pqPairingCiphertext != null && message.hasOwnProperty("pqPairingCiphertext")) {
+                properties._pqPairingCiphertext = 1;
+                if (!(message.pqPairingCiphertext && typeof message.pqPairingCiphertext.length === "number" || $util.isString(message.pqPairingCiphertext)))
+                    return "pqPairingCiphertext: buffer expected";
+            }
+            if (message.pairingSuite != null && message.hasOwnProperty("pairingSuite")) {
+                properties._pairingSuite = 1;
+                switch (message.pairingSuite) {
+                default:
+                    return "pairingSuite: enum value expected";
+                case 0:
+                case 1:
+                case 2:
+                case 3:
+                case 4:
+                case 5:
+                case 6:
+                case 7:
+                case 8:
+                    break;
+                }
+            }
             return null;
         };
 
@@ -1476,6 +1540,55 @@ $root.AICommon = (function() {
                     $util.base64.decode(object.clientPublicKey, message.clientPublicKey = $util.newBuffer($util.base64.length(object.clientPublicKey)), 0);
                 else if (object.clientPublicKey.length >= 0)
                     message.clientPublicKey = object.clientPublicKey;
+            if (object.pqPairingCiphertext != null)
+                if (typeof object.pqPairingCiphertext === "string")
+                    $util.base64.decode(object.pqPairingCiphertext, message.pqPairingCiphertext = $util.newBuffer($util.base64.length(object.pqPairingCiphertext)), 0);
+                else if (object.pqPairingCiphertext.length >= 0)
+                    message.pqPairingCiphertext = object.pqPairingCiphertext;
+            switch (object.pairingSuite) {
+            default:
+                if (typeof object.pairingSuite === "number") {
+                    message.pairingSuite = object.pairingSuite;
+                    break;
+                }
+                break;
+            case "WASA_PAIRING_SUITE_UNSPECIFIED":
+            case 0:
+                message.pairingSuite = 0;
+                break;
+            case "WASA_PAIRING_SUITE_X25519":
+            case 1:
+                message.pairingSuite = 1;
+                break;
+            case "WASA_PAIRING_SUITE_P384":
+            case 2:
+                message.pairingSuite = 2;
+                break;
+            case "WASA_PAIRING_SUITE_MLKEM_768":
+            case 3:
+                message.pairingSuite = 3;
+                break;
+            case "WASA_PAIRING_SUITE_MLKEM_1024":
+            case 4:
+                message.pairingSuite = 4;
+                break;
+            case "WASA_PAIRING_SUITE_XWING_MLKEM768_X25519":
+            case 5:
+                message.pairingSuite = 5;
+                break;
+            case "WASA_PAIRING_SUITE_MLKEM1024_P384":
+            case 6:
+                message.pairingSuite = 6;
+                break;
+            case "WASA_PAIRING_SUITE_MLKEM768_P384":
+            case 7:
+                message.pairingSuite = 7;
+                break;
+            case "WASA_PAIRING_SUITE_MLKEM1024_X25519":
+            case 8:
+                message.pairingSuite = 8;
+                break;
+            }
             return message;
         };
 
@@ -1501,6 +1614,16 @@ $root.AICommon = (function() {
                 object.clientPublicKey = options.bytes === String ? $util.base64.encode(message.clientPublicKey, 0, message.clientPublicKey.length) : options.bytes === Array ? Array.prototype.slice.call(message.clientPublicKey) : message.clientPublicKey;
                 if (options.oneofs)
                     object._clientPublicKey = "clientPublicKey";
+            }
+            if (message.pqPairingCiphertext != null && message.hasOwnProperty("pqPairingCiphertext")) {
+                object.pqPairingCiphertext = options.bytes === String ? $util.base64.encode(message.pqPairingCiphertext, 0, message.pqPairingCiphertext.length) : options.bytes === Array ? Array.prototype.slice.call(message.pqPairingCiphertext) : message.pqPairingCiphertext;
+                if (options.oneofs)
+                    object._pqPairingCiphertext = "pqPairingCiphertext";
+            }
+            if (message.pairingSuite != null && message.hasOwnProperty("pairingSuite")) {
+                object.pairingSuite = options.enums === String ? $root.AICommon.WasaPairingSuite[message.pairingSuite] === undefined ? message.pairingSuite : $root.AICommon.WasaPairingSuite[message.pairingSuite] : message.pairingSuite;
+                if (options.oneofs)
+                    object._pairingSuite = "pairingSuite";
             }
             return object;
         };
@@ -1532,6 +1655,1059 @@ $root.AICommon = (function() {
         };
 
         return BotAgentDeepLinkMetadata;
+    })();
+
+    AICommon.WasaPairingConfirm = (function() {
+
+        /**
+         * Properties of a WasaPairingConfirm.
+         * @memberof AICommon
+         * @interface IWasaPairingConfirm
+         * @property {AICommon.WasaPairingSuite|null} [pairingSuite] WasaPairingConfirm pairingSuite
+         * @property {string|null} [pairingRoutingToken] WasaPairingConfirm pairingRoutingToken
+         * @property {Uint8Array|null} [offerDigest] WasaPairingConfirm offerDigest
+         * @property {Uint8Array|null} [confirmTag] WasaPairingConfirm confirmTag
+         */
+
+        /**
+         * Constructs a new WasaPairingConfirm.
+         * @memberof AICommon
+         * @classdesc Represents a WasaPairingConfirm.
+         * @implements IWasaPairingConfirm
+         * @constructor
+         * @param {AICommon.IWasaPairingConfirm=} [properties] Properties to set
+         */
+        function WasaPairingConfirm(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * WasaPairingConfirm pairingSuite.
+         * @member {AICommon.WasaPairingSuite|null|undefined} pairingSuite
+         * @memberof AICommon.WasaPairingConfirm
+         * @instance
+         */
+        WasaPairingConfirm.prototype.pairingSuite = null;
+
+        /**
+         * WasaPairingConfirm pairingRoutingToken.
+         * @member {string|null|undefined} pairingRoutingToken
+         * @memberof AICommon.WasaPairingConfirm
+         * @instance
+         */
+        WasaPairingConfirm.prototype.pairingRoutingToken = null;
+
+        /**
+         * WasaPairingConfirm offerDigest.
+         * @member {Uint8Array|null|undefined} offerDigest
+         * @memberof AICommon.WasaPairingConfirm
+         * @instance
+         */
+        WasaPairingConfirm.prototype.offerDigest = null;
+
+        /**
+         * WasaPairingConfirm confirmTag.
+         * @member {Uint8Array|null|undefined} confirmTag
+         * @memberof AICommon.WasaPairingConfirm
+         * @instance
+         */
+        WasaPairingConfirm.prototype.confirmTag = null;
+
+        // OneOf field names bound to virtual getters and setters
+        var $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(WasaPairingConfirm.prototype, "_pairingSuite", {
+            get: $util.oneOfGetter($oneOfFields = ["pairingSuite"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(WasaPairingConfirm.prototype, "_pairingRoutingToken", {
+            get: $util.oneOfGetter($oneOfFields = ["pairingRoutingToken"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(WasaPairingConfirm.prototype, "_offerDigest", {
+            get: $util.oneOfGetter($oneOfFields = ["offerDigest"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(WasaPairingConfirm.prototype, "_confirmTag", {
+            get: $util.oneOfGetter($oneOfFields = ["confirmTag"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        /**
+         * Creates a new WasaPairingConfirm instance using the specified properties.
+         * @function create
+         * @memberof AICommon.WasaPairingConfirm
+         * @static
+         * @param {AICommon.IWasaPairingConfirm=} [properties] Properties to set
+         * @returns {AICommon.WasaPairingConfirm} WasaPairingConfirm instance
+         */
+        WasaPairingConfirm.create = function create(properties) {
+            return new WasaPairingConfirm(properties);
+        };
+
+        /**
+         * Encodes the specified WasaPairingConfirm message. Does not implicitly {@link AICommon.WasaPairingConfirm.verify|verify} messages.
+         * @function encode
+         * @memberof AICommon.WasaPairingConfirm
+         * @static
+         * @param {AICommon.IWasaPairingConfirm} message WasaPairingConfirm message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        WasaPairingConfirm.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.pairingSuite != null && Object.hasOwnProperty.call(message, "pairingSuite"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.pairingSuite);
+            if (message.pairingRoutingToken != null && Object.hasOwnProperty.call(message, "pairingRoutingToken"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.pairingRoutingToken);
+            if (message.offerDigest != null && Object.hasOwnProperty.call(message, "offerDigest"))
+                writer.uint32(/* id 3, wireType 2 =*/26).bytes(message.offerDigest);
+            if (message.confirmTag != null && Object.hasOwnProperty.call(message, "confirmTag"))
+                writer.uint32(/* id 4, wireType 2 =*/34).bytes(message.confirmTag);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified WasaPairingConfirm message, length delimited. Does not implicitly {@link AICommon.WasaPairingConfirm.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof AICommon.WasaPairingConfirm
+         * @static
+         * @param {AICommon.IWasaPairingConfirm} message WasaPairingConfirm message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        WasaPairingConfirm.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a WasaPairingConfirm message from the specified reader or buffer.
+         * @function decode
+         * @memberof AICommon.WasaPairingConfirm
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {AICommon.WasaPairingConfirm} WasaPairingConfirm
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        WasaPairingConfirm.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.AICommon.WasaPairingConfirm();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.pairingSuite = reader.int32();
+                        break;
+                    }
+                case 2: {
+                        message.pairingRoutingToken = reader.string();
+                        break;
+                    }
+                case 3: {
+                        message.offerDigest = reader.bytes();
+                        break;
+                    }
+                case 4: {
+                        message.confirmTag = reader.bytes();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a WasaPairingConfirm message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof AICommon.WasaPairingConfirm
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {AICommon.WasaPairingConfirm} WasaPairingConfirm
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        WasaPairingConfirm.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a WasaPairingConfirm message.
+         * @function verify
+         * @memberof AICommon.WasaPairingConfirm
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        WasaPairingConfirm.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            var properties = {};
+            if (message.pairingSuite != null && message.hasOwnProperty("pairingSuite")) {
+                properties._pairingSuite = 1;
+                switch (message.pairingSuite) {
+                default:
+                    return "pairingSuite: enum value expected";
+                case 0:
+                case 1:
+                case 2:
+                case 3:
+                case 4:
+                case 5:
+                case 6:
+                case 7:
+                case 8:
+                    break;
+                }
+            }
+            if (message.pairingRoutingToken != null && message.hasOwnProperty("pairingRoutingToken")) {
+                properties._pairingRoutingToken = 1;
+                if (!$util.isString(message.pairingRoutingToken))
+                    return "pairingRoutingToken: string expected";
+            }
+            if (message.offerDigest != null && message.hasOwnProperty("offerDigest")) {
+                properties._offerDigest = 1;
+                if (!(message.offerDigest && typeof message.offerDigest.length === "number" || $util.isString(message.offerDigest)))
+                    return "offerDigest: buffer expected";
+            }
+            if (message.confirmTag != null && message.hasOwnProperty("confirmTag")) {
+                properties._confirmTag = 1;
+                if (!(message.confirmTag && typeof message.confirmTag.length === "number" || $util.isString(message.confirmTag)))
+                    return "confirmTag: buffer expected";
+            }
+            return null;
+        };
+
+        /**
+         * Creates a WasaPairingConfirm message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof AICommon.WasaPairingConfirm
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {AICommon.WasaPairingConfirm} WasaPairingConfirm
+         */
+        WasaPairingConfirm.fromObject = function fromObject(object) {
+            if (object instanceof $root.AICommon.WasaPairingConfirm)
+                return object;
+            var message = new $root.AICommon.WasaPairingConfirm();
+            switch (object.pairingSuite) {
+            default:
+                if (typeof object.pairingSuite === "number") {
+                    message.pairingSuite = object.pairingSuite;
+                    break;
+                }
+                break;
+            case "WASA_PAIRING_SUITE_UNSPECIFIED":
+            case 0:
+                message.pairingSuite = 0;
+                break;
+            case "WASA_PAIRING_SUITE_X25519":
+            case 1:
+                message.pairingSuite = 1;
+                break;
+            case "WASA_PAIRING_SUITE_P384":
+            case 2:
+                message.pairingSuite = 2;
+                break;
+            case "WASA_PAIRING_SUITE_MLKEM_768":
+            case 3:
+                message.pairingSuite = 3;
+                break;
+            case "WASA_PAIRING_SUITE_MLKEM_1024":
+            case 4:
+                message.pairingSuite = 4;
+                break;
+            case "WASA_PAIRING_SUITE_XWING_MLKEM768_X25519":
+            case 5:
+                message.pairingSuite = 5;
+                break;
+            case "WASA_PAIRING_SUITE_MLKEM1024_P384":
+            case 6:
+                message.pairingSuite = 6;
+                break;
+            case "WASA_PAIRING_SUITE_MLKEM768_P384":
+            case 7:
+                message.pairingSuite = 7;
+                break;
+            case "WASA_PAIRING_SUITE_MLKEM1024_X25519":
+            case 8:
+                message.pairingSuite = 8;
+                break;
+            }
+            if (object.pairingRoutingToken != null)
+                message.pairingRoutingToken = String(object.pairingRoutingToken);
+            if (object.offerDigest != null)
+                if (typeof object.offerDigest === "string")
+                    $util.base64.decode(object.offerDigest, message.offerDigest = $util.newBuffer($util.base64.length(object.offerDigest)), 0);
+                else if (object.offerDigest.length >= 0)
+                    message.offerDigest = object.offerDigest;
+            if (object.confirmTag != null)
+                if (typeof object.confirmTag === "string")
+                    $util.base64.decode(object.confirmTag, message.confirmTag = $util.newBuffer($util.base64.length(object.confirmTag)), 0);
+                else if (object.confirmTag.length >= 0)
+                    message.confirmTag = object.confirmTag;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a WasaPairingConfirm message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof AICommon.WasaPairingConfirm
+         * @static
+         * @param {AICommon.WasaPairingConfirm} message WasaPairingConfirm
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        WasaPairingConfirm.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (message.pairingSuite != null && message.hasOwnProperty("pairingSuite")) {
+                object.pairingSuite = options.enums === String ? $root.AICommon.WasaPairingSuite[message.pairingSuite] === undefined ? message.pairingSuite : $root.AICommon.WasaPairingSuite[message.pairingSuite] : message.pairingSuite;
+                if (options.oneofs)
+                    object._pairingSuite = "pairingSuite";
+            }
+            if (message.pairingRoutingToken != null && message.hasOwnProperty("pairingRoutingToken")) {
+                object.pairingRoutingToken = message.pairingRoutingToken;
+                if (options.oneofs)
+                    object._pairingRoutingToken = "pairingRoutingToken";
+            }
+            if (message.offerDigest != null && message.hasOwnProperty("offerDigest")) {
+                object.offerDigest = options.bytes === String ? $util.base64.encode(message.offerDigest, 0, message.offerDigest.length) : options.bytes === Array ? Array.prototype.slice.call(message.offerDigest) : message.offerDigest;
+                if (options.oneofs)
+                    object._offerDigest = "offerDigest";
+            }
+            if (message.confirmTag != null && message.hasOwnProperty("confirmTag")) {
+                object.confirmTag = options.bytes === String ? $util.base64.encode(message.confirmTag, 0, message.confirmTag.length) : options.bytes === Array ? Array.prototype.slice.call(message.confirmTag) : message.confirmTag;
+                if (options.oneofs)
+                    object._confirmTag = "confirmTag";
+            }
+            return object;
+        };
+
+        /**
+         * Converts this WasaPairingConfirm to JSON.
+         * @function toJSON
+         * @memberof AICommon.WasaPairingConfirm
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        WasaPairingConfirm.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for WasaPairingConfirm
+         * @function getTypeUrl
+         * @memberof AICommon.WasaPairingConfirm
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        WasaPairingConfirm.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/AICommon.WasaPairingConfirm";
+        };
+
+        return WasaPairingConfirm;
+    })();
+
+    AICommon.WasaPairingOffer = (function() {
+
+        /**
+         * Properties of a WasaPairingOffer.
+         * @memberof AICommon
+         * @interface IWasaPairingOffer
+         * @property {number|null} [version] WasaPairingOffer version
+         * @property {string|null} [pairingRoutingToken] WasaPairingOffer pairingRoutingToken
+         * @property {Array.<AICommon.IWasaPairingSuiteOffer>|null} [suites] WasaPairingOffer suites
+         */
+
+        /**
+         * Constructs a new WasaPairingOffer.
+         * @memberof AICommon
+         * @classdesc Represents a WasaPairingOffer.
+         * @implements IWasaPairingOffer
+         * @constructor
+         * @param {AICommon.IWasaPairingOffer=} [properties] Properties to set
+         */
+        function WasaPairingOffer(properties) {
+            this.suites = [];
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * WasaPairingOffer version.
+         * @member {number|null|undefined} version
+         * @memberof AICommon.WasaPairingOffer
+         * @instance
+         */
+        WasaPairingOffer.prototype.version = null;
+
+        /**
+         * WasaPairingOffer pairingRoutingToken.
+         * @member {string|null|undefined} pairingRoutingToken
+         * @memberof AICommon.WasaPairingOffer
+         * @instance
+         */
+        WasaPairingOffer.prototype.pairingRoutingToken = null;
+
+        /**
+         * WasaPairingOffer suites.
+         * @member {Array.<AICommon.IWasaPairingSuiteOffer>} suites
+         * @memberof AICommon.WasaPairingOffer
+         * @instance
+         */
+        WasaPairingOffer.prototype.suites = $util.emptyArray;
+
+        // OneOf field names bound to virtual getters and setters
+        var $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(WasaPairingOffer.prototype, "_version", {
+            get: $util.oneOfGetter($oneOfFields = ["version"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(WasaPairingOffer.prototype, "_pairingRoutingToken", {
+            get: $util.oneOfGetter($oneOfFields = ["pairingRoutingToken"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        /**
+         * Creates a new WasaPairingOffer instance using the specified properties.
+         * @function create
+         * @memberof AICommon.WasaPairingOffer
+         * @static
+         * @param {AICommon.IWasaPairingOffer=} [properties] Properties to set
+         * @returns {AICommon.WasaPairingOffer} WasaPairingOffer instance
+         */
+        WasaPairingOffer.create = function create(properties) {
+            return new WasaPairingOffer(properties);
+        };
+
+        /**
+         * Encodes the specified WasaPairingOffer message. Does not implicitly {@link AICommon.WasaPairingOffer.verify|verify} messages.
+         * @function encode
+         * @memberof AICommon.WasaPairingOffer
+         * @static
+         * @param {AICommon.IWasaPairingOffer} message WasaPairingOffer message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        WasaPairingOffer.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.version != null && Object.hasOwnProperty.call(message, "version"))
+                writer.uint32(/* id 1, wireType 0 =*/8).uint32(message.version);
+            if (message.pairingRoutingToken != null && Object.hasOwnProperty.call(message, "pairingRoutingToken"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.pairingRoutingToken);
+            if (message.suites != null && message.suites.length)
+                for (var i = 0; i < message.suites.length; ++i)
+                    $root.AICommon.WasaPairingSuiteOffer.encode(message.suites[i], writer.uint32(/* id 3, wireType 2 =*/26).fork()).ldelim();
+            return writer;
+        };
+
+        /**
+         * Encodes the specified WasaPairingOffer message, length delimited. Does not implicitly {@link AICommon.WasaPairingOffer.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof AICommon.WasaPairingOffer
+         * @static
+         * @param {AICommon.IWasaPairingOffer} message WasaPairingOffer message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        WasaPairingOffer.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a WasaPairingOffer message from the specified reader or buffer.
+         * @function decode
+         * @memberof AICommon.WasaPairingOffer
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {AICommon.WasaPairingOffer} WasaPairingOffer
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        WasaPairingOffer.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.AICommon.WasaPairingOffer();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.version = reader.uint32();
+                        break;
+                    }
+                case 2: {
+                        message.pairingRoutingToken = reader.string();
+                        break;
+                    }
+                case 3: {
+                        if (!(message.suites && message.suites.length))
+                            message.suites = [];
+                        message.suites.push($root.AICommon.WasaPairingSuiteOffer.decode(reader, reader.uint32()));
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a WasaPairingOffer message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof AICommon.WasaPairingOffer
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {AICommon.WasaPairingOffer} WasaPairingOffer
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        WasaPairingOffer.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a WasaPairingOffer message.
+         * @function verify
+         * @memberof AICommon.WasaPairingOffer
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        WasaPairingOffer.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            var properties = {};
+            if (message.version != null && message.hasOwnProperty("version")) {
+                properties._version = 1;
+                if (!$util.isInteger(message.version))
+                    return "version: integer expected";
+            }
+            if (message.pairingRoutingToken != null && message.hasOwnProperty("pairingRoutingToken")) {
+                properties._pairingRoutingToken = 1;
+                if (!$util.isString(message.pairingRoutingToken))
+                    return "pairingRoutingToken: string expected";
+            }
+            if (message.suites != null && message.hasOwnProperty("suites")) {
+                if (!Array.isArray(message.suites))
+                    return "suites: array expected";
+                for (var i = 0; i < message.suites.length; ++i) {
+                    var error = $root.AICommon.WasaPairingSuiteOffer.verify(message.suites[i]);
+                    if (error)
+                        return "suites." + error;
+                }
+            }
+            return null;
+        };
+
+        /**
+         * Creates a WasaPairingOffer message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof AICommon.WasaPairingOffer
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {AICommon.WasaPairingOffer} WasaPairingOffer
+         */
+        WasaPairingOffer.fromObject = function fromObject(object) {
+            if (object instanceof $root.AICommon.WasaPairingOffer)
+                return object;
+            var message = new $root.AICommon.WasaPairingOffer();
+            if (object.version != null)
+                message.version = object.version >>> 0;
+            if (object.pairingRoutingToken != null)
+                message.pairingRoutingToken = String(object.pairingRoutingToken);
+            if (object.suites) {
+                if (!Array.isArray(object.suites))
+                    throw TypeError(".AICommon.WasaPairingOffer.suites: array expected");
+                message.suites = [];
+                for (var i = 0; i < object.suites.length; ++i) {
+                    if (typeof object.suites[i] !== "object")
+                        throw TypeError(".AICommon.WasaPairingOffer.suites: object expected");
+                    message.suites[i] = $root.AICommon.WasaPairingSuiteOffer.fromObject(object.suites[i]);
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a WasaPairingOffer message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof AICommon.WasaPairingOffer
+         * @static
+         * @param {AICommon.WasaPairingOffer} message WasaPairingOffer
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        WasaPairingOffer.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (options.arrays || options.defaults)
+                object.suites = [];
+            if (message.version != null && message.hasOwnProperty("version")) {
+                object.version = message.version;
+                if (options.oneofs)
+                    object._version = "version";
+            }
+            if (message.pairingRoutingToken != null && message.hasOwnProperty("pairingRoutingToken")) {
+                object.pairingRoutingToken = message.pairingRoutingToken;
+                if (options.oneofs)
+                    object._pairingRoutingToken = "pairingRoutingToken";
+            }
+            if (message.suites && message.suites.length) {
+                object.suites = [];
+                for (var j = 0; j < message.suites.length; ++j)
+                    object.suites[j] = $root.AICommon.WasaPairingSuiteOffer.toObject(message.suites[j], options);
+            }
+            return object;
+        };
+
+        /**
+         * Converts this WasaPairingOffer to JSON.
+         * @function toJSON
+         * @memberof AICommon.WasaPairingOffer
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        WasaPairingOffer.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for WasaPairingOffer
+         * @function getTypeUrl
+         * @memberof AICommon.WasaPairingOffer
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        WasaPairingOffer.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/AICommon.WasaPairingOffer";
+        };
+
+        return WasaPairingOffer;
+    })();
+
+    AICommon.WasaPairingSuiteOffer = (function() {
+
+        /**
+         * Properties of a WasaPairingSuiteOffer.
+         * @memberof AICommon
+         * @interface IWasaPairingSuiteOffer
+         * @property {AICommon.WasaPairingSuite|null} [suite] WasaPairingSuiteOffer suite
+         * @property {Uint8Array|null} [classicalPublicKey] WasaPairingSuiteOffer classicalPublicKey
+         * @property {Uint8Array|null} [pqPublicKey] WasaPairingSuiteOffer pqPublicKey
+         * @property {Uint8Array|null} [pqKeyHash] WasaPairingSuiteOffer pqKeyHash
+         */
+
+        /**
+         * Constructs a new WasaPairingSuiteOffer.
+         * @memberof AICommon
+         * @classdesc Represents a WasaPairingSuiteOffer.
+         * @implements IWasaPairingSuiteOffer
+         * @constructor
+         * @param {AICommon.IWasaPairingSuiteOffer=} [properties] Properties to set
+         */
+        function WasaPairingSuiteOffer(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * WasaPairingSuiteOffer suite.
+         * @member {AICommon.WasaPairingSuite|null|undefined} suite
+         * @memberof AICommon.WasaPairingSuiteOffer
+         * @instance
+         */
+        WasaPairingSuiteOffer.prototype.suite = null;
+
+        /**
+         * WasaPairingSuiteOffer classicalPublicKey.
+         * @member {Uint8Array|null|undefined} classicalPublicKey
+         * @memberof AICommon.WasaPairingSuiteOffer
+         * @instance
+         */
+        WasaPairingSuiteOffer.prototype.classicalPublicKey = null;
+
+        /**
+         * WasaPairingSuiteOffer pqPublicKey.
+         * @member {Uint8Array|null|undefined} pqPublicKey
+         * @memberof AICommon.WasaPairingSuiteOffer
+         * @instance
+         */
+        WasaPairingSuiteOffer.prototype.pqPublicKey = null;
+
+        /**
+         * WasaPairingSuiteOffer pqKeyHash.
+         * @member {Uint8Array|null|undefined} pqKeyHash
+         * @memberof AICommon.WasaPairingSuiteOffer
+         * @instance
+         */
+        WasaPairingSuiteOffer.prototype.pqKeyHash = null;
+
+        // OneOf field names bound to virtual getters and setters
+        var $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(WasaPairingSuiteOffer.prototype, "_suite", {
+            get: $util.oneOfGetter($oneOfFields = ["suite"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(WasaPairingSuiteOffer.prototype, "_classicalPublicKey", {
+            get: $util.oneOfGetter($oneOfFields = ["classicalPublicKey"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(WasaPairingSuiteOffer.prototype, "_pqPublicKey", {
+            get: $util.oneOfGetter($oneOfFields = ["pqPublicKey"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(WasaPairingSuiteOffer.prototype, "_pqKeyHash", {
+            get: $util.oneOfGetter($oneOfFields = ["pqKeyHash"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        /**
+         * Creates a new WasaPairingSuiteOffer instance using the specified properties.
+         * @function create
+         * @memberof AICommon.WasaPairingSuiteOffer
+         * @static
+         * @param {AICommon.IWasaPairingSuiteOffer=} [properties] Properties to set
+         * @returns {AICommon.WasaPairingSuiteOffer} WasaPairingSuiteOffer instance
+         */
+        WasaPairingSuiteOffer.create = function create(properties) {
+            return new WasaPairingSuiteOffer(properties);
+        };
+
+        /**
+         * Encodes the specified WasaPairingSuiteOffer message. Does not implicitly {@link AICommon.WasaPairingSuiteOffer.verify|verify} messages.
+         * @function encode
+         * @memberof AICommon.WasaPairingSuiteOffer
+         * @static
+         * @param {AICommon.IWasaPairingSuiteOffer} message WasaPairingSuiteOffer message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        WasaPairingSuiteOffer.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.suite != null && Object.hasOwnProperty.call(message, "suite"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.suite);
+            if (message.classicalPublicKey != null && Object.hasOwnProperty.call(message, "classicalPublicKey"))
+                writer.uint32(/* id 2, wireType 2 =*/18).bytes(message.classicalPublicKey);
+            if (message.pqPublicKey != null && Object.hasOwnProperty.call(message, "pqPublicKey"))
+                writer.uint32(/* id 3, wireType 2 =*/26).bytes(message.pqPublicKey);
+            if (message.pqKeyHash != null && Object.hasOwnProperty.call(message, "pqKeyHash"))
+                writer.uint32(/* id 4, wireType 2 =*/34).bytes(message.pqKeyHash);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified WasaPairingSuiteOffer message, length delimited. Does not implicitly {@link AICommon.WasaPairingSuiteOffer.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof AICommon.WasaPairingSuiteOffer
+         * @static
+         * @param {AICommon.IWasaPairingSuiteOffer} message WasaPairingSuiteOffer message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        WasaPairingSuiteOffer.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a WasaPairingSuiteOffer message from the specified reader or buffer.
+         * @function decode
+         * @memberof AICommon.WasaPairingSuiteOffer
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {AICommon.WasaPairingSuiteOffer} WasaPairingSuiteOffer
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        WasaPairingSuiteOffer.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.AICommon.WasaPairingSuiteOffer();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.suite = reader.int32();
+                        break;
+                    }
+                case 2: {
+                        message.classicalPublicKey = reader.bytes();
+                        break;
+                    }
+                case 3: {
+                        message.pqPublicKey = reader.bytes();
+                        break;
+                    }
+                case 4: {
+                        message.pqKeyHash = reader.bytes();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a WasaPairingSuiteOffer message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof AICommon.WasaPairingSuiteOffer
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {AICommon.WasaPairingSuiteOffer} WasaPairingSuiteOffer
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        WasaPairingSuiteOffer.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a WasaPairingSuiteOffer message.
+         * @function verify
+         * @memberof AICommon.WasaPairingSuiteOffer
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        WasaPairingSuiteOffer.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            var properties = {};
+            if (message.suite != null && message.hasOwnProperty("suite")) {
+                properties._suite = 1;
+                switch (message.suite) {
+                default:
+                    return "suite: enum value expected";
+                case 0:
+                case 1:
+                case 2:
+                case 3:
+                case 4:
+                case 5:
+                case 6:
+                case 7:
+                case 8:
+                    break;
+                }
+            }
+            if (message.classicalPublicKey != null && message.hasOwnProperty("classicalPublicKey")) {
+                properties._classicalPublicKey = 1;
+                if (!(message.classicalPublicKey && typeof message.classicalPublicKey.length === "number" || $util.isString(message.classicalPublicKey)))
+                    return "classicalPublicKey: buffer expected";
+            }
+            if (message.pqPublicKey != null && message.hasOwnProperty("pqPublicKey")) {
+                properties._pqPublicKey = 1;
+                if (!(message.pqPublicKey && typeof message.pqPublicKey.length === "number" || $util.isString(message.pqPublicKey)))
+                    return "pqPublicKey: buffer expected";
+            }
+            if (message.pqKeyHash != null && message.hasOwnProperty("pqKeyHash")) {
+                properties._pqKeyHash = 1;
+                if (!(message.pqKeyHash && typeof message.pqKeyHash.length === "number" || $util.isString(message.pqKeyHash)))
+                    return "pqKeyHash: buffer expected";
+            }
+            return null;
+        };
+
+        /**
+         * Creates a WasaPairingSuiteOffer message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof AICommon.WasaPairingSuiteOffer
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {AICommon.WasaPairingSuiteOffer} WasaPairingSuiteOffer
+         */
+        WasaPairingSuiteOffer.fromObject = function fromObject(object) {
+            if (object instanceof $root.AICommon.WasaPairingSuiteOffer)
+                return object;
+            var message = new $root.AICommon.WasaPairingSuiteOffer();
+            switch (object.suite) {
+            default:
+                if (typeof object.suite === "number") {
+                    message.suite = object.suite;
+                    break;
+                }
+                break;
+            case "WASA_PAIRING_SUITE_UNSPECIFIED":
+            case 0:
+                message.suite = 0;
+                break;
+            case "WASA_PAIRING_SUITE_X25519":
+            case 1:
+                message.suite = 1;
+                break;
+            case "WASA_PAIRING_SUITE_P384":
+            case 2:
+                message.suite = 2;
+                break;
+            case "WASA_PAIRING_SUITE_MLKEM_768":
+            case 3:
+                message.suite = 3;
+                break;
+            case "WASA_PAIRING_SUITE_MLKEM_1024":
+            case 4:
+                message.suite = 4;
+                break;
+            case "WASA_PAIRING_SUITE_XWING_MLKEM768_X25519":
+            case 5:
+                message.suite = 5;
+                break;
+            case "WASA_PAIRING_SUITE_MLKEM1024_P384":
+            case 6:
+                message.suite = 6;
+                break;
+            case "WASA_PAIRING_SUITE_MLKEM768_P384":
+            case 7:
+                message.suite = 7;
+                break;
+            case "WASA_PAIRING_SUITE_MLKEM1024_X25519":
+            case 8:
+                message.suite = 8;
+                break;
+            }
+            if (object.classicalPublicKey != null)
+                if (typeof object.classicalPublicKey === "string")
+                    $util.base64.decode(object.classicalPublicKey, message.classicalPublicKey = $util.newBuffer($util.base64.length(object.classicalPublicKey)), 0);
+                else if (object.classicalPublicKey.length >= 0)
+                    message.classicalPublicKey = object.classicalPublicKey;
+            if (object.pqPublicKey != null)
+                if (typeof object.pqPublicKey === "string")
+                    $util.base64.decode(object.pqPublicKey, message.pqPublicKey = $util.newBuffer($util.base64.length(object.pqPublicKey)), 0);
+                else if (object.pqPublicKey.length >= 0)
+                    message.pqPublicKey = object.pqPublicKey;
+            if (object.pqKeyHash != null)
+                if (typeof object.pqKeyHash === "string")
+                    $util.base64.decode(object.pqKeyHash, message.pqKeyHash = $util.newBuffer($util.base64.length(object.pqKeyHash)), 0);
+                else if (object.pqKeyHash.length >= 0)
+                    message.pqKeyHash = object.pqKeyHash;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a WasaPairingSuiteOffer message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof AICommon.WasaPairingSuiteOffer
+         * @static
+         * @param {AICommon.WasaPairingSuiteOffer} message WasaPairingSuiteOffer
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        WasaPairingSuiteOffer.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (message.suite != null && message.hasOwnProperty("suite")) {
+                object.suite = options.enums === String ? $root.AICommon.WasaPairingSuite[message.suite] === undefined ? message.suite : $root.AICommon.WasaPairingSuite[message.suite] : message.suite;
+                if (options.oneofs)
+                    object._suite = "suite";
+            }
+            if (message.classicalPublicKey != null && message.hasOwnProperty("classicalPublicKey")) {
+                object.classicalPublicKey = options.bytes === String ? $util.base64.encode(message.classicalPublicKey, 0, message.classicalPublicKey.length) : options.bytes === Array ? Array.prototype.slice.call(message.classicalPublicKey) : message.classicalPublicKey;
+                if (options.oneofs)
+                    object._classicalPublicKey = "classicalPublicKey";
+            }
+            if (message.pqPublicKey != null && message.hasOwnProperty("pqPublicKey")) {
+                object.pqPublicKey = options.bytes === String ? $util.base64.encode(message.pqPublicKey, 0, message.pqPublicKey.length) : options.bytes === Array ? Array.prototype.slice.call(message.pqPublicKey) : message.pqPublicKey;
+                if (options.oneofs)
+                    object._pqPublicKey = "pqPublicKey";
+            }
+            if (message.pqKeyHash != null && message.hasOwnProperty("pqKeyHash")) {
+                object.pqKeyHash = options.bytes === String ? $util.base64.encode(message.pqKeyHash, 0, message.pqKeyHash.length) : options.bytes === Array ? Array.prototype.slice.call(message.pqKeyHash) : message.pqKeyHash;
+                if (options.oneofs)
+                    object._pqKeyHash = "pqKeyHash";
+            }
+            return object;
+        };
+
+        /**
+         * Converts this WasaPairingSuiteOffer to JSON.
+         * @function toJSON
+         * @memberof AICommon.WasaPairingSuiteOffer
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        WasaPairingSuiteOffer.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for WasaPairingSuiteOffer
+         * @function getTypeUrl
+         * @memberof AICommon.WasaPairingSuiteOffer
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        WasaPairingSuiteOffer.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/AICommon.WasaPairingSuiteOffer";
+        };
+
+        return WasaPairingSuiteOffer;
     })();
 
     AICommon.BotAgentMetadata = (function() {
@@ -9060,6 +10236,9 @@ $root.AICommon = (function() {
          * @property {AICommon.IBotHistoryShareMetadata|null} [botHistoryShareMetadata] BotMetadata botHistoryShareMetadata
          * @property {boolean|null} [responseStoppedByUser] BotMetadata responseStoppedByUser
          * @property {AICommon.IBotInterjectionMetadata|null} [interjectionMetadata] BotMetadata interjectionMetadata
+         * @property {AICommon.IBotResponsePartMetadata|null} [responsePartMetadata] BotMetadata responsePartMetadata
+         * @property {AICommon.IBotPromptTemplateMetadata|null} [promptTemplateMetadata] BotMetadata promptTemplateMetadata
+         * @property {AICommon.BotMetadata.StreamPhase|null} [streamPhase] BotMetadata streamPhase
          * @property {Uint8Array|null} [internalMetadata] BotMetadata internalMetadata
          */
 
@@ -9431,6 +10610,30 @@ $root.AICommon = (function() {
         BotMetadata.prototype.interjectionMetadata = null;
 
         /**
+         * BotMetadata responsePartMetadata.
+         * @member {AICommon.IBotResponsePartMetadata|null|undefined} responsePartMetadata
+         * @memberof AICommon.BotMetadata
+         * @instance
+         */
+        BotMetadata.prototype.responsePartMetadata = null;
+
+        /**
+         * BotMetadata promptTemplateMetadata.
+         * @member {AICommon.IBotPromptTemplateMetadata|null|undefined} promptTemplateMetadata
+         * @memberof AICommon.BotMetadata
+         * @instance
+         */
+        BotMetadata.prototype.promptTemplateMetadata = null;
+
+        /**
+         * BotMetadata streamPhase.
+         * @member {AICommon.BotMetadata.StreamPhase|null|undefined} streamPhase
+         * @memberof AICommon.BotMetadata
+         * @instance
+         */
+        BotMetadata.prototype.streamPhase = null;
+
+        /**
          * BotMetadata internalMetadata.
          * @member {Uint8Array|null|undefined} internalMetadata
          * @memberof AICommon.BotMetadata
@@ -9706,6 +10909,24 @@ $root.AICommon = (function() {
         });
 
         // Virtual OneOf for proto3 optional field
+        Object.defineProperty(BotMetadata.prototype, "_responsePartMetadata", {
+            get: $util.oneOfGetter($oneOfFields = ["responsePartMetadata"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(BotMetadata.prototype, "_promptTemplateMetadata", {
+            get: $util.oneOfGetter($oneOfFields = ["promptTemplateMetadata"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(BotMetadata.prototype, "_streamPhase", {
+            get: $util.oneOfGetter($oneOfFields = ["streamPhase"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
         Object.defineProperty(BotMetadata.prototype, "_internalMetadata", {
             get: $util.oneOfGetter($oneOfFields = ["internalMetadata"]),
             set: $util.oneOfSetter($oneOfFields)
@@ -9823,6 +11044,12 @@ $root.AICommon = (function() {
                 writer.uint32(/* id 44, wireType 0 =*/352).bool(message.responseStoppedByUser);
             if (message.interjectionMetadata != null && Object.hasOwnProperty.call(message, "interjectionMetadata"))
                 $root.AICommon.BotInterjectionMetadata.encode(message.interjectionMetadata, writer.uint32(/* id 45, wireType 2 =*/362).fork()).ldelim();
+            if (message.responsePartMetadata != null && Object.hasOwnProperty.call(message, "responsePartMetadata"))
+                $root.AICommon.BotResponsePartMetadata.encode(message.responsePartMetadata, writer.uint32(/* id 46, wireType 2 =*/370).fork()).ldelim();
+            if (message.promptTemplateMetadata != null && Object.hasOwnProperty.call(message, "promptTemplateMetadata"))
+                $root.AICommon.BotPromptTemplateMetadata.encode(message.promptTemplateMetadata, writer.uint32(/* id 47, wireType 2 =*/378).fork()).ldelim();
+            if (message.streamPhase != null && Object.hasOwnProperty.call(message, "streamPhase"))
+                writer.uint32(/* id 48, wireType 0 =*/384).int32(message.streamPhase);
             if (message.internalMetadata != null && Object.hasOwnProperty.call(message, "internalMetadata"))
                 writer.uint32(/* id 999, wireType 2 =*/7994).bytes(message.internalMetadata);
             return writer;
@@ -10035,6 +11262,18 @@ $root.AICommon = (function() {
                     }
                 case 45: {
                         message.interjectionMetadata = $root.AICommon.BotInterjectionMetadata.decode(reader, reader.uint32());
+                        break;
+                    }
+                case 46: {
+                        message.responsePartMetadata = $root.AICommon.BotResponsePartMetadata.decode(reader, reader.uint32());
+                        break;
+                    }
+                case 47: {
+                        message.promptTemplateMetadata = $root.AICommon.BotPromptTemplateMetadata.decode(reader, reader.uint32());
+                        break;
+                    }
+                case 48: {
+                        message.streamPhase = reader.int32();
                         break;
                     }
                 case 999: {
@@ -10405,6 +11644,34 @@ $root.AICommon = (function() {
                         return "interjectionMetadata." + error;
                 }
             }
+            if (message.responsePartMetadata != null && message.hasOwnProperty("responsePartMetadata")) {
+                properties._responsePartMetadata = 1;
+                {
+                    var error = $root.AICommon.BotResponsePartMetadata.verify(message.responsePartMetadata);
+                    if (error)
+                        return "responsePartMetadata." + error;
+                }
+            }
+            if (message.promptTemplateMetadata != null && message.hasOwnProperty("promptTemplateMetadata")) {
+                properties._promptTemplateMetadata = 1;
+                {
+                    var error = $root.AICommon.BotPromptTemplateMetadata.verify(message.promptTemplateMetadata);
+                    if (error)
+                        return "promptTemplateMetadata." + error;
+                }
+            }
+            if (message.streamPhase != null && message.hasOwnProperty("streamPhase")) {
+                properties._streamPhase = 1;
+                switch (message.streamPhase) {
+                default:
+                    return "streamPhase: enum value expected";
+                case 0:
+                case 1:
+                case 2:
+                case 3:
+                    break;
+                }
+            }
             if (message.internalMetadata != null && message.hasOwnProperty("internalMetadata")) {
                 properties._internalMetadata = 1;
                 if (!(message.internalMetadata && typeof message.internalMetadata.length === "number" || $util.isString(message.internalMetadata)))
@@ -10623,6 +11890,40 @@ $root.AICommon = (function() {
                 if (typeof object.interjectionMetadata !== "object")
                     throw TypeError(".AICommon.BotMetadata.interjectionMetadata: object expected");
                 message.interjectionMetadata = $root.AICommon.BotInterjectionMetadata.fromObject(object.interjectionMetadata);
+            }
+            if (object.responsePartMetadata != null) {
+                if (typeof object.responsePartMetadata !== "object")
+                    throw TypeError(".AICommon.BotMetadata.responsePartMetadata: object expected");
+                message.responsePartMetadata = $root.AICommon.BotResponsePartMetadata.fromObject(object.responsePartMetadata);
+            }
+            if (object.promptTemplateMetadata != null) {
+                if (typeof object.promptTemplateMetadata !== "object")
+                    throw TypeError(".AICommon.BotMetadata.promptTemplateMetadata: object expected");
+                message.promptTemplateMetadata = $root.AICommon.BotPromptTemplateMetadata.fromObject(object.promptTemplateMetadata);
+            }
+            switch (object.streamPhase) {
+            default:
+                if (typeof object.streamPhase === "number") {
+                    message.streamPhase = object.streamPhase;
+                    break;
+                }
+                break;
+            case "UNSPECIFIED":
+            case 0:
+                message.streamPhase = 0;
+                break;
+            case "FIRST":
+            case 1:
+                message.streamPhase = 1;
+                break;
+            case "INNER":
+            case 2:
+                message.streamPhase = 2;
+                break;
+            case "LAST":
+            case 3:
+                message.streamPhase = 3;
+                break;
             }
             if (object.internalMetadata != null)
                 if (typeof object.internalMetadata === "string")
@@ -10865,6 +12166,21 @@ $root.AICommon = (function() {
                 if (options.oneofs)
                     object._interjectionMetadata = "interjectionMetadata";
             }
+            if (message.responsePartMetadata != null && message.hasOwnProperty("responsePartMetadata")) {
+                object.responsePartMetadata = $root.AICommon.BotResponsePartMetadata.toObject(message.responsePartMetadata, options);
+                if (options.oneofs)
+                    object._responsePartMetadata = "responsePartMetadata";
+            }
+            if (message.promptTemplateMetadata != null && message.hasOwnProperty("promptTemplateMetadata")) {
+                object.promptTemplateMetadata = $root.AICommon.BotPromptTemplateMetadata.toObject(message.promptTemplateMetadata, options);
+                if (options.oneofs)
+                    object._promptTemplateMetadata = "promptTemplateMetadata";
+            }
+            if (message.streamPhase != null && message.hasOwnProperty("streamPhase")) {
+                object.streamPhase = options.enums === String ? $root.AICommon.BotMetadata.StreamPhase[message.streamPhase] === undefined ? message.streamPhase : $root.AICommon.BotMetadata.StreamPhase[message.streamPhase] : message.streamPhase;
+                if (options.oneofs)
+                    object._streamPhase = "streamPhase";
+            }
             if (message.internalMetadata != null && message.hasOwnProperty("internalMetadata")) {
                 object.internalMetadata = options.bytes === String ? $util.base64.encode(message.internalMetadata, 0, message.internalMetadata.length) : options.bytes === Array ? Array.prototype.slice.call(message.internalMetadata) : message.internalMetadata;
                 if (options.oneofs)
@@ -10899,7 +12215,461 @@ $root.AICommon = (function() {
             return typeUrlPrefix + "/AICommon.BotMetadata";
         };
 
+        /**
+         * StreamPhase enum.
+         * @name AICommon.BotMetadata.StreamPhase
+         * @enum {number}
+         * @property {number} UNSPECIFIED=0 UNSPECIFIED value
+         * @property {number} FIRST=1 FIRST value
+         * @property {number} INNER=2 INNER value
+         * @property {number} LAST=3 LAST value
+         */
+        BotMetadata.StreamPhase = (function() {
+            var valuesById = {}, values = Object.create(valuesById);
+            values[valuesById[0] = "UNSPECIFIED"] = 0;
+            values[valuesById[1] = "FIRST"] = 1;
+            values[valuesById[2] = "INNER"] = 2;
+            values[valuesById[3] = "LAST"] = 3;
+            return values;
+        })();
+
         return BotMetadata;
+    })();
+
+    AICommon.BotPromptTemplateMetadata = (function() {
+
+        /**
+         * Properties of a BotPromptTemplateMetadata.
+         * @memberof AICommon
+         * @interface IBotPromptTemplateMetadata
+         * @property {string|null} [promptKey] BotPromptTemplateMetadata promptKey
+         */
+
+        /**
+         * Constructs a new BotPromptTemplateMetadata.
+         * @memberof AICommon
+         * @classdesc Represents a BotPromptTemplateMetadata.
+         * @implements IBotPromptTemplateMetadata
+         * @constructor
+         * @param {AICommon.IBotPromptTemplateMetadata=} [properties] Properties to set
+         */
+        function BotPromptTemplateMetadata(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * BotPromptTemplateMetadata promptKey.
+         * @member {string|null|undefined} promptKey
+         * @memberof AICommon.BotPromptTemplateMetadata
+         * @instance
+         */
+        BotPromptTemplateMetadata.prototype.promptKey = null;
+
+        // OneOf field names bound to virtual getters and setters
+        var $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(BotPromptTemplateMetadata.prototype, "_promptKey", {
+            get: $util.oneOfGetter($oneOfFields = ["promptKey"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        /**
+         * Creates a new BotPromptTemplateMetadata instance using the specified properties.
+         * @function create
+         * @memberof AICommon.BotPromptTemplateMetadata
+         * @static
+         * @param {AICommon.IBotPromptTemplateMetadata=} [properties] Properties to set
+         * @returns {AICommon.BotPromptTemplateMetadata} BotPromptTemplateMetadata instance
+         */
+        BotPromptTemplateMetadata.create = function create(properties) {
+            return new BotPromptTemplateMetadata(properties);
+        };
+
+        /**
+         * Encodes the specified BotPromptTemplateMetadata message. Does not implicitly {@link AICommon.BotPromptTemplateMetadata.verify|verify} messages.
+         * @function encode
+         * @memberof AICommon.BotPromptTemplateMetadata
+         * @static
+         * @param {AICommon.IBotPromptTemplateMetadata} message BotPromptTemplateMetadata message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        BotPromptTemplateMetadata.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.promptKey != null && Object.hasOwnProperty.call(message, "promptKey"))
+                writer.uint32(/* id 1, wireType 2 =*/10).string(message.promptKey);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified BotPromptTemplateMetadata message, length delimited. Does not implicitly {@link AICommon.BotPromptTemplateMetadata.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof AICommon.BotPromptTemplateMetadata
+         * @static
+         * @param {AICommon.IBotPromptTemplateMetadata} message BotPromptTemplateMetadata message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        BotPromptTemplateMetadata.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a BotPromptTemplateMetadata message from the specified reader or buffer.
+         * @function decode
+         * @memberof AICommon.BotPromptTemplateMetadata
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {AICommon.BotPromptTemplateMetadata} BotPromptTemplateMetadata
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        BotPromptTemplateMetadata.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.AICommon.BotPromptTemplateMetadata();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.promptKey = reader.string();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a BotPromptTemplateMetadata message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof AICommon.BotPromptTemplateMetadata
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {AICommon.BotPromptTemplateMetadata} BotPromptTemplateMetadata
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        BotPromptTemplateMetadata.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a BotPromptTemplateMetadata message.
+         * @function verify
+         * @memberof AICommon.BotPromptTemplateMetadata
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        BotPromptTemplateMetadata.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            var properties = {};
+            if (message.promptKey != null && message.hasOwnProperty("promptKey")) {
+                properties._promptKey = 1;
+                if (!$util.isString(message.promptKey))
+                    return "promptKey: string expected";
+            }
+            return null;
+        };
+
+        /**
+         * Creates a BotPromptTemplateMetadata message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof AICommon.BotPromptTemplateMetadata
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {AICommon.BotPromptTemplateMetadata} BotPromptTemplateMetadata
+         */
+        BotPromptTemplateMetadata.fromObject = function fromObject(object) {
+            if (object instanceof $root.AICommon.BotPromptTemplateMetadata)
+                return object;
+            var message = new $root.AICommon.BotPromptTemplateMetadata();
+            if (object.promptKey != null)
+                message.promptKey = String(object.promptKey);
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a BotPromptTemplateMetadata message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof AICommon.BotPromptTemplateMetadata
+         * @static
+         * @param {AICommon.BotPromptTemplateMetadata} message BotPromptTemplateMetadata
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        BotPromptTemplateMetadata.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (message.promptKey != null && message.hasOwnProperty("promptKey")) {
+                object.promptKey = message.promptKey;
+                if (options.oneofs)
+                    object._promptKey = "promptKey";
+            }
+            return object;
+        };
+
+        /**
+         * Converts this BotPromptTemplateMetadata to JSON.
+         * @function toJSON
+         * @memberof AICommon.BotPromptTemplateMetadata
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        BotPromptTemplateMetadata.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for BotPromptTemplateMetadata
+         * @function getTypeUrl
+         * @memberof AICommon.BotPromptTemplateMetadata
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        BotPromptTemplateMetadata.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/AICommon.BotPromptTemplateMetadata";
+        };
+
+        return BotPromptTemplateMetadata;
+    })();
+
+    AICommon.BotResponsePartMetadata = (function() {
+
+        /**
+         * Properties of a BotResponsePartMetadata.
+         * @memberof AICommon
+         * @interface IBotResponsePartMetadata
+         * @property {boolean|null} [morePartsExpected] BotResponsePartMetadata morePartsExpected
+         */
+
+        /**
+         * Constructs a new BotResponsePartMetadata.
+         * @memberof AICommon
+         * @classdesc Represents a BotResponsePartMetadata.
+         * @implements IBotResponsePartMetadata
+         * @constructor
+         * @param {AICommon.IBotResponsePartMetadata=} [properties] Properties to set
+         */
+        function BotResponsePartMetadata(properties) {
+            if (properties)
+                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null)
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * BotResponsePartMetadata morePartsExpected.
+         * @member {boolean|null|undefined} morePartsExpected
+         * @memberof AICommon.BotResponsePartMetadata
+         * @instance
+         */
+        BotResponsePartMetadata.prototype.morePartsExpected = null;
+
+        // OneOf field names bound to virtual getters and setters
+        var $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(BotResponsePartMetadata.prototype, "_morePartsExpected", {
+            get: $util.oneOfGetter($oneOfFields = ["morePartsExpected"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        /**
+         * Creates a new BotResponsePartMetadata instance using the specified properties.
+         * @function create
+         * @memberof AICommon.BotResponsePartMetadata
+         * @static
+         * @param {AICommon.IBotResponsePartMetadata=} [properties] Properties to set
+         * @returns {AICommon.BotResponsePartMetadata} BotResponsePartMetadata instance
+         */
+        BotResponsePartMetadata.create = function create(properties) {
+            return new BotResponsePartMetadata(properties);
+        };
+
+        /**
+         * Encodes the specified BotResponsePartMetadata message. Does not implicitly {@link AICommon.BotResponsePartMetadata.verify|verify} messages.
+         * @function encode
+         * @memberof AICommon.BotResponsePartMetadata
+         * @static
+         * @param {AICommon.IBotResponsePartMetadata} message BotResponsePartMetadata message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        BotResponsePartMetadata.encode = function encode(message, writer) {
+            if (!writer)
+                writer = $Writer.create();
+            if (message.morePartsExpected != null && Object.hasOwnProperty.call(message, "morePartsExpected"))
+                writer.uint32(/* id 1, wireType 0 =*/8).bool(message.morePartsExpected);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified BotResponsePartMetadata message, length delimited. Does not implicitly {@link AICommon.BotResponsePartMetadata.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof AICommon.BotResponsePartMetadata
+         * @static
+         * @param {AICommon.IBotResponsePartMetadata} message BotResponsePartMetadata message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        BotResponsePartMetadata.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer).ldelim();
+        };
+
+        /**
+         * Decodes a BotResponsePartMetadata message from the specified reader or buffer.
+         * @function decode
+         * @memberof AICommon.BotResponsePartMetadata
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {AICommon.BotResponsePartMetadata} BotResponsePartMetadata
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        BotResponsePartMetadata.decode = function decode(reader, length, error) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.AICommon.BotResponsePartMetadata();
+            while (reader.pos < end) {
+                var tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.morePartsExpected = reader.bool();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7);
+                    break;
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a BotResponsePartMetadata message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof AICommon.BotResponsePartMetadata
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {AICommon.BotResponsePartMetadata} BotResponsePartMetadata
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        BotResponsePartMetadata.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a BotResponsePartMetadata message.
+         * @function verify
+         * @memberof AICommon.BotResponsePartMetadata
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        BotResponsePartMetadata.verify = function verify(message) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            var properties = {};
+            if (message.morePartsExpected != null && message.hasOwnProperty("morePartsExpected")) {
+                properties._morePartsExpected = 1;
+                if (typeof message.morePartsExpected !== "boolean")
+                    return "morePartsExpected: boolean expected";
+            }
+            return null;
+        };
+
+        /**
+         * Creates a BotResponsePartMetadata message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof AICommon.BotResponsePartMetadata
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {AICommon.BotResponsePartMetadata} BotResponsePartMetadata
+         */
+        BotResponsePartMetadata.fromObject = function fromObject(object) {
+            if (object instanceof $root.AICommon.BotResponsePartMetadata)
+                return object;
+            var message = new $root.AICommon.BotResponsePartMetadata();
+            if (object.morePartsExpected != null)
+                message.morePartsExpected = Boolean(object.morePartsExpected);
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a BotResponsePartMetadata message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof AICommon.BotResponsePartMetadata
+         * @static
+         * @param {AICommon.BotResponsePartMetadata} message BotResponsePartMetadata
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        BotResponsePartMetadata.toObject = function toObject(message, options) {
+            if (!options)
+                options = {};
+            var object = {};
+            if (message.morePartsExpected != null && message.hasOwnProperty("morePartsExpected")) {
+                object.morePartsExpected = message.morePartsExpected;
+                if (options.oneofs)
+                    object._morePartsExpected = "morePartsExpected";
+            }
+            return object;
+        };
+
+        /**
+         * Converts this BotResponsePartMetadata to JSON.
+         * @function toJSON
+         * @memberof AICommon.BotResponsePartMetadata
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        BotResponsePartMetadata.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for BotResponsePartMetadata
+         * @function getTypeUrl
+         * @memberof AICommon.BotResponsePartMetadata
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        BotResponsePartMetadata.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/AICommon.BotResponsePartMetadata";
+        };
+
+        return BotResponsePartMetadata;
     })();
 
     AICommon.BotInterjectionMetadata = (function() {
@@ -19184,6 +20954,12 @@ $root.AICommon = (function() {
                     case 94:
                     case 95:
                     case 96:
+                    case 97:
+                    case 98:
+                    case 99:
+                    case 100:
+                    case 101:
+                    case 102:
                         break;
                     }
             }
@@ -19601,6 +21377,30 @@ $root.AICommon = (function() {
                     case 96:
                         message.capabilities[i] = 96;
                         break;
+                    case "RICH_RESPONSE_SIDE_BY_SIDE_PARALLEL_STREAMING":
+                    case 97:
+                        message.capabilities[i] = 97;
+                        break;
+                    case "AI_MUSE_WALLET_SETUP_UR_ENABLED":
+                    case 98:
+                        message.capabilities[i] = 98;
+                        break;
+                    case "AI_MUSE_WALLET_SETUP_ADD_CARD_ENABLED":
+                    case 99:
+                        message.capabilities[i] = 99;
+                        break;
+                    case "AI_MUSE_CONNECTOR_RECONNECT_CARD_ENABLED":
+                    case 100:
+                        message.capabilities[i] = 100;
+                        break;
+                    case "HATCH_SECURE_CREDENTIAL_PROVIDERS_ENABLED":
+                    case 101:
+                        message.capabilities[i] = 101;
+                        break;
+                    case "AI_MUSE_WALLET_CHECKOUT_APPROVAL_ENABLED":
+                    case 102:
+                        message.capabilities[i] = 102;
+                        break;
                     }
             }
             return message;
@@ -19756,6 +21556,12 @@ $root.AICommon = (function() {
          * @property {number} AI_RICH_RESPONSE_A2UI_CARDS_ENABLED=94 AI_RICH_RESPONSE_A2UI_CARDS_ENABLED value
          * @property {number} AI_RICH_RESPONSE_READ_ALOUD_LENGTH_APPROXIMATION_ENABLED=95 AI_RICH_RESPONSE_READ_ALOUD_LENGTH_APPROXIMATION_ENABLED value
          * @property {number} AI_RICH_RESPONSE_READ_ALOUD_ACTION_TRAY_ENABLED=96 AI_RICH_RESPONSE_READ_ALOUD_ACTION_TRAY_ENABLED value
+         * @property {number} RICH_RESPONSE_SIDE_BY_SIDE_PARALLEL_STREAMING=97 RICH_RESPONSE_SIDE_BY_SIDE_PARALLEL_STREAMING value
+         * @property {number} AI_MUSE_WALLET_SETUP_UR_ENABLED=98 AI_MUSE_WALLET_SETUP_UR_ENABLED value
+         * @property {number} AI_MUSE_WALLET_SETUP_ADD_CARD_ENABLED=99 AI_MUSE_WALLET_SETUP_ADD_CARD_ENABLED value
+         * @property {number} AI_MUSE_CONNECTOR_RECONNECT_CARD_ENABLED=100 AI_MUSE_CONNECTOR_RECONNECT_CARD_ENABLED value
+         * @property {number} HATCH_SECURE_CREDENTIAL_PROVIDERS_ENABLED=101 HATCH_SECURE_CREDENTIAL_PROVIDERS_ENABLED value
+         * @property {number} AI_MUSE_WALLET_CHECKOUT_APPROVAL_ENABLED=102 AI_MUSE_WALLET_CHECKOUT_APPROVAL_ENABLED value
          */
         BotCapabilityMetadata.BotCapabilityType = (function() {
             var valuesById = {}, values = Object.create(valuesById);
@@ -19856,6 +21662,12 @@ $root.AICommon = (function() {
             values[valuesById[94] = "AI_RICH_RESPONSE_A2UI_CARDS_ENABLED"] = 94;
             values[valuesById[95] = "AI_RICH_RESPONSE_READ_ALOUD_LENGTH_APPROXIMATION_ENABLED"] = 95;
             values[valuesById[96] = "AI_RICH_RESPONSE_READ_ALOUD_ACTION_TRAY_ENABLED"] = 96;
+            values[valuesById[97] = "RICH_RESPONSE_SIDE_BY_SIDE_PARALLEL_STREAMING"] = 97;
+            values[valuesById[98] = "AI_MUSE_WALLET_SETUP_UR_ENABLED"] = 98;
+            values[valuesById[99] = "AI_MUSE_WALLET_SETUP_ADD_CARD_ENABLED"] = 99;
+            values[valuesById[100] = "AI_MUSE_CONNECTOR_RECONNECT_CARD_ENABLED"] = 100;
+            values[valuesById[101] = "HATCH_SECURE_CREDENTIAL_PROVIDERS_ENABLED"] = 101;
+            values[valuesById[102] = "AI_MUSE_WALLET_CHECKOUT_APPROVAL_ENABLED"] = 102;
             return values;
         })();
 
@@ -25070,6 +26882,7 @@ $root.AICommon = (function() {
                 case 3:
                 case 4:
                 case 5:
+                case 6:
                     break;
                 }
             }
@@ -25141,6 +26954,10 @@ $root.AICommon = (function() {
             case "WA_FEATURE_PKI":
             case 5:
                 message.useCase = 5;
+                break;
+            case "WA_CAPI_CARD":
+            case 6:
+                message.useCase = 6;
                 break;
             }
             if (object.signature != null)
@@ -25252,6 +27069,7 @@ $root.AICommon = (function() {
          * @property {number} P2P_PILLS=3 P2P_PILLS value
          * @property {number} WA_WAFFLE=4 WA_WAFFLE value
          * @property {number} WA_FEATURE_PKI=5 WA_FEATURE_PKI value
+         * @property {number} WA_CAPI_CARD=6 WA_CAPI_CARD value
          */
         BotSignatureVerificationUseCaseProof.BotSignatureUseCase = (function() {
             var valuesById = {}, values = Object.create(valuesById);
@@ -25261,6 +27079,7 @@ $root.AICommon = (function() {
             values[valuesById[3] = "P2P_PILLS"] = 3;
             values[valuesById[4] = "WA_WAFFLE"] = 4;
             values[valuesById[5] = "WA_FEATURE_PKI"] = 5;
+            values[valuesById[6] = "WA_CAPI_CARD"] = 6;
             return values;
         })();
 
@@ -25439,6 +27258,7 @@ $root.AICommon = (function() {
                     case 3:
                     case 4:
                     case 5:
+                    case 6:
                         break;
                     }
                 }
@@ -25492,6 +27312,10 @@ $root.AICommon = (function() {
                 case "WA_FEATURE_PKI":
                 case 5:
                     message.useCase = 5;
+                    break;
+                case "WA_CAPI_CARD":
+                case 6:
+                    message.useCase = 6;
                     break;
                 }
                 if (object.ski != null)
@@ -28415,6 +30239,34 @@ $root.AICommon = (function() {
         })();
 
         return BotPluginMetadata;
+    })();
+
+    /**
+     * WasaPairingSuite enum.
+     * @name AICommon.WasaPairingSuite
+     * @enum {number}
+     * @property {number} WASA_PAIRING_SUITE_UNSPECIFIED=0 WASA_PAIRING_SUITE_UNSPECIFIED value
+     * @property {number} WASA_PAIRING_SUITE_X25519=1 WASA_PAIRING_SUITE_X25519 value
+     * @property {number} WASA_PAIRING_SUITE_P384=2 WASA_PAIRING_SUITE_P384 value
+     * @property {number} WASA_PAIRING_SUITE_MLKEM_768=3 WASA_PAIRING_SUITE_MLKEM_768 value
+     * @property {number} WASA_PAIRING_SUITE_MLKEM_1024=4 WASA_PAIRING_SUITE_MLKEM_1024 value
+     * @property {number} WASA_PAIRING_SUITE_XWING_MLKEM768_X25519=5 WASA_PAIRING_SUITE_XWING_MLKEM768_X25519 value
+     * @property {number} WASA_PAIRING_SUITE_MLKEM1024_P384=6 WASA_PAIRING_SUITE_MLKEM1024_P384 value
+     * @property {number} WASA_PAIRING_SUITE_MLKEM768_P384=7 WASA_PAIRING_SUITE_MLKEM768_P384 value
+     * @property {number} WASA_PAIRING_SUITE_MLKEM1024_X25519=8 WASA_PAIRING_SUITE_MLKEM1024_X25519 value
+     */
+    AICommon.WasaPairingSuite = (function() {
+        var valuesById = {}, values = Object.create(valuesById);
+        values[valuesById[0] = "WASA_PAIRING_SUITE_UNSPECIFIED"] = 0;
+        values[valuesById[1] = "WASA_PAIRING_SUITE_X25519"] = 1;
+        values[valuesById[2] = "WASA_PAIRING_SUITE_P384"] = 2;
+        values[valuesById[3] = "WASA_PAIRING_SUITE_MLKEM_768"] = 3;
+        values[valuesById[4] = "WASA_PAIRING_SUITE_MLKEM_1024"] = 4;
+        values[valuesById[5] = "WASA_PAIRING_SUITE_XWING_MLKEM768_X25519"] = 5;
+        values[valuesById[6] = "WASA_PAIRING_SUITE_MLKEM1024_P384"] = 6;
+        values[valuesById[7] = "WASA_PAIRING_SUITE_MLKEM768_P384"] = 7;
+        values[valuesById[8] = "WASA_PAIRING_SUITE_MLKEM1024_X25519"] = 8;
+        return values;
     })();
 
     /**

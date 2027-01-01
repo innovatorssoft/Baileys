@@ -13,6 +13,26 @@ message ClientPairingProps {
     optional bool isCompanionPairingProgressUiEnabled = 10;
 }
 
+message CompanionRecoverySessionSigned {
+    optional bytes companionRecoverySession = 1;
+    optional bytes sessionSignature = 2;
+    optional bytes delegationSignature = 3;
+    optional bytes companionRecoveryPubKey = 4;
+    optional int64 companionRecoveryTimestamp = 5;
+    optional bytes companionRecoveryKeyOriginalSig = 6;
+    optional bytes companionRecoveryKeyNewSig = 7;
+    optional bytes companionIdentityPubKey = 8;
+    optional bytes companionKemCiphertext = 9;
+}
+
+message CompanionRecoverySession {
+    optional bytes recoverySessionPubKey = 1;
+    optional int64 timestamp = 2;
+    optional bytes primaryRecoveryPubKey = 3;
+    optional bytes primaryIdentityPubKey = 4;
+    optional bytes originalCompanionIdentityPubKey = 5;
+}
+
 message EncryptedPairingRequest {
     optional bytes encryptedPayload = 1;
     optional bytes iv = 2;
@@ -24,14 +44,22 @@ message PairingRequest {
     optional bytes advSecret = 3;
 }
 
+message PrimaryPayload {
+    optional bytes primaryEphemeralIdentity = 16;
+    optional bytes shortcakeMessage2 = 17;
+}
+
 message PrimaryEphemeralIdentity {
     optional bytes publicKey = 1;
     optional bytes nonce = 2;
+    optional ShortcakeSuite selectedSuite = 3;
+    optional bool handoffSkip = 4;
 }
 
 message ProloguePayload {
     optional bytes companionEphemeralIdentity = 1;
     optional CompanionCommitment commitment = 2;
+    optional bytes shortcakeMessage1 = 3;
 }
 
 message CompanionCommitment {
@@ -42,6 +70,7 @@ message CompanionEphemeralIdentity {
     optional bytes publicKey = 1;
     optional DeviceProps.PlatformType deviceType = 2;
     optional string ref = 3;
+    optional ShortcakeSuite offeredSuite = 4;
 }
 
 message DeviceProps {
@@ -121,4 +150,8 @@ message DeviceProps {
         WAIL_ALEXA = 29;
         AUTOMOTIVE = 30;
     }
+}
+
+enum ShortcakeSuite {
+    XWING = 1;
 }

@@ -60,6 +60,7 @@ message StatusAttribution {
             RAY_BAN_META_GLASSES = 1;
             OAKLEY_META_GLASSES = 2;
             HYPERNOVA_GLASSES = 3;
+            META_GLASSES = 4;
         }
     }
     message StatusReshare {
@@ -83,6 +84,8 @@ message StatusAttribution {
         optional string templateId = 1;
         optional string templateName = 2;
         optional string thumbnailUrl = 3;
+        optional bool isAiGenerated = 4;
+        optional string categoryId = 5;
     }
     enum Type {
         UNKNOWN = 0;

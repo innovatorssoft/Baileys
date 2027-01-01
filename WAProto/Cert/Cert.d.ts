@@ -116,6 +116,9 @@ export namespace Cert {
 
             /** NoiseCertificate signature */
             signature?: (Uint8Array|null);
+
+            /** NoiseCertificate altSignature */
+            altSignature?: (Uint8Array|null);
         }
 
         /** Represents a NoiseCertificate. */
@@ -132,6 +135,9 @@ export namespace Cert {
 
             /** NoiseCertificate signature. */
             public signature?: (Uint8Array|null);
+
+            /** NoiseCertificate altSignature. */
+            public altSignature?: (Uint8Array|null);
 
             /**
              * Creates a new NoiseCertificate instance using the specified properties.
@@ -230,6 +236,12 @@ export namespace Cert {
 
                 /** Details notAfter */
                 notAfter?: (number|Long|null);
+
+                /** Details altKey */
+                altKey?: (Uint8Array|null);
+
+                /** Details certificateProfile */
+                certificateProfile?: (Cert.CertChain.NoiseCertificate.Details.CertificateProfile|null);
             }
 
             /** Represents a Details. */
@@ -255,6 +267,12 @@ export namespace Cert {
 
                 /** Details notAfter. */
                 public notAfter?: (number|Long|null);
+
+                /** Details altKey. */
+                public altKey?: (Uint8Array|null);
+
+                /** Details certificateProfile. */
+                public certificateProfile?: (Cert.CertChain.NoiseCertificate.Details.CertificateProfile|null);
 
                 /**
                  * Creates a new Details instance using the specified properties.
@@ -332,6 +350,20 @@ export namespace Cert {
                  * @returns The default type url
                  */
                 public static getTypeUrl(typeUrlPrefix?: string): string;
+            }
+
+            namespace Details {
+
+                /** CertificateProfile enum. */
+                enum CertificateProfile {
+                    CERTIFICATE_PROFILE_UNSPECIFIED = 0,
+                    XED25519_X25519 = 1,
+                    P_384_X25519_ML_KEM_512 = 2,
+                    RSA_3072_X25519_ML_KEM_512 = 3,
+                    XED25519_ML_DSA_44_X25519_ML_KEM_512 = 4,
+                    XED25519_ML_DSA_65_X25519_ML_KEM_512 = 5,
+                    XED25519_X25519_ML_KEM_512 = 6
+                }
             }
         }
     }

@@ -3381,6 +3381,7 @@ $root.DeviceCapabilities = (function() {
              * @property {boolean|null} [effectiveMigrated] NewsletterChatsMigration effectiveMigrated
              * @property {number|Long|null} [countdownEndsAt] NewsletterChatsMigration countdownEndsAt
              * @property {boolean|null} [rolledBack] NewsletterChatsMigration rolledBack
+             * @property {boolean|null} [channelsFolder] NewsletterChatsMigration channelsFolder
              */
 
             /**
@@ -3422,6 +3423,14 @@ $root.DeviceCapabilities = (function() {
              */
             NewsletterChatsMigration.prototype.rolledBack = null;
 
+            /**
+             * NewsletterChatsMigration channelsFolder.
+             * @member {boolean|null|undefined} channelsFolder
+             * @memberof DeviceCapabilities.DeviceCapabilities.NewsletterChatsMigration
+             * @instance
+             */
+            NewsletterChatsMigration.prototype.channelsFolder = null;
+
             // OneOf field names bound to virtual getters and setters
             var $oneOfFields;
 
@@ -3440,6 +3449,12 @@ $root.DeviceCapabilities = (function() {
             // Virtual OneOf for proto3 optional field
             Object.defineProperty(NewsletterChatsMigration.prototype, "_rolledBack", {
                 get: $util.oneOfGetter($oneOfFields = ["rolledBack"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(NewsletterChatsMigration.prototype, "_channelsFolder", {
+                get: $util.oneOfGetter($oneOfFields = ["channelsFolder"]),
                 set: $util.oneOfSetter($oneOfFields)
             });
 
@@ -3473,6 +3488,8 @@ $root.DeviceCapabilities = (function() {
                     writer.uint32(/* id 2, wireType 0 =*/16).int64(message.countdownEndsAt);
                 if (message.rolledBack != null && Object.hasOwnProperty.call(message, "rolledBack"))
                     writer.uint32(/* id 3, wireType 0 =*/24).bool(message.rolledBack);
+                if (message.channelsFolder != null && Object.hasOwnProperty.call(message, "channelsFolder"))
+                    writer.uint32(/* id 4, wireType 0 =*/32).bool(message.channelsFolder);
                 return writer;
             };
 
@@ -3519,6 +3536,10 @@ $root.DeviceCapabilities = (function() {
                         }
                     case 3: {
                             message.rolledBack = reader.bool();
+                            break;
+                        }
+                    case 4: {
+                            message.channelsFolder = reader.bool();
                             break;
                         }
                     default:
@@ -3572,6 +3593,11 @@ $root.DeviceCapabilities = (function() {
                     if (typeof message.rolledBack !== "boolean")
                         return "rolledBack: boolean expected";
                 }
+                if (message.channelsFolder != null && message.hasOwnProperty("channelsFolder")) {
+                    properties._channelsFolder = 1;
+                    if (typeof message.channelsFolder !== "boolean")
+                        return "channelsFolder: boolean expected";
+                }
                 return null;
             };
 
@@ -3600,6 +3626,8 @@ $root.DeviceCapabilities = (function() {
                         message.countdownEndsAt = new $util.LongBits(object.countdownEndsAt.low >>> 0, object.countdownEndsAt.high >>> 0).toNumber();
                 if (object.rolledBack != null)
                     message.rolledBack = Boolean(object.rolledBack);
+                if (object.channelsFolder != null)
+                    message.channelsFolder = Boolean(object.channelsFolder);
                 return message;
             };
 
@@ -3633,6 +3661,11 @@ $root.DeviceCapabilities = (function() {
                     object.rolledBack = message.rolledBack;
                     if (options.oneofs)
                         object._rolledBack = "rolledBack";
+                }
+                if (message.channelsFolder != null && message.hasOwnProperty("channelsFolder")) {
+                    object.channelsFolder = message.channelsFolder;
+                    if (options.oneofs)
+                        object._channelsFolder = "channelsFolder";
                 }
                 return object;
             };
