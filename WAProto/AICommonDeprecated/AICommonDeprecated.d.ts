@@ -2429,6 +2429,12 @@ export namespace AICommon {
 
         /** BotAgentDeepLinkMetadata clientPublicKey */
         clientPublicKey?: (Uint8Array|null);
+
+        /** BotAgentDeepLinkMetadata pqPairingCiphertext */
+        pqPairingCiphertext?: (Uint8Array|null);
+
+        /** BotAgentDeepLinkMetadata pairingSuite */
+        pairingSuite?: (AICommon.WasaPairingSuite|null);
     }
 
     /** Represents a BotAgentDeepLinkMetadata. */
@@ -2445,6 +2451,12 @@ export namespace AICommon {
 
         /** BotAgentDeepLinkMetadata clientPublicKey. */
         public clientPublicKey?: (Uint8Array|null);
+
+        /** BotAgentDeepLinkMetadata pqPairingCiphertext. */
+        public pqPairingCiphertext?: (Uint8Array|null);
+
+        /** BotAgentDeepLinkMetadata pairingSuite. */
+        public pairingSuite?: (AICommon.WasaPairingSuite|null);
 
         /**
          * Creates a new BotAgentDeepLinkMetadata instance using the specified properties.
@@ -2518,6 +2530,345 @@ export namespace AICommon {
 
         /**
          * Gets the default type url for BotAgentDeepLinkMetadata
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a WasaPairingConfirm. */
+    interface IWasaPairingConfirm {
+
+        /** WasaPairingConfirm pairingSuite */
+        pairingSuite?: (AICommon.WasaPairingSuite|null);
+
+        /** WasaPairingConfirm pairingRoutingToken */
+        pairingRoutingToken?: (string|null);
+
+        /** WasaPairingConfirm offerDigest */
+        offerDigest?: (Uint8Array|null);
+
+        /** WasaPairingConfirm confirmTag */
+        confirmTag?: (Uint8Array|null);
+    }
+
+    /** Represents a WasaPairingConfirm. */
+    class WasaPairingConfirm implements IWasaPairingConfirm {
+
+        /**
+         * Constructs a new WasaPairingConfirm.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: AICommon.IWasaPairingConfirm);
+
+        /** WasaPairingConfirm pairingSuite. */
+        public pairingSuite?: (AICommon.WasaPairingSuite|null);
+
+        /** WasaPairingConfirm pairingRoutingToken. */
+        public pairingRoutingToken?: (string|null);
+
+        /** WasaPairingConfirm offerDigest. */
+        public offerDigest?: (Uint8Array|null);
+
+        /** WasaPairingConfirm confirmTag. */
+        public confirmTag?: (Uint8Array|null);
+
+        /**
+         * Creates a new WasaPairingConfirm instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns WasaPairingConfirm instance
+         */
+        public static create(properties?: AICommon.IWasaPairingConfirm): AICommon.WasaPairingConfirm;
+
+        /**
+         * Encodes the specified WasaPairingConfirm message. Does not implicitly {@link AICommon.WasaPairingConfirm.verify|verify} messages.
+         * @param message WasaPairingConfirm message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: AICommon.IWasaPairingConfirm, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified WasaPairingConfirm message, length delimited. Does not implicitly {@link AICommon.WasaPairingConfirm.verify|verify} messages.
+         * @param message WasaPairingConfirm message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: AICommon.IWasaPairingConfirm, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a WasaPairingConfirm message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns WasaPairingConfirm
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): AICommon.WasaPairingConfirm;
+
+        /**
+         * Decodes a WasaPairingConfirm message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns WasaPairingConfirm
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): AICommon.WasaPairingConfirm;
+
+        /**
+         * Verifies a WasaPairingConfirm message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a WasaPairingConfirm message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns WasaPairingConfirm
+         */
+        public static fromObject(object: { [k: string]: any }): AICommon.WasaPairingConfirm;
+
+        /**
+         * Creates a plain object from a WasaPairingConfirm message. Also converts values to other types if specified.
+         * @param message WasaPairingConfirm
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: AICommon.WasaPairingConfirm, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this WasaPairingConfirm to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for WasaPairingConfirm
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a WasaPairingOffer. */
+    interface IWasaPairingOffer {
+
+        /** WasaPairingOffer version */
+        version?: (number|null);
+
+        /** WasaPairingOffer pairingRoutingToken */
+        pairingRoutingToken?: (string|null);
+
+        /** WasaPairingOffer suites */
+        suites?: (AICommon.IWasaPairingSuiteOffer[]|null);
+    }
+
+    /** Represents a WasaPairingOffer. */
+    class WasaPairingOffer implements IWasaPairingOffer {
+
+        /**
+         * Constructs a new WasaPairingOffer.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: AICommon.IWasaPairingOffer);
+
+        /** WasaPairingOffer version. */
+        public version?: (number|null);
+
+        /** WasaPairingOffer pairingRoutingToken. */
+        public pairingRoutingToken?: (string|null);
+
+        /** WasaPairingOffer suites. */
+        public suites: AICommon.IWasaPairingSuiteOffer[];
+
+        /**
+         * Creates a new WasaPairingOffer instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns WasaPairingOffer instance
+         */
+        public static create(properties?: AICommon.IWasaPairingOffer): AICommon.WasaPairingOffer;
+
+        /**
+         * Encodes the specified WasaPairingOffer message. Does not implicitly {@link AICommon.WasaPairingOffer.verify|verify} messages.
+         * @param message WasaPairingOffer message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: AICommon.IWasaPairingOffer, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified WasaPairingOffer message, length delimited. Does not implicitly {@link AICommon.WasaPairingOffer.verify|verify} messages.
+         * @param message WasaPairingOffer message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: AICommon.IWasaPairingOffer, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a WasaPairingOffer message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns WasaPairingOffer
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): AICommon.WasaPairingOffer;
+
+        /**
+         * Decodes a WasaPairingOffer message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns WasaPairingOffer
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): AICommon.WasaPairingOffer;
+
+        /**
+         * Verifies a WasaPairingOffer message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a WasaPairingOffer message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns WasaPairingOffer
+         */
+        public static fromObject(object: { [k: string]: any }): AICommon.WasaPairingOffer;
+
+        /**
+         * Creates a plain object from a WasaPairingOffer message. Also converts values to other types if specified.
+         * @param message WasaPairingOffer
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: AICommon.WasaPairingOffer, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this WasaPairingOffer to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for WasaPairingOffer
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a WasaPairingSuiteOffer. */
+    interface IWasaPairingSuiteOffer {
+
+        /** WasaPairingSuiteOffer suite */
+        suite?: (AICommon.WasaPairingSuite|null);
+
+        /** WasaPairingSuiteOffer classicalPublicKey */
+        classicalPublicKey?: (Uint8Array|null);
+
+        /** WasaPairingSuiteOffer pqPublicKey */
+        pqPublicKey?: (Uint8Array|null);
+
+        /** WasaPairingSuiteOffer pqKeyHash */
+        pqKeyHash?: (Uint8Array|null);
+    }
+
+    /** Represents a WasaPairingSuiteOffer. */
+    class WasaPairingSuiteOffer implements IWasaPairingSuiteOffer {
+
+        /**
+         * Constructs a new WasaPairingSuiteOffer.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: AICommon.IWasaPairingSuiteOffer);
+
+        /** WasaPairingSuiteOffer suite. */
+        public suite?: (AICommon.WasaPairingSuite|null);
+
+        /** WasaPairingSuiteOffer classicalPublicKey. */
+        public classicalPublicKey?: (Uint8Array|null);
+
+        /** WasaPairingSuiteOffer pqPublicKey. */
+        public pqPublicKey?: (Uint8Array|null);
+
+        /** WasaPairingSuiteOffer pqKeyHash. */
+        public pqKeyHash?: (Uint8Array|null);
+
+        /**
+         * Creates a new WasaPairingSuiteOffer instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns WasaPairingSuiteOffer instance
+         */
+        public static create(properties?: AICommon.IWasaPairingSuiteOffer): AICommon.WasaPairingSuiteOffer;
+
+        /**
+         * Encodes the specified WasaPairingSuiteOffer message. Does not implicitly {@link AICommon.WasaPairingSuiteOffer.verify|verify} messages.
+         * @param message WasaPairingSuiteOffer message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: AICommon.IWasaPairingSuiteOffer, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified WasaPairingSuiteOffer message, length delimited. Does not implicitly {@link AICommon.WasaPairingSuiteOffer.verify|verify} messages.
+         * @param message WasaPairingSuiteOffer message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: AICommon.IWasaPairingSuiteOffer, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a WasaPairingSuiteOffer message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns WasaPairingSuiteOffer
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): AICommon.WasaPairingSuiteOffer;
+
+        /**
+         * Decodes a WasaPairingSuiteOffer message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns WasaPairingSuiteOffer
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): AICommon.WasaPairingSuiteOffer;
+
+        /**
+         * Verifies a WasaPairingSuiteOffer message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a WasaPairingSuiteOffer message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns WasaPairingSuiteOffer
+         */
+        public static fromObject(object: { [k: string]: any }): AICommon.WasaPairingSuiteOffer;
+
+        /**
+         * Creates a plain object from a WasaPairingSuiteOffer message. Also converts values to other types if specified.
+         * @param message WasaPairingSuiteOffer
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: AICommon.WasaPairingSuiteOffer, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this WasaPairingSuiteOffer to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for WasaPairingSuiteOffer
          * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
          * @returns The default type url
          */
@@ -5337,6 +5688,15 @@ export namespace AICommon {
         /** BotMetadata interjectionMetadata */
         interjectionMetadata?: (AICommon.IBotInterjectionMetadata|null);
 
+        /** BotMetadata responsePartMetadata */
+        responsePartMetadata?: (AICommon.IBotResponsePartMetadata|null);
+
+        /** BotMetadata promptTemplateMetadata */
+        promptTemplateMetadata?: (AICommon.IBotPromptTemplateMetadata|null);
+
+        /** BotMetadata streamPhase */
+        streamPhase?: (AICommon.BotMetadata.StreamPhase|null);
+
         /** BotMetadata internalMetadata */
         internalMetadata?: (Uint8Array|null);
     }
@@ -5482,6 +5842,15 @@ export namespace AICommon {
         /** BotMetadata interjectionMetadata. */
         public interjectionMetadata?: (AICommon.IBotInterjectionMetadata|null);
 
+        /** BotMetadata responsePartMetadata. */
+        public responsePartMetadata?: (AICommon.IBotResponsePartMetadata|null);
+
+        /** BotMetadata promptTemplateMetadata. */
+        public promptTemplateMetadata?: (AICommon.IBotPromptTemplateMetadata|null);
+
+        /** BotMetadata streamPhase. */
+        public streamPhase?: (AICommon.BotMetadata.StreamPhase|null);
+
         /** BotMetadata internalMetadata. */
         public internalMetadata?: (Uint8Array|null);
 
@@ -5557,6 +5926,211 @@ export namespace AICommon {
 
         /**
          * Gets the default type url for BotMetadata
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    namespace BotMetadata {
+
+        /** StreamPhase enum. */
+        enum StreamPhase {
+            UNSPECIFIED = 0,
+            FIRST = 1,
+            INNER = 2,
+            LAST = 3
+        }
+    }
+
+    /** Properties of a BotPromptTemplateMetadata. */
+    interface IBotPromptTemplateMetadata {
+
+        /** BotPromptTemplateMetadata promptKey */
+        promptKey?: (string|null);
+    }
+
+    /** Represents a BotPromptTemplateMetadata. */
+    class BotPromptTemplateMetadata implements IBotPromptTemplateMetadata {
+
+        /**
+         * Constructs a new BotPromptTemplateMetadata.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: AICommon.IBotPromptTemplateMetadata);
+
+        /** BotPromptTemplateMetadata promptKey. */
+        public promptKey?: (string|null);
+
+        /**
+         * Creates a new BotPromptTemplateMetadata instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns BotPromptTemplateMetadata instance
+         */
+        public static create(properties?: AICommon.IBotPromptTemplateMetadata): AICommon.BotPromptTemplateMetadata;
+
+        /**
+         * Encodes the specified BotPromptTemplateMetadata message. Does not implicitly {@link AICommon.BotPromptTemplateMetadata.verify|verify} messages.
+         * @param message BotPromptTemplateMetadata message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: AICommon.IBotPromptTemplateMetadata, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified BotPromptTemplateMetadata message, length delimited. Does not implicitly {@link AICommon.BotPromptTemplateMetadata.verify|verify} messages.
+         * @param message BotPromptTemplateMetadata message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: AICommon.IBotPromptTemplateMetadata, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a BotPromptTemplateMetadata message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns BotPromptTemplateMetadata
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): AICommon.BotPromptTemplateMetadata;
+
+        /**
+         * Decodes a BotPromptTemplateMetadata message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns BotPromptTemplateMetadata
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): AICommon.BotPromptTemplateMetadata;
+
+        /**
+         * Verifies a BotPromptTemplateMetadata message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a BotPromptTemplateMetadata message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns BotPromptTemplateMetadata
+         */
+        public static fromObject(object: { [k: string]: any }): AICommon.BotPromptTemplateMetadata;
+
+        /**
+         * Creates a plain object from a BotPromptTemplateMetadata message. Also converts values to other types if specified.
+         * @param message BotPromptTemplateMetadata
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: AICommon.BotPromptTemplateMetadata, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this BotPromptTemplateMetadata to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for BotPromptTemplateMetadata
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a BotResponsePartMetadata. */
+    interface IBotResponsePartMetadata {
+
+        /** BotResponsePartMetadata morePartsExpected */
+        morePartsExpected?: (boolean|null);
+    }
+
+    /** Represents a BotResponsePartMetadata. */
+    class BotResponsePartMetadata implements IBotResponsePartMetadata {
+
+        /**
+         * Constructs a new BotResponsePartMetadata.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: AICommon.IBotResponsePartMetadata);
+
+        /** BotResponsePartMetadata morePartsExpected. */
+        public morePartsExpected?: (boolean|null);
+
+        /**
+         * Creates a new BotResponsePartMetadata instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns BotResponsePartMetadata instance
+         */
+        public static create(properties?: AICommon.IBotResponsePartMetadata): AICommon.BotResponsePartMetadata;
+
+        /**
+         * Encodes the specified BotResponsePartMetadata message. Does not implicitly {@link AICommon.BotResponsePartMetadata.verify|verify} messages.
+         * @param message BotResponsePartMetadata message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: AICommon.IBotResponsePartMetadata, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified BotResponsePartMetadata message, length delimited. Does not implicitly {@link AICommon.BotResponsePartMetadata.verify|verify} messages.
+         * @param message BotResponsePartMetadata message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: AICommon.IBotResponsePartMetadata, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a BotResponsePartMetadata message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns BotResponsePartMetadata
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): AICommon.BotResponsePartMetadata;
+
+        /**
+         * Decodes a BotResponsePartMetadata message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns BotResponsePartMetadata
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): AICommon.BotResponsePartMetadata;
+
+        /**
+         * Verifies a BotResponsePartMetadata message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a BotResponsePartMetadata message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns BotResponsePartMetadata
+         */
+        public static fromObject(object: { [k: string]: any }): AICommon.BotResponsePartMetadata;
+
+        /**
+         * Creates a plain object from a BotResponsePartMetadata message. Also converts values to other types if specified.
+         * @param message BotResponsePartMetadata
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: AICommon.BotResponsePartMetadata, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this BotResponsePartMetadata to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for BotResponsePartMetadata
          * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
          * @returns The default type url
          */
@@ -8772,7 +9346,13 @@ export namespace AICommon {
             AI_MUSE_JARVIS_PAYLOAD_GZIP_ENABLED = 93,
             AI_RICH_RESPONSE_A2UI_CARDS_ENABLED = 94,
             AI_RICH_RESPONSE_READ_ALOUD_LENGTH_APPROXIMATION_ENABLED = 95,
-            AI_RICH_RESPONSE_READ_ALOUD_ACTION_TRAY_ENABLED = 96
+            AI_RICH_RESPONSE_READ_ALOUD_ACTION_TRAY_ENABLED = 96,
+            RICH_RESPONSE_SIDE_BY_SIDE_PARALLEL_STREAMING = 97,
+            AI_MUSE_WALLET_SETUP_UR_ENABLED = 98,
+            AI_MUSE_WALLET_SETUP_ADD_CARD_ENABLED = 99,
+            AI_MUSE_CONNECTOR_RECONNECT_CARD_ENABLED = 100,
+            HATCH_SECURE_CREDENTIAL_PROVIDERS_ENABLED = 101,
+            AI_MUSE_WALLET_CHECKOUT_APPROVAL_ENABLED = 102
         }
     }
 
@@ -10549,7 +11129,8 @@ export namespace AICommon {
             WA_TEE_BOT_MSG = 2,
             P2P_PILLS = 3,
             WA_WAFFLE = 4,
-            WA_FEATURE_PKI = 5
+            WA_FEATURE_PKI = 5,
+            WA_CAPI_CARD = 6
         }
 
         /** Properties of a CertificateSKI. */
@@ -11673,6 +12254,19 @@ export namespace AICommon {
             GOOGLE = 2,
             SUPPORT = 3
         }
+    }
+
+    /** WasaPairingSuite enum. */
+    enum WasaPairingSuite {
+        WASA_PAIRING_SUITE_UNSPECIFIED = 0,
+        WASA_PAIRING_SUITE_X25519 = 1,
+        WASA_PAIRING_SUITE_P384 = 2,
+        WASA_PAIRING_SUITE_MLKEM_768 = 3,
+        WASA_PAIRING_SUITE_MLKEM_1024 = 4,
+        WASA_PAIRING_SUITE_XWING_MLKEM768_X25519 = 5,
+        WASA_PAIRING_SUITE_MLKEM1024_P384 = 6,
+        WASA_PAIRING_SUITE_MLKEM768_P384 = 7,
+        WASA_PAIRING_SUITE_MLKEM1024_X25519 = 8
     }
 
     /** SessionTransparencyType enum. */

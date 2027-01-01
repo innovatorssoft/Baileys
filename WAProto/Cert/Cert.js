@@ -286,6 +286,7 @@ $root.Cert = (function() {
              * @interface INoiseCertificate
              * @property {Uint8Array|null} [details] NoiseCertificate details
              * @property {Uint8Array|null} [signature] NoiseCertificate signature
+             * @property {Uint8Array|null} [altSignature] NoiseCertificate altSignature
              */
 
             /**
@@ -319,6 +320,14 @@ $root.Cert = (function() {
              */
             NoiseCertificate.prototype.signature = null;
 
+            /**
+             * NoiseCertificate altSignature.
+             * @member {Uint8Array|null|undefined} altSignature
+             * @memberof Cert.CertChain.NoiseCertificate
+             * @instance
+             */
+            NoiseCertificate.prototype.altSignature = null;
+
             // OneOf field names bound to virtual getters and setters
             var $oneOfFields;
 
@@ -331,6 +340,12 @@ $root.Cert = (function() {
             // Virtual OneOf for proto3 optional field
             Object.defineProperty(NoiseCertificate.prototype, "_signature", {
                 get: $util.oneOfGetter($oneOfFields = ["signature"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(NoiseCertificate.prototype, "_altSignature", {
+                get: $util.oneOfGetter($oneOfFields = ["altSignature"]),
                 set: $util.oneOfSetter($oneOfFields)
             });
 
@@ -362,6 +377,8 @@ $root.Cert = (function() {
                     writer.uint32(/* id 1, wireType 2 =*/10).bytes(message.details);
                 if (message.signature != null && Object.hasOwnProperty.call(message, "signature"))
                     writer.uint32(/* id 2, wireType 2 =*/18).bytes(message.signature);
+                if (message.altSignature != null && Object.hasOwnProperty.call(message, "altSignature"))
+                    writer.uint32(/* id 3, wireType 2 =*/26).bytes(message.altSignature);
                 return writer;
             };
 
@@ -404,6 +421,10 @@ $root.Cert = (function() {
                         }
                     case 2: {
                             message.signature = reader.bytes();
+                            break;
+                        }
+                    case 3: {
+                            message.altSignature = reader.bytes();
                             break;
                         }
                     default:
@@ -452,6 +473,11 @@ $root.Cert = (function() {
                     if (!(message.signature && typeof message.signature.length === "number" || $util.isString(message.signature)))
                         return "signature: buffer expected";
                 }
+                if (message.altSignature != null && message.hasOwnProperty("altSignature")) {
+                    properties._altSignature = 1;
+                    if (!(message.altSignature && typeof message.altSignature.length === "number" || $util.isString(message.altSignature)))
+                        return "altSignature: buffer expected";
+                }
                 return null;
             };
 
@@ -477,6 +503,11 @@ $root.Cert = (function() {
                         $util.base64.decode(object.signature, message.signature = $util.newBuffer($util.base64.length(object.signature)), 0);
                     else if (object.signature.length >= 0)
                         message.signature = object.signature;
+                if (object.altSignature != null)
+                    if (typeof object.altSignature === "string")
+                        $util.base64.decode(object.altSignature, message.altSignature = $util.newBuffer($util.base64.length(object.altSignature)), 0);
+                    else if (object.altSignature.length >= 0)
+                        message.altSignature = object.altSignature;
                 return message;
             };
 
@@ -502,6 +533,11 @@ $root.Cert = (function() {
                     object.signature = options.bytes === String ? $util.base64.encode(message.signature, 0, message.signature.length) : options.bytes === Array ? Array.prototype.slice.call(message.signature) : message.signature;
                     if (options.oneofs)
                         object._signature = "signature";
+                }
+                if (message.altSignature != null && message.hasOwnProperty("altSignature")) {
+                    object.altSignature = options.bytes === String ? $util.base64.encode(message.altSignature, 0, message.altSignature.length) : options.bytes === Array ? Array.prototype.slice.call(message.altSignature) : message.altSignature;
+                    if (options.oneofs)
+                        object._altSignature = "altSignature";
                 }
                 return object;
             };
@@ -543,6 +579,8 @@ $root.Cert = (function() {
                  * @property {Uint8Array|null} [key] Details key
                  * @property {number|Long|null} [notBefore] Details notBefore
                  * @property {number|Long|null} [notAfter] Details notAfter
+                 * @property {Uint8Array|null} [altKey] Details altKey
+                 * @property {Cert.CertChain.NoiseCertificate.Details.CertificateProfile|null} [certificateProfile] Details certificateProfile
                  */
 
                 /**
@@ -600,6 +638,22 @@ $root.Cert = (function() {
                  */
                 Details.prototype.notAfter = null;
 
+                /**
+                 * Details altKey.
+                 * @member {Uint8Array|null|undefined} altKey
+                 * @memberof Cert.CertChain.NoiseCertificate.Details
+                 * @instance
+                 */
+                Details.prototype.altKey = null;
+
+                /**
+                 * Details certificateProfile.
+                 * @member {Cert.CertChain.NoiseCertificate.Details.CertificateProfile|null|undefined} certificateProfile
+                 * @memberof Cert.CertChain.NoiseCertificate.Details
+                 * @instance
+                 */
+                Details.prototype.certificateProfile = null;
+
                 // OneOf field names bound to virtual getters and setters
                 var $oneOfFields;
 
@@ -630,6 +684,18 @@ $root.Cert = (function() {
                 // Virtual OneOf for proto3 optional field
                 Object.defineProperty(Details.prototype, "_notAfter", {
                     get: $util.oneOfGetter($oneOfFields = ["notAfter"]),
+                    set: $util.oneOfSetter($oneOfFields)
+                });
+
+                // Virtual OneOf for proto3 optional field
+                Object.defineProperty(Details.prototype, "_altKey", {
+                    get: $util.oneOfGetter($oneOfFields = ["altKey"]),
+                    set: $util.oneOfSetter($oneOfFields)
+                });
+
+                // Virtual OneOf for proto3 optional field
+                Object.defineProperty(Details.prototype, "_certificateProfile", {
+                    get: $util.oneOfGetter($oneOfFields = ["certificateProfile"]),
                     set: $util.oneOfSetter($oneOfFields)
                 });
 
@@ -667,6 +733,10 @@ $root.Cert = (function() {
                         writer.uint32(/* id 4, wireType 0 =*/32).uint64(message.notBefore);
                     if (message.notAfter != null && Object.hasOwnProperty.call(message, "notAfter"))
                         writer.uint32(/* id 5, wireType 0 =*/40).uint64(message.notAfter);
+                    if (message.altKey != null && Object.hasOwnProperty.call(message, "altKey"))
+                        writer.uint32(/* id 6, wireType 2 =*/50).bytes(message.altKey);
+                    if (message.certificateProfile != null && Object.hasOwnProperty.call(message, "certificateProfile"))
+                        writer.uint32(/* id 8, wireType 0 =*/64).int32(message.certificateProfile);
                     return writer;
                 };
 
@@ -721,6 +791,14 @@ $root.Cert = (function() {
                             }
                         case 5: {
                                 message.notAfter = reader.uint64();
+                                break;
+                            }
+                        case 6: {
+                                message.altKey = reader.bytes();
+                                break;
+                            }
+                        case 8: {
+                                message.certificateProfile = reader.int32();
                                 break;
                             }
                         default:
@@ -784,6 +862,26 @@ $root.Cert = (function() {
                         if (!$util.isInteger(message.notAfter) && !(message.notAfter && $util.isInteger(message.notAfter.low) && $util.isInteger(message.notAfter.high)))
                             return "notAfter: integer|Long expected";
                     }
+                    if (message.altKey != null && message.hasOwnProperty("altKey")) {
+                        properties._altKey = 1;
+                        if (!(message.altKey && typeof message.altKey.length === "number" || $util.isString(message.altKey)))
+                            return "altKey: buffer expected";
+                    }
+                    if (message.certificateProfile != null && message.hasOwnProperty("certificateProfile")) {
+                        properties._certificateProfile = 1;
+                        switch (message.certificateProfile) {
+                        default:
+                            return "certificateProfile: enum value expected";
+                        case 0:
+                        case 1:
+                        case 2:
+                        case 3:
+                        case 4:
+                        case 5:
+                        case 6:
+                            break;
+                        }
+                    }
                     return null;
                 };
 
@@ -826,6 +924,47 @@ $root.Cert = (function() {
                             message.notAfter = object.notAfter;
                         else if (typeof object.notAfter === "object")
                             message.notAfter = new $util.LongBits(object.notAfter.low >>> 0, object.notAfter.high >>> 0).toNumber(true);
+                    if (object.altKey != null)
+                        if (typeof object.altKey === "string")
+                            $util.base64.decode(object.altKey, message.altKey = $util.newBuffer($util.base64.length(object.altKey)), 0);
+                        else if (object.altKey.length >= 0)
+                            message.altKey = object.altKey;
+                    switch (object.certificateProfile) {
+                    default:
+                        if (typeof object.certificateProfile === "number") {
+                            message.certificateProfile = object.certificateProfile;
+                            break;
+                        }
+                        break;
+                    case "CERTIFICATE_PROFILE_UNSPECIFIED":
+                    case 0:
+                        message.certificateProfile = 0;
+                        break;
+                    case "XED25519_X25519":
+                    case 1:
+                        message.certificateProfile = 1;
+                        break;
+                    case "P_384_X25519_ML_KEM_512":
+                    case 2:
+                        message.certificateProfile = 2;
+                        break;
+                    case "RSA_3072_X25519_ML_KEM_512":
+                    case 3:
+                        message.certificateProfile = 3;
+                        break;
+                    case "XED25519_ML_DSA_44_X25519_ML_KEM_512":
+                    case 4:
+                        message.certificateProfile = 4;
+                        break;
+                    case "XED25519_ML_DSA_65_X25519_ML_KEM_512":
+                    case 5:
+                        message.certificateProfile = 5;
+                        break;
+                    case "XED25519_X25519_ML_KEM_512":
+                    case 6:
+                        message.certificateProfile = 6;
+                        break;
+                    }
                     return message;
                 };
 
@@ -873,6 +1012,16 @@ $root.Cert = (function() {
                         if (options.oneofs)
                             object._notAfter = "notAfter";
                     }
+                    if (message.altKey != null && message.hasOwnProperty("altKey")) {
+                        object.altKey = options.bytes === String ? $util.base64.encode(message.altKey, 0, message.altKey.length) : options.bytes === Array ? Array.prototype.slice.call(message.altKey) : message.altKey;
+                        if (options.oneofs)
+                            object._altKey = "altKey";
+                    }
+                    if (message.certificateProfile != null && message.hasOwnProperty("certificateProfile")) {
+                        object.certificateProfile = options.enums === String ? $root.Cert.CertChain.NoiseCertificate.Details.CertificateProfile[message.certificateProfile] === undefined ? message.certificateProfile : $root.Cert.CertChain.NoiseCertificate.Details.CertificateProfile[message.certificateProfile] : message.certificateProfile;
+                        if (options.oneofs)
+                            object._certificateProfile = "certificateProfile";
+                    }
                     return object;
                 };
 
@@ -901,6 +1050,30 @@ $root.Cert = (function() {
                     }
                     return typeUrlPrefix + "/Cert.CertChain.NoiseCertificate.Details";
                 };
+
+                /**
+                 * CertificateProfile enum.
+                 * @name Cert.CertChain.NoiseCertificate.Details.CertificateProfile
+                 * @enum {number}
+                 * @property {number} CERTIFICATE_PROFILE_UNSPECIFIED=0 CERTIFICATE_PROFILE_UNSPECIFIED value
+                 * @property {number} XED25519_X25519=1 XED25519_X25519 value
+                 * @property {number} P_384_X25519_ML_KEM_512=2 P_384_X25519_ML_KEM_512 value
+                 * @property {number} RSA_3072_X25519_ML_KEM_512=3 RSA_3072_X25519_ML_KEM_512 value
+                 * @property {number} XED25519_ML_DSA_44_X25519_ML_KEM_512=4 XED25519_ML_DSA_44_X25519_ML_KEM_512 value
+                 * @property {number} XED25519_ML_DSA_65_X25519_ML_KEM_512=5 XED25519_ML_DSA_65_X25519_ML_KEM_512 value
+                 * @property {number} XED25519_X25519_ML_KEM_512=6 XED25519_X25519_ML_KEM_512 value
+                 */
+                Details.CertificateProfile = (function() {
+                    var valuesById = {}, values = Object.create(valuesById);
+                    values[valuesById[0] = "CERTIFICATE_PROFILE_UNSPECIFIED"] = 0;
+                    values[valuesById[1] = "XED25519_X25519"] = 1;
+                    values[valuesById[2] = "P_384_X25519_ML_KEM_512"] = 2;
+                    values[valuesById[3] = "RSA_3072_X25519_ML_KEM_512"] = 3;
+                    values[valuesById[4] = "XED25519_ML_DSA_44_X25519_ML_KEM_512"] = 4;
+                    values[valuesById[5] = "XED25519_ML_DSA_65_X25519_ML_KEM_512"] = 5;
+                    values[valuesById[6] = "XED25519_X25519_ML_KEM_512"] = 6;
+                    return values;
+                })();
 
                 return Details;
             })();
